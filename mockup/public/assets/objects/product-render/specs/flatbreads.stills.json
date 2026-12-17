@@ -1,0 +1,38 @@
+{
+ "id": "flatbreads",
+ "made": "2026-12-17T19:31:07.349Z",
+ "px": 1100,
+ "grounds": [
+  "light"
+ ],
+ "colors": [
+  "page"
+ ],
+ "variants": {
+  "three-quarter": {
+   "view": "three-quarter",
+   "scene": null,
+   "off": false,
+   "grounds": [
+    "light"
+   ],
+   "stills": {
+    "light": {
+     "page": {
+      "file": "stills/flatbreads-three-quarter-page.webp",
+      "half": "stills/flatbreads-three-quarter-page-half.webp",
+      "w": 1114,
+      "h": 472
+     }
+    }
+   },
+   "box": [
+    0.0054,
+    0.0127,
+    0.9901,
+    0.9703
+   ],
+   "px": 1100
+  }
+ }
+}

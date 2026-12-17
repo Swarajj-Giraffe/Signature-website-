@@ -1,0 +1,6 @@
+[
+  { "check": "no-visual", "target": "section#about", "reason": "the heritage section is the page's one type moment: the founding year 1984 set at display size; the client has no archive or factory photographs yet, and every catalogue photograph is already used once elsewhere" },
+  { "check": "no-visual", "target": "section#sample", "reason": "the sample request form is the section's subject (the starter's booking-form pattern); a picture beside it would push the form below the fold on a laptop" },
+  { "check": "card-family", "target": "section#quality > div.wrap.grid > div.span-6", "reason": "the quality section's left column is the split's text column with the section h2, not a card; it is grouped with the kitchens tiles only because both span six columns" },
+  { "check": "card-layout", "target": "section#range > div.wrap > div.grid", "reason": "the range section is the line-up recipe: four product families shown as one row of equal portrait tiles is the recipe itself; no other section on the page uses this tile" }
+]

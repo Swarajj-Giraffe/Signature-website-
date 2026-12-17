@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.ssr/
+shots/
+# the taste kit's own stock photographs and big scenes: the page uses neither
+public/assets/photos/
+public/assets/scenes/
+# local Chrome profiles and gate run output
+.taste-skill/chrome-*/
+.taste-skill/gate/

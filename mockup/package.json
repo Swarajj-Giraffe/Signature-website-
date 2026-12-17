@@ -1,0 +1,25 @@
+{
+  "name": "mockup",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "vite build && node scripts/prerender.mjs && node scripts/prune-css.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astryxdesign/cli": "^0.7.28",
+    "@astryxdesign/core": "^0.7.28",
+    "@lucasmarkes/hairline": "^0.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "postcss": "^8.5.35",
+    "vite": "^6.4.6"
+  },
+  "type": "module"
+}

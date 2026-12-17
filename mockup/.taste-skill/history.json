@@ -1,0 +1,27 @@
+{
+  "palettes": [
+    "flour-terracotta",
+    "flour-terracotta"
+  ],
+  "types": [
+    "bricolage",
+    "instrument-serif"
+  ],
+  "dealt": [
+    "bricolage",
+    "instrument-serif",
+    "archivo"
+  ],
+  "moments": [
+    {
+      "id": "picture-develops",
+      "at": "2026-12-17T19:29:02.460Z",
+      "seed": "8ab33ab4"
+    },
+    {
+      "id": "word-highlight",
+      "at": "2026-12-17T19:29:02.460Z",
+      "seed": "8ab33ab4"
+    }
+  ]
+}

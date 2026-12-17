@@ -1,0 +1,445 @@
+{
+ "start": "2026-12-17T19:27:43.984Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-17T19:40:13.678Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 24,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T19:40:17.283Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 24,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T19:53:41.628Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 3,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T20:12:47.107Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 1,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "url": null,
+  "root": "dist",
+  "kind": "product",
+  "category": "Flatbreads and tortillas for food service",
+  "primary": "Request a sample",
+  "rounds": 3,
+  "start": "2026-12-17T19:27:43.984Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "02f11eacb01ded22:bd7dcf13",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "02f11eacb01ded22",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "section#about \"Three generations of flatbread bakers\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#about \"Three generations of flatbread bakers\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#sample \"Samples for food service kitchens\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#sample \"Samples for food service kitchens\""
+    ]
+   },
+   {
+    "check": "card-family",
+    "where": "section#quality > div.wrap.grid > div.span-6 \"Certified to BRCGS grade AA. FSSC 22000 \"",
+    "msg": "8 cards of one kind (.span-6) set their titles in 2 faces: instrument serif (1, like \"Certified to BRCGS grade\"), instrument sans (2, like \"Tortillas for restaurant\")",
+    "fix": "draw one card part one way: one fill and one title face for every card of a kind (one featured card may differ)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-family"
+    ],
+    "wheres": [
+     "section#quality > div.wrap.grid > div.span-6 \"Certified to BRCGS grade AA. FSSC 22000 \""
+    ]
+   },
+   {
+    "check": "card-layout",
+    "where": "section#range > div.wrap > div.grid \"Tortillas, tacos and nachos 11 products \"",
+    "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+    "fix": "a card layout at most twice on a page: build the other sections another way",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "card-layout"
+    ],
+    "wheres": [
+     "section#range > div.wrap > div.grid \"Tortillas, tacos and nachos 11 products \""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#technology \"Technology on the line. Three lines run \"",
+    "msg": "pictures, effects and mocks cover 13% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#technology \"Technology on the line. Three lines run \""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#quality > div.wrap.grid > figure.develop.span-6",
+    "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#promise > div.wrap > p.mo-wh__text \"The bread a chef approves at the trial i\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(7) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.grid > article.tile.tile--portrait:nth-of-type(4) > div.tile__head > h3 \"Pizza bases and pita breads\"",
+    "msg": "\"Pizza bases and pita breads\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--product / section#range",
+    "msg": "196px between these sections, -34% against the median 298px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#about / section#shops",
+    "msg": "414px between these sections, +39% against the median 298px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#sample / footer#contact",
+    "msg": "uneven space at the edge of a band: 212px outside its edge, 114px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"Fresh2go\"",
+    "msg": "\"Fresh2go\" opens a section headed \"Flatbreads for restaurants and caterers\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Range\"",
+    "msg": "\"Range\" opens a section headed \"Our products. 31 breads in four families, frozen o\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-4:nth-of-type(2) \"Indian flatbreads Naan, paratha, chapati\"",
+    "msg": "\"Indian flatbreads Naan, paratha, chapati\" opens a section headed \"Our products. 31 breads in four families, frozen o\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-4:nth-of-type(3) \"Pizza bases and pita Round pita, pockets\"",
+    "msg": "\"Pizza bases and pita Round pita, pockets\" opens a section headed \"Our products. 31 breads in four families, frozen o\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Quality\"",
+    "msg": "\"Quality\" opens a section headed \"Certified to BRCGS grade AA. FSSC 22000 and Halal \"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-4:nth-of-type(1) \"Tortillas, tacos and nachos Am\"",
+    "msg": "3 entries of one menu go to the same place (#range): \"Tortillas, tacos and nachos Am\", \"Indian flatbreads Naan, parath\", \"Pizza bases and pita Round pit\"",
+    "fix": "give each menu entry its own target (its section, its tab, its page), or show fewer entries",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Request a sample\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"request a sample\"",
+    "msg": "\"request a sample\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-send",
+    "where": "div.wrap.grid > div.form-card.span-6:nth-of-type(2) > div.xjp7ctv.x1tgivj0 > form \"mailto:samples@fresh2go.example\"",
+    "msg": "the form opens a mail to samples@fresh2go.example: a stand-in until the client gives its form address; list it in the report",
+    "fix": "send the form to the client's address (data-endpoint) and show the confirmation only after it answers; list a mailto stand-in in the report",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#about \"Three generations of flatbread bakers 19\"",
+    "msg": "the content fills 53.9% of the section's height (486 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "section#range > div.wrap > div.grid \"Tortillas, tacos and nachos 11 products \"",
+    "msg": "the rows sit 12px apart, about as close as a picture to its own caption (16px): a caption reads with the row below",
+    "fix": "set the gap between rows at twice the gap between a picture and its caption or more",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-exclaim",
+    "msg": "1 line with an exclamation mark",
+    "fix": "end on a full stop: copy.md bans exclamation marks (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"Award Supplier of the...\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 158,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#technology \"Technology on the line. Three lines run \"",
+   "msg": "pictures, effects and mocks cover 13% of this section; a feature section needs a visual (about 25% or more)",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#technology \"Technology on the line. Three lines run \""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "no-visual",
+   "where": "section#about \"Three generations of flatbread bakers\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#about \"Three generations of flatbread bakers\""
+   ],
+   "reason": "the heritage section is the page's one type moment: the founding year 1984 set at display size; the client has no archive or factory photographs yet, and every catalogue photograph is already used once elsewhere"
+  },
+  {
+   "check": "no-visual",
+   "where": "section#sample \"Samples for food service kitchens\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#sample \"Samples for food service kitchens\""
+   ],
+   "reason": "the sample request form is the section's subject (the starter's booking-form pattern); a picture beside it would push the form below the fold on a laptop"
+  },
+  {
+   "check": "card-family",
+   "where": "section#quality > div.wrap.grid > div.span-6 \"Certified to BRCGS grade AA. FSSC 22000 \"",
+   "msg": "8 cards of one kind (.span-6) set their titles in 2 faces: instrument serif (1, like \"Certified to BRCGS grade\"), instrument sans (2, like \"Tortillas for restaurant\")",
+   "fix": "draw one card part one way: one fill and one title face for every card of a kind (one featured card may differ)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-family"
+   ],
+   "wheres": [
+    "section#quality > div.wrap.grid > div.span-6 \"Certified to BRCGS grade AA. FSSC 22000 \""
+   ],
+   "reason": "the quality section's left column is the split's text column with the section h2, not a card; it is grouped with the kitchens tiles only because both span six columns"
+  },
+  {
+   "check": "card-layout",
+   "where": "section#range > div.wrap > div.grid \"Tortillas, tacos and nachos 11 products \"",
+   "msg": "4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card",
+   "fix": "a card layout at most twice on a page: build the other sections another way",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "card-layout"
+   ],
+   "wheres": [
+    "section#range > div.wrap > div.grid \"Tortillas, tacos and nachos 11 products \""
+   ],
+   "reason": "the range section is the line-up recipe: four product families shown as one row of equal portrait tiles is the recipe itself; no other section on the page uses this tile"
+  }
+ ],
+ "warnCount": 19,
+ "at": "2026-12-17T20:12:47.107Z",
+ "openTold": true
+}
