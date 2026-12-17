@@ -39,11 +39,11 @@ export const facts = {
     true,
     'Brief section 9 lists them; Signature confirmed BRCGS, FSSC 22000 and Halal for Menu to Pitch on 8 Dec 2026. Grade AA, issuer and expiry: [TO CONFIRM]',
   ),
-  brcGrade: f('AA', false, 'Brief section 9 [TO CONFIRM]'),
+  brcGrade: f('AA', true, 'Approved by Signature, 17 Dec 2026. Was: Brief section 9 [TO CONFIRM]'),
   vegetarianSite: f(true, false, 'Brief section 9: 100% vegetarian site [TO CONFIRM]'),
 
-  foundingYear: f('2009', false, 'AI tools say 2009 (as Honeytop Speciality Foods India) [TO CONFIRM]'),
-  formerName: f('Honeytop Speciality Foods India', false, '[TO CONFIRM]'),
+  foundingYear: f('2009', true, 'Approved by Signature, 17 Dec 2026. Was: AI tools say 2009 (as Honeytop Speciality Foods India) [TO CONFIRM]'),
+  formerName: f('Honeytop Speciality Foods India', true, 'Approved by Signature, 17 Dec 2026. Was: [TO CONFIRM]'),
   exportCountries: f('', false, 'Sources say 30, 50+ and 70 [TO CONFIRM one number]'),
   award: f('Yum! Supplier of the Year', false, 'Year [TO CONFIRM]'),
 
