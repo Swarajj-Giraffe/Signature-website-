@@ -64,6 +64,18 @@ Every fact in `facts.ts` has `approved: true|false` and a `source`. Pages, JSON-
 | GTM-PST4ZRS / G-9QJ9837YTQ | GTM loads with Consent Mode (default denied) and a consent bar |
 | Brand hex values, display font, Fresh2go logo | Currently: green #36E77B, tomato #FF4143, cream #FFFBF4 (sampled from the mockups), Bowlby One + Karla, a text wordmark |
 
+### Heritage and technology lines (`src/data/story.ts`)
+
+The About, Why Signature and home pages carry heritage and technology lines taken from Signature's current website and from facts approved for Menu to Pitch sales use. Your review deck flags the heritage story as must-validate, and the brief allows no numbers outside section 9, so **every line starts as pending**:
+
+- **Production builds** (`VERCEL_ENV=production`) show approved lines only. A block whose lines are all pending is left out.
+- **Preview builds** (`VERCEL_ENV=preview`, or `SHOW_PENDING=1 npm run build`) also show pending lines, with a dashed outline and a "Pending approval" badge, so Signature can review them in context.
+- `npm run check` fails if "Pending approval" appears in a production build.
+
+Lines waiting: 1984 / Samir Eid family bakery; three generations; UK and India bakeries; India business set up in 2009 as Honeytop; Nashik site; ~15 years supplying airline caterers; Yum! Supplier of the Year; production lines built for flexibility; three lines 24/7; ~40,000 pieces an hour; camera inspection; clean-room packing; hermetic and modified-atmosphere packs; frozen within 90 minutes; quick-freezing at −35 °C; 10–12 new products a year; chilled unit; regular factory audits; single site. Left out on purpose because they can't be defended as written: "leading", "most sophisticated", "Europe and Asia's go-to", "freshness without preservatives" (several products list preservatives) and "100 miles from Mumbai".
+
+Factory, line and team photos would make these pages much stronger. None were available, so the pages use food photography and a drawn process panel rather than stock factory images.
+
 ### Other things to confirm
 
 - **Recipe methods and quantities** were written for the site from the dish list Signature approved for Menu to Pitch. A chef should review them.

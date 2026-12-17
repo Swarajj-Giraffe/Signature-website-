@@ -3,38 +3,84 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import SampleCta from '../components/SampleCta.astro';
+import Claim from '../components/Claim.astro';
 import logo from '../assets/signature-logo.png';
+import { photo } from '../data/images';
 import { facts, fact, BRAND, PARENT } from '../data/facts';
+import { timeline, heritage, line, lines, SHOW_PENDING } from '../data/story';
 import { abs, ORG_ID } from '../data/schema';
-const year = fact(facts.foundingYear);
-const former = fact(facts.formerName);
-const award = fact(facts.award);
+
 const certs = fact(facts.certifications);
+const steps = timeline.map((t) => ({ when: line(t.when), what: line(t.what) })).filter((t) => t.when && t.what);
+const people = lines([heritage.generations, heritage.bakeries, heritage.airlines, heritage.award]);
 const schema = [{ '@type': 'AboutPage', '@id': abs('/about/'), url: abs('/about/'), name: `About ${BRAND}`, about: { '@id': ORG_ID }, inLanguage: 'en-IN' }];
+const values = [
+  { h: 'Bake to the customer’s menu', p: 'We change size, recipe, format, pack and label so a bread fits the dish, not the other way round.' },
+  { h: 'Prove it, don’t claim it', p: 'Specs on every product page, samples before orders, certificates on request.' },
+  { h: 'Stay on the menu', p: 'Our job is not the first delivery. It is the bread being there, the same, every shift after that.' },
+];
 ---
-<Base title="About Fresh2go and Signature International Foods" description={`${BRAND} is the flatbread brand of ${PARENT}, making tortillas and Indian breads for professional kitchens in India and abroad.`} crumbs={[{ name: 'About', path: '/about/' }]} schema={schema}>
-  <PageHead eyebrow="About us" h1="Who makes Fresh2go?" answer={`${BRAND} is made by ${PARENT}, an Indian food manufacturer that specialises in tortillas and flatbreads. ${BRAND} is the brand our customers see on the pack and on the menu; Signature International Foods is the company behind it, running production, quality and supply for kitchens in India and abroad.`} />
-  <section class="section section--surface">
+<Base title="About us: the story behind Fresh2go" description={`${BRAND} is the flatbread brand of ${PARENT}. Our story, how the brand and company fit together, and what we stand for.`} crumbs={[{ name: 'About', path: '/about/' }]} schema={schema}>
+  <PageHead eyebrow="About us" h1="Who makes Fresh2go?" answer={`${BRAND} is made by ${PARENT}, an Indian food manufacturer that specialises in tortillas and flatbreads. ${BRAND} is the brand our customers see on the pack and on the menu; Signature International Foods is the company behind it, running production, quality and supply for kitchens in India and abroad.`} photo="naan-curry" photoAlt="A large naan on a wooden board with bowls of curry and chutney" />
+
+  {SHOW_PENDING && <div class="container"><p class="preview-note"><strong>Preview build.</strong> Lines marked “Pending approval” are hidden on the live site until Signature approves them in <code>src/data/story.ts</code>.</p></div>}
+
+  {steps.length > 0 && (
+    <section class="section section--dark" aria-labelledby="story-h">
+      <div class="container">
+        <p class="eyebrow">Our story</p>
+        <h2 id="story-h">Where does Fresh2go come from?</h2>
+        <ol class="timeline">
+          {steps.map((t) => (
+            <li data-reveal>
+              <span class="when"><Claim l={{ ...t.when!, pending: false }} /></span>
+              <Claim l={t.what!} as="p" />
+            </li>
+          ))}
+        </ol>
+        {people.length > 0 && <ul class="more">{people.map((l) => <Claim l={l} as="li" />)}</ul>}
+      </div>
+    </section>
+  )}
+
+  <section class="section section--surface" aria-labelledby="fit-h">
     <div class="container split">
       <div class="prose">
-        <h2>How do Fresh2go and Signature fit together?</h2>
-        <p><strong>{BRAND}</strong> is our brand for every customer: restaurant chains, caterers, importers and home cooks. Its promise to food businesses is simple: <strong>Always on the Menu</strong>.</p>
-        <p><strong>{PARENT}</strong> is the company that owns the brand, makes the products and holds the certifications{certs ? ` (${certs.join(', ')})` : ''}. You will see its name on contracts, invoices and certificates.</p>
-        {year && <p>The company was founded in {year}{former ? `, originally as ${former}` : ''}.</p>}
-        {award && <p>Recognition: {award}.</p>}
+        <h2 id="fit-h">How do Fresh2go and Signature fit together?</h2>
+        <p><strong>{BRAND}</strong> is our brand for every customer: restaurant chains, caterers, importers and home cooks. Its promise to food businesses is <strong>Always on the Menu</strong>.</p>
+        <p><strong>{PARENT}</strong> owns the brand, makes the products and holds the certifications{certs ? ` (${certs.join(', ')})` : ''}. You will see its name on contracts, invoices and certificates.</p>
+        <p>You may also see the name <em>Signature International</em> on older material. For buyers, the brand to ask for is {BRAND}.</p>
       </div>
       <div class="logo-box"><Image src={logo} alt="Signature International Foods logo" width={300} /></div>
     </div>
   </section>
-  <section class="section">
-    <div class="container prose">
-      <h2>What do we do?</h2>
-      <p>We make tortillas, corn tacos and nachos, Indian flatbreads, pita and pizza bases, in ambient and frozen formats. We sell them under the {BRAND} brand, make them to other brands’ specifications as private label, and export them to importers and distributors.</p>
-      <h2>How do we work with customers?</h2>
-      <p>Most relationships start with a sample. We learn the menu, suggest breads, let the kitchen test them and then agree a specification. From there, our job is to keep that bread on the menu.</p>
-      <p><a href="/food-service/">Food service</a> · <a href="/private-label/">Private label</a> · <a href="/export/">Export</a> · <a href="/quality/">Quality</a></p>
+
+  <section class="section" aria-labelledby="val-h">
+    <div class="container">
+      <h2 id="val-h">What do we stand for?</h2>
+      <div class="grid grid--3" data-stagger>{values.map((v) => <div class="card"><h3>{v.h}</h3><p>{v.p}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container split">
+      <div class="prose">
+        <h2>How is a Fresh2go bread made?</h2>
+        <p>From development and baking to inspection, packing and storage, each stage is there to keep the bread consistent, available and easy to serve.</p>
+        <p><a class="btn btn--primary" href="/why-signature/">See the technology behind it</a></p>
+      </div>
+      <div class="photo" data-reveal><Image src={photo('grill-mark-wraps')} alt="Grill-marked tortilla wraps with chicken and salad" widths={[480, 720]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" /></div>
     </div>
   </section>
   <SampleCta />
 </Base>
-<style>.logo-box { background: #fff; border-radius: var(--radius); padding: var(--space-5); display: grid; place-items: center; }</style>
+<style>
+  .preview-note { background: #fff; border: 2px dashed var(--color-accent); border-radius: 12px; padding: 12px 16px; margin: 0 0 var(--space-4); }
+  .timeline { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-3); }
+  @media (min-width: 900px) { .timeline { grid-template-columns: repeat(3, 1fr); } }
+  .timeline li { border-top: 3px solid var(--color-primary); padding-top: var(--space-2); }
+  .when { font-family: var(--font-display); font-size: 2.4rem; color: var(--color-primary); display: block; line-height: 1.1; margin-bottom: 8px; }
+  .more { margin: var(--space-4) 0 0; padding-left: 1.2em; display: grid; gap: 8px; }
+  .logo-box { background: #fff; border-radius: var(--radius); padding: var(--space-5); display: grid; place-items: center; }
+  .photo { aspect-ratio: 4 / 3; }
+</style>

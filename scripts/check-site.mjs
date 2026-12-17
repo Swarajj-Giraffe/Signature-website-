@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { parse } from 'node-html-parser';
 
 const ROOT = existsSync('.vercel/output/static') ? '.vercel/output/static' : 'dist/client';
-const BANNED = [/TO CONFIRM/, /\blargest\b/i, /\bidentical\b/i, /zero waste/i, /\bflawless\b/i, /no palm oil/i, /what.s your vibe/i, /cheat code/i, /surprise me/i, /naturesbasket/i, /download our app/i];
+const BANNED = [/TO CONFIRM/, /\blargest\b/i, /\bidentical\b/i, /zero waste/i, /\bflawless\b/i, /no palm oil/i, /what.s your vibe/i, /cheat code/i, /surprise me/i, /naturesbasket/i, /download our app/i, /Pending approval/];
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : []; });
 const words = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 

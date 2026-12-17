@@ -9,6 +9,11 @@ import { categories, categoryPath, productsIn, products } from '../data/products
 import { photo } from '../data/images';
 import { facts, fact } from '../data/facts';
 import { faqPage } from '../data/schema';
+import Claim from '../components/Claim.astro';
+import { homeGlimpse, heritage, line } from '../data/story';
+import { PARENT } from '../data/facts';
+const glimpse = homeGlimpse.map((g) => ({ h: g.h, l: line(g.f) })).filter((g) => g.l);
+const heritageLine = line(heritage.groupFounded);
 
 const certs = fact(facts.certifications);
 const faqs = [
@@ -100,6 +105,35 @@ const audiences = [
     </div>
   </section>
 
+  <section class="section section--surface made" aria-labelledby="made-h">
+    <div class="container">
+      <div class="made-grid">
+        <div>
+          <p class="eyebrow">Made by Signature</p>
+          <h2 id="made-h">Who bakes Fresh2go, and how?</h2>
+          <p class="lede">Every Fresh2go bread is made by {PARENT} at its own production site in India, to a written specification for size, pack and ingredients.</p>
+          {heritageLine && <Claim l={heritageLine} as="p" />}
+          <div class="btn-row">
+            <a class="btn btn--dark" href="/why-signature/">Why Signature</a>
+            <a class="btn btn--ghost" href="/about/">Our story</a>
+          </div>
+        </div>
+        <div class="made-side">
+          {glimpse.length > 0 && (
+            <ul class="glimpse" data-stagger>
+              {glimpse.map((g) => <li><strong>{g.h}</strong><Claim l={g.l!} /></li>)}
+            </ul>
+          )}
+          {certs && (
+            <ul class="certs" aria-label="Certifications">
+              {certs.map((c) => <li><Icon name="shield" size={22} />{c}</li>)}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--dark" aria-labelledby="use-h">
     <div class="container">
       <h2 id="use-h">Roll it. Fold it. <span class="green">Fry it.</span></h2>
@@ -169,4 +203,11 @@ const audiences = [
   .aud strong { font-size: 1.2rem; }
   .aud span { grid-column: 1; color: var(--color-muted); }
   .aud :global(svg) { grid-column: 2; grid-row: 1 / span 2; }
+  .made-grid { display: grid; gap: var(--space-5); align-items: center; }
+  @media (min-width: 900px) { .made-grid { grid-template-columns: 1fr 1fr; } }
+  .glimpse { list-style: none; padding: 0; margin: 0 0 var(--space-3); display: grid; gap: 12px; }
+  .glimpse li { background: #fff; border: 1px solid var(--color-line); border-left: 6px solid var(--color-primary); border-radius: var(--radius-sm); padding: 16px 18px; }
+  .glimpse strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+  .certs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .certs li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 2px solid var(--color-foreground); border-radius: 999px; font-weight: 800; background: #fff; }
 </style>

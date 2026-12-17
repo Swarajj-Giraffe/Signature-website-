@@ -5,7 +5,7 @@
 export const redirects: Record<string, string> = {
   '/food-services/': '/food-service/',
   '/fresh2go/': '/where-to-buy/',
-  '/why-signature-food/': '/quality/',
+  '/why-signature-food/': '/why-signature/',
   '/pizza-base/': '/products/8in-pizza-base/',
   '/fresh-paratha/': '/products/indian-flatbreads/',
   '/tortilla/': '/products/frozen-tortillas/',

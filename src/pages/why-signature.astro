@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import Answer from '../components/Answer.astro';
+import Faq from '../components/Faq.astro';
+import SampleCta from '../components/SampleCta.astro';
+import Claim from '../components/Claim.astro';
+import Icon from '../components/Icon.astro';
+import { facts, fact, PARENT, BRAND } from '../data/facts';
+import { technology, heritage, audits, singleSite, line, lines, SHOW_PENDING } from '../data/story';
+import { faqPage } from '../data/schema';
+import { CONTENT_UPDATED } from '../data/products';
+
+const certs = fact(facts.certifications) ?? [];
+const certList = certs.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const grade = SHOW_PENDING || facts.brcGrade.approved ? line({ ...facts.brcGrade, value: `BRCGS Grade ${facts.brcGrade.value}` }) : null;
+const blocks = technology.map((b) => ({ ...b, shown: lines(b.facts) })).filter((b) => b.shown.length);
+const heritageLines = lines([heritage.groupFounded, heritage.generations, heritage.bakeries, heritage.airlines]);
+const factoryLines = lines([audits, singleSite]);
+const stages = [
+  { icon: 'chef', name: 'Develop', note: 'Recipe and spec agreed' },
+  { icon: 'layers', name: 'Bake', note: 'To the agreed spec' },
+  { icon: 'check', name: 'Inspect', note: 'Checked against the spec' },
+  { icon: 'box', name: 'Pack', note: 'Packed and labelled' },
+  { icon: 'snow', name: 'Store', note: 'Ambient or frozen' },
+  { icon: 'cart', name: 'Serve', note: 'Finish in seconds or minutes' },
+];
+const faqs = [
+  { q: `Who makes ${BRAND} breads?`, a: `${PARENT}, a flatbread manufacturer, makes every ${BRAND} product at its own production site in India.` },
+  { q: 'Which certifications does the factory hold?', a: certs.length ? `The production site is certified to ${certList}. Ask our team for current certificates for supplier approval.` : 'Ask our team for current certificates for supplier approval.' },
+  { q: 'Can Signature develop a bread to my specification?', a: 'Yes. We develop breads to a client’s size, recipe, format, pack and shelf-life needs, test them with your team and then move them into regular production.' },
+  { q: 'How do I check a bread before I commit?', a: 'Request samples and the spec sheet. Your chefs test the bread on your own line before you agree a specification with us.' },
+];
+const date = new Date(CONTENT_UPDATED).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  title="Why Signature: the technology and care behind Fresh2go"
+  description={`How ${PARENT} makes Fresh2go breads: purpose-built baking, inspection, sealed packing and certified production${certs.length ? ` (${certList})` : ''}.`}
+  crumbs={[{ name: 'Why Signature', path: '/why-signature/' }]}
+  schema={[faqPage(faqs, '/why-signature/')]}
+>
+  <section class="page-head container head">
+    <div>
+      <p class="eyebrow">Why Signature</p>
+      <h1>Baked with <em class="accent">technology</em>, made with care</h1>
+      <Answer>Fresh2go breads are made by {PARENT}, a flatbread specialist that bakes to written specifications at its own site in India{certs.length ? `, certified to ${certList}` : ''}. This page shows how each stage, from development and baking to packing and storage, keeps a bread consistent, available and easy to serve: always on the menu.</Answer>
+      <p class="updated">Last updated <time datetime={CONTENT_UPDATED}>{date}</time></p>
+    </div>
+    <ol class="process" aria-label="How a Fresh2go bread is made">
+      {stages.map((s, i) => (
+        <li><span class="ico"><Icon name={s.icon as any} /></span><span><strong>{String(i + 1).padStart(2, '0')} {s.name}</strong><small>{s.note}</small></span></li>
+      ))}
+    </ol>
+  </section>
+
+  {SHOW_PENDING && (
+    <div class="container"><p class="preview-note"><strong>Preview build.</strong> Lines marked “Pending approval” are hidden on the live site until Signature approves them in <code>src/data/story.ts</code>.</p></div>
+  )}
+
+  {blocks.length > 0 && (
+    <section class="section section--surface" aria-labelledby="tech-h">
+      <div class="container">
+        <h2 id="tech-h">What happens between our oven and your kitchen?</h2>
+        <div class="tech">
+          {blocks.map((b, i) => (
+            <article class="tblock" id={b.id} data-reveal>
+              <span class="tnum">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{b.h}</h3>
+                <p>{b.lead}</p>
+                <ul class="facts">{b.shown.map((l) => <Claim l={l} as="li" />)}</ul>
+                <p class="payoff"><strong>Always on the Menu.</strong> {b.payoff.replace(/^In your kitchen: (.)/, (_, c) => c.toUpperCase())}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="cert-h">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Independent proof</p>
+        <h2 id="cert-h">Which food-safety standards do we meet?</h2>
+        {certs.length > 0 && <p class="lede">Our production is certified to {certList}. Buyers use these standards to approve suppliers without having to audit every detail themselves.</p>}
+        {(grade || factoryLines.length > 0) && <ul class="facts">{grade && <Claim l={grade} as="li" />}{factoryLines.map((l) => <Claim l={l} as="li" />)}</ul>}
+        <p><a href="/quality/">How we control quality day to day</a></p>
+      </div>
+      <ul class="badges" aria-label="Certifications">
+        {certs.map((c) => <li><Icon name="shield" size={28} /><span>{c}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {heritageLines.length > 0 && (
+    <section class="section section--dark" aria-labelledby="her-h">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Heritage</p>
+          <h2 id="her-h">Where does our baking know-how come from?</h2>
+        </div>
+        <div>
+          <ul class="facts facts--dark">{heritageLines.map((l) => <Claim l={l} as="li" />)}</ul>
+          <p><a href="/about/">Read our story</a></p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--green" aria-labelledby="see-h">
+    <div class="container split">
+      <div>
+        <h2 id="see-h">See it for yourself</h2>
+        <p class="lede">The fastest proof is a bread on your own line. Request samples and spec sheets, and ask about a factory visit or a supplier audit.</p>
+      </div>
+      <div class="btn-row"><a class="btn btn--dark" href="/request-a-sample/" data-track="sample_cta_click" data-location="why-signature">Request a sample</a><a class="btn btn--ghost" href="/contact/">Talk to our team</a></div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} title="Questions about how we work" />
+  <SampleCta />
+</Base>
+
+<style>
+  .head { display: grid; gap: var(--space-5); align-items: center; }
+  @media (min-width: 1000px) { .head { grid-template-columns: 1.15fr 0.85fr; } }
+  .process { list-style: none; padding: var(--space-3); margin: 0; background: var(--color-foreground); color: var(--color-background); border-radius: var(--radius); display: grid; gap: 4px; counter-reset: s; }
+  .process li { display: flex; gap: 16px; align-items: center; padding: 10px 8px; border-bottom: 1px solid #34342f; }
+  .process li:last-child { border-bottom: 0; }
+  .process .ico { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--color-primary); color: var(--color-foreground); flex: none; }
+  .process strong { display: block; font-size: 1.05rem; }
+  .process small { display: block; color: #d9d4c7; font-size: 0.9375rem; }
+  .preview-note { background: #fff; border: 2px dashed var(--color-accent); border-radius: 12px; padding: 12px 16px; margin: 0 0 var(--space-4); }
+  .tech { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+  .tblock { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius); padding: var(--space-4); }
+  .tnum { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; color: var(--color-foreground); background: var(--color-primary); border-radius: 12px; padding: 10px 12px; height: fit-content; }
+  @media (max-width: 600px) { .tblock { grid-template-columns: 1fr; padding: var(--space-3); } .tnum { justify-self: start; } }
+  .facts { list-style: none; padding: 0; margin: var(--space-2) 0; display: grid; gap: 10px; }
+  .facts :global(li) { padding-left: 28px; position: relative; }
+  .facts :global(li)::before { content: ''; position: absolute; left: 4px; top: 0.55em; width: 10px; height: 10px; border-radius: 50%; background: var(--color-primary); }
+  .facts--dark :global(.claim--pending) { color: var(--color-background); }
+  .payoff { margin: var(--space-2) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--color-line); }
+  .badges { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .badges li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; min-height: 130px; background: #fff; border: 2px solid var(--color-foreground); border-radius: var(--radius); font-weight: 800; font-size: 1.15rem; }
+</style>

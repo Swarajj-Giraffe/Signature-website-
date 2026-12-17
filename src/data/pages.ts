@@ -6,6 +6,7 @@ export const corePages = [
   { path: '/private-label/', name: 'Private label', about: 'Breads made to a client’s spec and packed under their brand' },
   { path: '/export/', name: 'Export', about: 'Ambient and frozen breads for importers and distributors' },
   { path: '/quality/', name: 'Quality and food safety', about: 'Certifications, specifications and why shelf life is given per product' },
+  { path: '/why-signature/', name: 'Why Signature', about: 'How Fresh2go breads are made: development, baking, inspection, packing, certification' },
   { path: '/about/', name: 'About', about: 'Fresh2go and its parent company, Signature International Foods India' },
   { path: '/faq/', name: 'FAQ', about: 'Answers grouped by topic' },
   { path: '/recipes/', name: 'Recipes', about: 'Menu ideas using Fresh2go breads' },
