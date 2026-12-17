@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Answer from '../../components/Answer.astro';
+import Faq from '../../components/Faq.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SampleCta from '../../components/SampleCta.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  categories, productsIn, products, categoryBySlug, categoryPath, productPath, productAnswer, specRows, productFaqs,
+  productSchema, kind, clean, CONTENT_UPDATED, type Product, type Category,
+} from '../../data/products';
+import { photo, productImage } from '../../data/images';
+import { collection, faqPage } from '../../data/schema';
+import { getImage } from 'astro:assets';
+import { recipes } from '../../data/recipes';
+
+export function getStaticPaths() {
+  return [
+    ...categories.map((c) => ({ params: { slug: c.slug }, props: { cat: c } })),
+    ...products.map((p) => ({ params: { slug: p.slug }, props: { product: p } })),
+  ];
+}
+const { cat, product } = Astro.props as { cat?: Category; product?: Product };
+const updated = new Date(CONTENT_UPDATED).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+
+let schema: unknown[] = [];
+let crumbs = [{ name: 'Products', path: '/products/' }];
+let title = '', description = '';
+let img: ReturnType<typeof productImage> = null;
+let related: Product[] = [];
+let relRecipes: typeof recipes = [];
+
+if (cat) {
+  const items = productsIn(cat.slug);
+  title = cat.name;
+  description = cat.answer.slice(0, 155).replace(/\s\S*$/, '…');
+  crumbs.push({ name: cat.name, path: categoryPath(cat) });
+  schema = [collection(cat.name, categoryPath(cat), cat.answer, items.map((p) => ({ name: p.name, path: productPath(p) }))), faqPage(cat.faqs, categoryPath(cat))];
+}
+if (product) {
+  const c = categoryBySlug(product.category);
+  img = productImage(product);
+  const built = img ? await getImage({ src: img.src, format: 'jpg', width: 800 }) : null;
+  title = `${product.name}: specs, pack and storage`;
+  description = productAnswer(product).slice(0, 155).replace(/\s\S*$/, '…');
+  crumbs.push({ name: c.name, path: categoryPath(c) }, { name: product.name, path: productPath(product) });
+  schema = [productSchema(product, built?.src ?? null), faqPage(productFaqs(product), productPath(product))];
+  related = productsIn(product.category).filter((p) => p.slug !== product.slug).slice(0, 4);
+  relRecipes = recipes.filter((r) => r.products.includes(product.slug)).slice(0, 3);
+}
+---
+<Base title={title} description={description} crumbs={crumbs} schema={schema}>
+  {cat && (
+    <>
+      <section class="page-head container split">
+        <div>
+          <h1>{cat.h1}</h1>
+          <Answer>{cat.answer}</Answer>
+          <p class="updated">Last updated <time datetime={CONTENT_UPDATED}>{updated}</time></p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={`/request-a-sample/?products=${productsIn(cat.slug).map((p) => p.slug).join(',')}`} data-track="sample_cta_click" data-location="category-head">Request samples from this range</a>
+          </div>
+        </div>
+        <div class="photo cat-photo"><Image src={photo(cat.photo)} alt={cat.photoAlt} widths={[480, 720]} sizes="(min-width: 900px) 50vw, 100vw" loading="eager" fetchpriority="high" /></div>
+      </section>
+      <section class="section section--tight container" aria-labelledby="list-h">
+        <h2 id="list-h">Which {cat.name.toLowerCase()} do we make?</h2>
+        <div class="grid grid--4" data-stagger>{productsIn(cat.slug).map((p) => <ProductCard p={p} />)}</div>
+      </section>
+      <section class="section section--surface">
+        <div class="container prose">
+          <h2>How do kitchens use them?</h2>
+          {cat.intro.map((t) => <p>{t}</p>)}
+        </div>
+      </section>
+      <Faq faqs={cat.faqs} />
+      <SampleCta products={productsIn(cat.slug).map((p) => p.slug)} />
+    </>
+  )}
+
+  {product && (
+    <>
+      <section class="page-head container sku">
+        <div class="sku-media">
+          {img
+            ? <Image src={img.src} alt={img.alt} widths={[320, 480]} sizes="(min-width: 900px) 420px, 90vw" loading="eager" fetchpriority="high" />
+            : <div class="noimg"><p>Pack shot coming soon.</p><p class="muted">We only show the real pack for each size.</p></div>}
+        </div>
+        <div>
+          <p class="eyebrow">{categoryBySlug(product.category).name}</p>
+          <h1>{product.name}</h1>
+          <Answer>{productAnswer(product)}</Answer>
+          <p class="updated">Last updated <time datetime={CONTENT_UPDATED}>{updated}</time></p>
+        </div>
+      </section>
+
+      <section class="section section--tight container" aria-labelledby="spec-h">
+        <h2 id="spec-h">What are the {product.name} specifications?</h2>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">{product.name} specification</caption>
+            <tbody>
+              {specRows(product).map((r) => <tr><th scope="row">{r.label}</th><td>{r.value}</td></tr>)}
+              <tr><th scope="row">Ingredients</th><td>{clean(product.ingredients)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">From the product master and pack. Full spec sheet, shelf life and nutrition for your market on request.</p>
+      </section>
+
+      {clean(product.heating) && (
+        <section class="section section--tight container prose" aria-labelledby="heat-h">
+          <h2 id="heat-h">How do you heat the {product.name}?</h2>
+          {clean(product.heating)!.split(/\n+|\bOR\b/).map((s) => s.trim()).filter(Boolean).map((s) => <p>{s}</p>)}
+        </section>
+      )}
+
+      {relRecipes.length > 0 && (
+        <section class="section section--tight container" aria-labelledby="rec-h">
+          <h2 id="rec-h">What can you make with it?</h2>
+          <ul class="grid grid--3 plain">{relRecipes.map((r) => <li class="card card--link"><h3><a href={`/recipes/${r.slug}/`}>{r.name}</a></h3><p>{r.summary}</p></li>)}</ul>
+        </section>
+      )}
+
+      <Faq faqs={productFaqs(product)} />
+
+      {related.length > 0 && (
+        <section class="section section--tight container" aria-labelledby="rel-h">
+          <h2 id="rel-h">More {categoryBySlug(product.category).name.toLowerCase()}</h2>
+          <div class="grid grid--4">{related.map((p) => <ProductCard p={p} />)}</div>
+        </section>
+      )}
+      <SampleCta products={[product.slug]} heading={`Try the ${product.name} in your kitchen`} />
+
+      <div class="sticky-cta">
+        <span class="sc-name">{product.name}</span>
+        <a class="btn btn--primary" href={`/request-a-sample/?products=${product.slug}`} data-track="sample_cta_click" data-location="sticky" data-product={product.slug}>Request a sample <Icon name="arrow" size={20} /></a>
+      </div>
+    </>
+  )}
+</Base>
+<style>
+  .cat-photo { aspect-ratio: 4 / 3; }
+  .sku { display: grid; gap: var(--space-4); align-items: center; }
+  @media (min-width: 900px) { .sku { grid-template-columns: 420px 1fr; gap: var(--space-5); } }
+  .sku-media { background: var(--color-surface); border-radius: var(--radius); aspect-ratio: 1; display: grid; place-items: center; padding: var(--space-3); }
+  .sku-media :global(img) { max-height: 100%; width: auto; object-fit: contain; }
+  .noimg { text-align: center; }
+  .small { font-size: 0.9375rem; margin-top: 12px; }
+  .plain { list-style: none; padding: 0; margin: 0; }
+  .plain h3 a { text-decoration: none; }
+  .sticky-cta { position: sticky; bottom: 0; z-index: 30; background: rgb(255 251 244 / 0.97); border-top: 1px solid var(--color-line); padding: 10px 20px; display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+  .sc-name { font-weight: 700; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 600px) { .sticky-cta { padding-right: 84px; } .sc-name { display: none; } .sticky-cta .btn { flex: 1; } }
+</style>

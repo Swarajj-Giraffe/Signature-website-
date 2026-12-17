@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import SampleCta from '../components/SampleCta.astro';
+import Icon from '../components/Icon.astro';
+import { facts, fact } from '../data/facts';
+import { groups } from '../data/faqs';
+import { faqPage } from '../data/schema';
+const certs = fact(facts.certifications) ?? [];
+const certList = certs.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const faqs = groups.find((g) => g.id === 'quality')!.faqs;
+const CERT_TEXT: Record<string, string> = {
+  BRCGS: 'A global food-safety standard used by retailers and food-service buyers to approve suppliers.',
+  'FSSC 22000': 'A food-safety management certification built on ISO 22000, recognised by the Global Food Safety Initiative.',
+  Halal: 'Certification that production meets Halal requirements, needed by many buyers in India and the GCC.',
+};
+const payoffs = [
+  { icon: 'sliders', h: 'Set specifications', p: 'Each product has a written spec for size, pack and ingredients. You see it on the product page before you order.' },
+  { icon: 'snow', h: 'Storage you can plan around', p: 'Ambient products are packed for cool, dry storage. Frozen products are kept at −18 °C, so you thaw only what each shift needs.' },
+  { icon: 'clock', h: 'Clear finishing methods', p: 'Heating instructions are printed on the pack and listed online, so new staff get the same result as experienced ones.' },
+  { icon: 'box', h: 'Traceable packs', p: 'Ask our team for the spec sheet and certificates for any product you are approving.' },
+];
+---
+<Base title="Quality and food safety" description={`How Fresh2go controls quality: certified production${certs.length ? ` (${certList})` : ''}, written specs, clear storage and heating methods.`} crumbs={[{ name: 'Quality', path: '/quality/' }]} schema={[faqPage(faqs, '/quality/')]}>
+  <PageHead eyebrow="Quality and food safety" h1="How do we keep Fresh2go breads consistent?" answer={`Fresh2go breads are made ${certs.length ? `at a site certified to ${certList}, ` : ''}to written specifications for size, pack and ingredients. Each product page shows those specs, plus storage and heating instructions, so a kitchen can approve the bread, train staff and plan portions before the first delivery arrives.`} updated photo="ambient-tortilla-board" photoAlt="A stack of soft tortillas next to a filled wrap" />
+
+  {certs.length > 0 && (
+    <section class="section section--surface">
+      <div class="container">
+        <h2>Which certifications cover our production?</h2>
+        <div class="grid grid--3" data-stagger>
+          {certs.map((c) => <div class="card"><span class="ico"><Icon name="shield" /></span><h3>{c}</h3><p>{CERT_TEXT[c] ?? ''}</p></div>)}
+        </div>
+        <p class="muted" style="margin-top:24px">Current certificates are available on request for supplier approval.</p>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <h2>What does that mean in your kitchen?</h2>
+      <p class="lede">Manufacturing controls only matter if they make service easier. This is how they show up on your line, and why it keeps Fresh2go <strong>always on the menu</strong>.</p>
+      <div class="grid grid--4" data-stagger>
+        {payoffs.map((x) => <div class="card"><span class="ico"><Icon name={x.icon as any} /></span><h3>{x.h}</h3><p>{x.p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container prose">
+      <h2>Why don’t we quote one shelf life for everything?</h2>
+      <p>Shelf life depends on the product, its format and how it is stored. An ambient tortilla, a frozen paratha and a pizza base each have their own figure. Giving one number for the whole range would be misleading, so we give shelf life per product on the spec sheet for your market.</p>
+      <p><a href="/request-a-sample/">Ask for spec sheets</a></p>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} title="Quality questions" />
+  <SampleCta />
+</Base>
+<style>.ico { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--color-primary); margin-bottom: 16px; }</style>

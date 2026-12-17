@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import Answer from '../../components/Answer.astro';
+---
+<Base title="Thank you: your sample request is in" description="Your Fresh2go sample request has been received. Our team will contact you to arrange samples and spec sheets." crumbs={[{ name: 'Request a sample', path: '/request-a-sample/' }, { name: 'Thank you', path: '/request-a-sample/thanks/' }]} noindex>
+  <section class="page-head container" style="max-width:820px">
+    <h1>Thank you. Your request is in.</h1>
+    <Answer>We have received your sample request. Someone from our team will read it, check it against your menu and volumes, and contact you by email or WhatsApp to confirm the samples and send spec sheets. In the meantime, browse the full product range or our menu ideas for inspiration.</Answer>
+    <div class="btn-row"><a class="btn btn--primary" href="/products/">Browse the range</a><a class="btn btn--ghost" href="/recipes/">See menu ideas</a></div>
+  </section>
+</Base>

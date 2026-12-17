@@ -1,0 +1,16 @@
+---
+/* Click-to-chat button on every page. Renders only once facts.whatsapp is approved. */
+import Icon from './Icon.astro';
+import { facts, fact } from '../data/facts';
+const n = fact(facts.whatsapp);
+const text = encodeURIComponent('Hello Fresh2go, I would like to talk about breads for my kitchen.');
+---
+{n && (
+  <a class="wa-float" href={`https://wa.me/${n}?text=${text}`} rel="noopener" target="_blank" data-track="whatsapp_click" aria-label="Chat with Fresh2go on WhatsApp (opens in a new tab)">
+    <Icon name="chat" /><span>WhatsApp us</span>
+  </a>
+)}
+<style>
+  .wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 18px; border-radius: 999px; background: var(--color-foreground); color: var(--color-background); font-weight: 700; text-decoration: none; box-shadow: var(--shadow); }
+  @media (max-width: 600px) { .wa-float span { display: none; } .wa-float { width: 56px; justify-content: center; padding: 0; } }
+</style>

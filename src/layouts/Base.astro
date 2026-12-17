@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import bowlby from '@fontsource/bowlby-one/files/bowlby-one-latin-400-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Crumbs from '../components/Crumbs.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import { facts, fact, BRAND } from '../data/facts';
+import { graph, organization, brand, website, breadcrumbs, abs, type Crumb } from '../data/schema';
+
+type Props = { title: string; description: string; crumbs?: Crumb[]; schema?: unknown[]; noindex?: boolean; ogImage?: string; bare?: boolean };
+const { title, description, crumbs = [], schema = [], noindex = false, ogImage, bare = false } = Astro.props as Props;
+const path = Astro.url.pathname;
+const canonical = abs(path);
+const fullTitle = path === '/' ? title : `${title} | ${BRAND}`;
+const allCrumbs: Crumb[] = crumbs.length ? [{ name: 'Home', path: '/' }, ...crumbs] : [{ name: 'Home', path: '/' }];
+const ld = graph([organization(), brand(), website(), breadcrumbs(allCrumbs), ...schema]);
+const gtm = fact(facts.gtmId);
+const og = abs(ogImage ?? '/og.jpg');
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={bowlby} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#fffbf4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BRAND} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <script is:inline>window.dataLayer = window.dataLayer || [];</script>
+    {gtm && (
+      <>
+        <script is:inline>
+          function gtag(){dataLayer.push(arguments);}
+          var c = null; try { c = localStorage.getItem('f2g-consent'); } catch (e) {}
+          gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: c === 'granted' ? 'granted' : 'denied', wait_for_update: 500 });
+        </script>
+        <script is:inline define:vars={{ gtm }}>
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    {!bare && <Crumbs crumbs={allCrumbs} />}
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsApp />
+    {gtm && (
+      <div class="consent" id="consent" hidden>
+        <p>We use analytics cookies to see which pages help buyers. <a href="/privacy-policy/">Privacy policy</a></p>
+        <div><button class="btn btn--primary" data-consent="granted">Accept</button> <button class="btn btn--ghost" data-consent="denied">Decline</button></div>
+      </div>
+    )}
+    <script>
+      import '../scripts/track';
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>
+<style is:global>
+  .consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; max-width: 640px; margin-inline: auto; background: #fff; border: 2px solid var(--color-foreground); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; box-shadow: var(--shadow); }
+  .consent p { margin: 0; font-size: 0.9375rem; flex: 1 1 260px; }
+  .consent .btn { min-height: 44px; padding: 8px 18px; }
+</style>

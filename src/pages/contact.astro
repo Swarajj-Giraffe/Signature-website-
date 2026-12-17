@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { facts, fact, PARENT } from '../data/facts';
+import { abs, ORG_ID } from '../data/schema';
+const phone = fact(facts.phone), email = fact(facts.email), addr = fact(facts.address), wa = fact(facts.whatsapp);
+const schema = [{ '@type': 'ContactPage', '@id': abs('/contact/'), url: abs('/contact/'), name: 'Contact Fresh2go', about: { '@id': ORG_ID } }];
+---
+<Base title="Contact Fresh2go" description="Contact the Fresh2go team for samples, trade pricing, private label and export enquiries." crumbs={[{ name: 'Contact', path: '/contact/' }]} schema={schema}>
+  <PageHead h1="How do I contact the Fresh2go team?" answer="The quickest way to reach the Fresh2go team is the sample request form: it goes straight to our sales team with the details they need to reply properly, whether you want samples, trade pricing, private label or export. You can also reach us using the details below." />
+  <section class="section section--tight container">
+    <div class="grid grid--3">
+      <div class="card"><span class="ico"><Icon name="mail" /></span><h2 class="ch">Samples and sales</h2><p>Tell us what you cook and what you need.</p><a class="btn btn--primary" href="/request-a-sample/" data-track="sample_cta_click" data-location="contact">Request a sample</a></div>
+      {phone && <div class="card"><span class="ico"><Icon name="phone" /></span><h2 class="ch">Phone</h2><p><a href={`tel:${phone.replace(/\s/g, '')}`} data-track="phone_click" data-location="contact">{phone}</a></p></div>}
+      {email && <div class="card"><span class="ico"><Icon name="mail" /></span><h2 class="ch">Email</h2><p><a href={`mailto:${email}`}>{email}</a></p></div>}
+      {wa && <div class="card"><span class="ico"><Icon name="chat" /></span><h2 class="ch">WhatsApp</h2><p><a href={`https://wa.me/${wa}`} data-track="whatsapp_click" data-location="contact">Chat with our team</a></p></div>}
+      {addr && <div class="card"><h2 class="ch">Factory address</h2><address>{PARENT}<br />{addr.street}<br />{addr.locality}, {addr.region} {addr.postalCode}<br />India</address></div>}
+    </div>
+  </section>
+</Base>
+<style>
+  .ch { font-family: var(--font-body); font-weight: 700; font-size: 1.25rem; }
+  .ico { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--color-primary); margin-bottom: 16px; }
+  address { font-style: normal; }
+</style>

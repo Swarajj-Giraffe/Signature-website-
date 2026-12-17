@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SampleCta from '../components/SampleCta.astro';
+import { groups, allFaqs } from '../data/faqs';
+import { faqPage } from '../data/schema';
+---
+<Base title="Frequently asked questions" description="Answers about Fresh2go products, storage, shelf life, food service, private label, export, quality and where to buy." crumbs={[{ name: 'FAQ', path: '/faq/' }]} schema={[faqPage(allFaqs, '/faq/')]}>
+  <PageHead h1="Fresh2go questions and answers" answer={`Here are ${allFaqs.length} answers to the questions buyers ask us most, grouped by topic: the brand, products and storage, food service, private label, export, quality, and buying at home. Product-specific answers, including ingredients and heating, are on each product page. Ask our team anything else.`} updated>
+    <nav aria-label="FAQ topics" class="jump"><ul class="tags">{groups.map((g) => <li><a class="tag" href={`#${g.id}`}>{g.title}</a></li>)}</ul></nav>
+  </PageHead>
+  {groups.map((g) => (
+    <section class="section section--tight container" aria-labelledby={g.id}>
+      <h2 id={g.id}>{g.title}</h2>
+      <div class="faq">
+        {g.faqs.map((f) => (
+          <details><summary><h3 style="display:inline;font:inherit;margin:0">{f.q}</h3></summary><div class="faq-a"><p>{f.a}</p></div></details>
+        ))}
+      </div>
+    </section>
+  ))}
+  <SampleCta heading="Still have a question?" text="Send it with a sample request, or contact our team." />
+</Base>
+<style>.jump { margin-top: 8px; } .jump .tag { text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; padding-inline: 16px; }</style>

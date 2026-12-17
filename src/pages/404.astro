@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Answer from '../components/Answer.astro';
+---
+<Base title="Page not found" description="This page has moved or no longer exists." noindex bare>
+  <section class="page-head container">
+    <h1>We could not find that page</h1>
+    <Answer>The page you asked for has moved or no longer exists. Our old website was replaced, so many addresses changed. Try the product range, search for a bread by family, or request a sample and tell us what you were looking for; our team will point you to the right product.</Answer>
+    <div class="btn-row"><a class="btn btn--primary" href="/products/">See the product range</a><a class="btn btn--ghost" href="/">Go to the home page</a></div>
+  </section>
+</Base>

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SampleCta from '../components/SampleCta.astro';
+import logo from '../assets/signature-logo.png';
+import { facts, fact, BRAND, PARENT } from '../data/facts';
+import { abs, ORG_ID } from '../data/schema';
+const year = fact(facts.foundingYear);
+const former = fact(facts.formerName);
+const award = fact(facts.award);
+const certs = fact(facts.certifications);
+const schema = [{ '@type': 'AboutPage', '@id': abs('/about/'), url: abs('/about/'), name: `About ${BRAND}`, about: { '@id': ORG_ID }, inLanguage: 'en-IN' }];
+---
+<Base title="About Fresh2go and Signature International Foods" description={`${BRAND} is the flatbread brand of ${PARENT}, making tortillas and Indian breads for professional kitchens in India and abroad.`} crumbs={[{ name: 'About', path: '/about/' }]} schema={schema}>
+  <PageHead eyebrow="About us" h1="Who makes Fresh2go?" answer={`${BRAND} is made by ${PARENT}, an Indian food manufacturer that specialises in tortillas and flatbreads. ${BRAND} is the brand our customers see on the pack and on the menu; Signature International Foods is the company behind it, running production, quality and supply for kitchens in India and abroad.`} />
+  <section class="section section--surface">
+    <div class="container split">
+      <div class="prose">
+        <h2>How do Fresh2go and Signature fit together?</h2>
+        <p><strong>{BRAND}</strong> is our brand for every customer: restaurant chains, caterers, importers and home cooks. Its promise to food businesses is simple: <strong>Always on the Menu</strong>.</p>
+        <p><strong>{PARENT}</strong> is the company that owns the brand, makes the products and holds the certifications{certs ? ` (${certs.join(', ')})` : ''}. You will see its name on contracts, invoices and certificates.</p>
+        {year && <p>The company was founded in {year}{former ? `, originally as ${former}` : ''}.</p>}
+        {award && <p>Recognition: {award}.</p>}
+      </div>
+      <div class="logo-box"><Image src={logo} alt="Signature International Foods logo" width={300} /></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <h2>What do we do?</h2>
+      <p>We make tortillas, corn tacos and nachos, Indian flatbreads, pita and pizza bases, in ambient and frozen formats. We sell them under the {BRAND} brand, make them to other brands’ specifications as private label, and export them to importers and distributors.</p>
+      <h2>How do we work with customers?</h2>
+      <p>Most relationships start with a sample. We learn the menu, suggest breads, let the kitchen test them and then agree a specification. From there, our job is to keep that bread on the menu.</p>
+      <p><a href="/food-service/">Food service</a> · <a href="/private-label/">Private label</a> · <a href="/export/">Export</a> · <a href="/quality/">Quality</a></p>
+    </div>
+  </section>
+  <SampleCta />
+</Base>
+<style>.logo-box { background: #fff; border-radius: var(--radius); padding: var(--space-5); display: grid; place-items: center; }</style>

@@ -1,0 +1,19 @@
+---
+/* Closing call to action used on most pages. */
+const { products = [] as string[], heading = 'Let’s build your menu together', text = 'Tell us what you cook and we will send the breads that fit, with spec sheets.' } = Astro.props;
+const href = '/request-a-sample/' + (products.length ? `?products=${encodeURIComponent(products.join(','))}` : '');
+---
+<section class="section section--green cta" aria-labelledby="cta-h">
+  <div class="container cta-inner">
+    <div>
+      <h2 id="cta-h">{heading}</h2>
+      <p class="lede">{text}</p>
+    </div>
+    <a class="btn btn--dark" href={href} data-track="sample_cta_click" data-location="cta-band">Request a sample</a>
+  </div>
+</section>
+<style>
+  .cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .cta-inner h2 { margin-bottom: 8px; }
+  .cta-inner p { margin: 0; }
+</style>

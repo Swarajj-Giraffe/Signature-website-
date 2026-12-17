@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import SampleCta from '../../components/SampleCta.astro';
+import { markets } from '../../data/markets';
+import { exportFaqs } from '../../data/faqs';
+import { faqPage } from '../../data/schema';
+---
+<Base title="Export: ambient and frozen breads for importers" description="Fresh2go exports ambient tortillas and frozen Indian flatbreads, pita and tortillas to importers and distributors, with private label and documents for registration." crumbs={[{ name: 'Export', path: '/export/' }]} schema={[faqPage(exportFaqs, '/export/')]}>
+  <PageHead eyebrow="Export" h1="Ambient and frozen breads for importers and distributors" answer="Fresh2go exports ambient tortillas and frozen naan, paratha, chapati, thepla, pita and tortillas to importers, distributors and food-service groups. We pack under our brand or yours, agree labels for each market, and provide spec sheets and certificates for product registration and supplier approval." photo="naan-curry" photoAlt="Naan on a wooden board with curry and side dishes">
+    <div class="btn-row"><a class="btn btn--primary" href="/request-a-sample/?business=importer" data-track="sample_cta_click" data-location="export-head">Request export samples</a></div>
+  </PageHead>
+  <section class="section section--surface">
+    <div class="container">
+      <h2>Which market are you buying for?</h2>
+      <div class="grid grid--4" data-stagger>
+        {markets.map((m) => <article class="card card--link"><h3><a href={`/export/${m.slug}/`}>{m.name}</a></h3><p>{m.buyers.split('. ')[0]}.</p></article>)}
+      </div>
+      <p class="muted" style="margin-top:24px">Buying for another country? <a href="/request-a-sample/?business=importer">Tell us your market</a> and our export team will reply.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <h2>What does an export order involve?</h2>
+      <ol>
+        <li><strong>Range.</strong> Choose from the <a href="/products/">current range</a> or brief us on a custom bread.</li>
+        <li><strong>Samples and documents.</strong> We send samples, spec sheets and certificates for your registration.</li>
+        <li><strong>Label.</strong> We agree pack, language and artwork for your market.</li>
+        <li><strong>Supply.</strong> Ambient and frozen products are planned as separate lines and shipped to your schedule.</li>
+      </ol>
+    </div>
+  </section>
+  <Faq faqs={exportFaqs} title="Export questions" />
+  <SampleCta heading="Request export samples" text="Tell us your country, channel and monthly volume and our export team will reply with samples and a quotation." />
+</Base>

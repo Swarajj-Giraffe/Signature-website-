@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Answer from '../components/Answer.astro';
+import Faq from '../components/Faq.astro';
+import SampleCta from '../components/SampleCta.astro';
+import Icon from '../components/Icon.astro';
+import { categories, categoryPath, productsIn, products } from '../data/products';
+import { photo } from '../data/images';
+import { facts, fact } from '../data/facts';
+import { faqPage } from '../data/schema';
+
+const certs = fact(facts.certifications);
+const faqs = [
+  { q: 'What does Fresh2go make?', a: `Fresh2go makes tortillas, corn tacos and nachos, naan, paratha, thepla, chapati, pita and pizza bases for restaurants, cafés, hotels, caterers, QSR chains and retailers. The range covers ${products.length} products in ambient and frozen formats.` },
+  { q: 'Who is Fresh2go for?', a: 'Professional kitchens and food businesses: restaurant and QSR chains, cloud kitchens, hotels, caterers, airline and institutional caterers, distributors, importers and retailers who want their own label.' },
+  { q: 'Can I try Fresh2go breads before I order?', a: 'Yes. Request a sample, tell us what you cook and how many covers you serve, and our team will send the breads that suit your menu along with their spec sheets.' },
+  { q: 'Can Fresh2go make a bread to my own specification?', a: 'Yes. We develop breads to a client’s size, recipe, pack and shelf-life needs, and can pack them under your brand. Start with a sample request or read about private label.' },
+  { q: 'Can I buy Fresh2go at home?', a: 'Selected Fresh2go products are sold on BigBasket, JioMart and, for restaurants, Hyperpure. See where to buy for links.' },
+];
+const pillars = [
+  { icon: 'sliders', h: 'Sized for your menu', p: 'Tortillas from 6″ to 12″, parathas from 7″ to 9″ and a 35 g chapati. Sizes and pack weights are listed on every product page, so you can plan portions and food cost.' },
+  { icon: 'snow', h: 'Ambient or frozen', p: 'Store ambient tortillas cool and dry with no freezer, or keep the frozen range at −18 °C and take out only what the shift needs.' },
+  { icon: 'clock', h: 'Quick to finish', p: 'Frozen tortillas heat on a griddle in 6–8 seconds a side. Parathas take 1–2 minutes a side on a hot pan. Your team spends time on fillings, not dough.' },
+  { icon: 'shield', h: 'Certified production', p: certs ? `Made in India at a site certified to ${certs.join(', ').replace(/, ([^,]*)$/, ' and $1')}. See our quality page for what that covers.` : 'Made in India under documented food-safety controls. See our quality page.' },
+  { icon: 'layers', h: 'Made to your spec', p: 'Need a different size, recipe or pack? We develop breads to a client’s specification and can pack them under your own brand.' },
+];
+const uses = [
+  { h: 'Roll it', p: 'Wraps, kathi rolls, shawarma and burritos.', links: [['8.5″ ambient tortilla', '/products/8-5in-ambient-tortilla/'], ['8″ round pita', '/products/8in-round-pita/'], ['8″ Malabar paratha', '/products/8in-malabar-paratha/']] },
+  { h: 'Fold it', p: 'Quesadillas, tacos, folded naan sandwiches and paninis.', links: [['Grill-mark tortilla', '/products/10-5in-grill-mark-plain/'], ['Corn tacos', '/products/corn-tacos/'], ['Garlic and coriander naan', '/products/garlic-coriander-naan/']] },
+  { h: 'Fry it', p: 'Nachos, taco shells, chapati crisps and pita chips.', links: [['Corn nachos', '/products/corn-nachos/'], ['Chapati 35 g', '/products/chapati-35g/'], ['6″ pita pockets', '/products/6in-pita-pockets/']] },
+];
+const audiences = [
+  { h: 'Food service', p: 'Restaurants, QSR chains, cafés, hotels and caterers.', href: '/food-service/' },
+  { h: 'Private label', p: 'Your brand, your spec, made and packed by us.', href: '/private-label/' },
+  { h: 'Export', p: 'Ambient and frozen breads for importers and distributors.', href: '/export/' },
+  { h: 'Where to buy', p: 'Fresh2go for home cooks on BigBasket, JioMart and Hyperpure.', href: '/where-to-buy/' },
+];
+---
+<Base
+  title="Fresh2go | Flatbreads and tortillas for professional kitchens"
+  description="Fresh2go makes tortillas, naan, paratha, chapati, pita and pizza bases for restaurants, QSR, hotels and caterers. Ambient and frozen. Request a sample."
+  bare
+  schema={[faqPage(faqs, '/')]}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Fresh2go · Always on the Menu</p>
+        <h1>Flatbreads for professional kitchens, made to your <em class="accent">menu</em> and shelf life</h1>
+        <Answer>Fresh2go makes tortillas, corn tacos, naan, paratha, chapati, pita and pizza bases for restaurants, QSR chains, hotels and caterers. Choose ambient or frozen, pick the size your menu needs, and finish each bread in seconds or minutes. We also make breads to your own specification and pack.</Answer>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/request-a-sample/" data-track="sample_cta_click" data-location="hero">Request a sample <Icon name="arrow" size={20} /></a>
+          <a class="btn btn--ghost" href="/products/">See the range</a>
+        </div>
+      </div>
+      <div class="hero-photo photo">
+        <Image src={photo('tortilla-wrap-salad')} alt="A vegetable-filled tortilla wrap on a plate with a stack of plain tortillas, hummus and pickled onions" widths={[400, 640, 800]} sizes="(min-width: 900px) 560px, 92vw" quality={60} loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="range-h">
+    <div class="container">
+      <p class="eyebrow">The range</p>
+      <h2 id="range-h">One base. <em class="accent">Unlimited</em> menu options.</h2>
+      <p class="lede">Five families of bread, each built for a job on the menu. Open a family to compare sizes, packs and storage.</p>
+      <div class="grid grid--3 cats" data-stagger>
+        {categories.map((c) => (
+          <article class="card card--link cat">
+            <div class="photo cat-img"><Image src={photo(c.photo)} alt={c.photoAlt} widths={[400, 640]} sizes="(min-width: 900px) 360px, 92vw" loading="lazy" /></div>
+            <h3><a href={categoryPath(c)}>{c.name}</a></h3>
+            <p>{c.short}</p>
+            <p class="count">{productsIn(c.slug).length} products</p>
+          </article>
+        ))}
+        <article class="card cat cat--all">
+          <h3>Not sure where to start?</h3>
+          <p>Tell us your cuisine and covers. We will suggest three breads to try.</p>
+          <a class="btn btn--dark" href="/request-a-sample/" data-track="sample_cta_click" data-location="range-grid">Ask for a recommendation</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-h">
+    <div class="container">
+      <p class="eyebrow">Always on the Menu</p>
+      <h2 id="why-h">Why do kitchens keep Fresh2go on the menu?</h2>
+      <p class="lede">A bread earns its place when it is there every shift, behaves the same way every time, and saves the team work. This is how we make that happen.</p>
+      <div class="grid grid--3 pillars" data-stagger>
+        {pillars.map((x) => (
+          <div class="card pillar">
+            <span class="ico"><Icon name={x.icon as any} /></span>
+            <h3>{x.h}</h3>
+            <p>{x.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="use-h">
+    <div class="container">
+      <h2 id="use-h">Roll it. Fold it. <span class="green">Fry it.</span></h2>
+      <p class="lede">The same few bases cover a surprising amount of a menu.</p>
+      <div class="grid grid--3" data-stagger>
+        {uses.map((u) => (
+          <div class="use">
+            <h3>{u.h}</h3>
+            <p>{u.p}</p>
+            <ul>{u.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p class="more"><a href="/recipes/">See menu ideas and recipes</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-h">
+    <div class="container split">
+      <div class="photo" data-reveal>
+        <Image src={photo('wrap-platter')} alt="A serving platter of cut wraps with several fillings, with dips and salads around it" widths={[480, 720]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow">Who we work with</p>
+        <h2 id="who-h">Which Fresh2go service fits your business?</h2>
+        <ul class="aud">
+          {audiences.map((a) => (
+            <li><a href={a.href}><strong>{a.h}</strong><span>{a.p}</span><Icon name="arrow" size={20} /></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} title="Questions about Fresh2go" />
+  <SampleCta />
+</Base>
+
+<style>
+  .hero { padding-block: var(--space-4) var(--space-6); }
+  .hero-grid { display: grid; gap: var(--space-4); align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: var(--space-5); } }
+  .hero-photo { aspect-ratio: 4 / 5; max-height: 640px; }
+  @media (max-width: 899px) { .hero-photo { aspect-ratio: 4 / 3; } }
+  .cats { margin-top: var(--space-4); }
+  @media (min-width: 900px) { .cats { grid-template-columns: repeat(3, 1fr); } }
+  .cat { padding: var(--space-2); display: flex; flex-direction: column; }
+  .cat-img { aspect-ratio: 16 / 10; margin-bottom: var(--space-2); }
+  .cat h3 a { text-decoration: none; }
+  .cat h3, .cat p { padding-inline: 8px; }
+  .count { color: var(--color-muted); font-weight: 600; margin-top: auto; }
+  .cat--all { background: var(--color-primary); border-color: transparent; justify-content: center; padding: var(--space-4); }
+  .cat--all .btn { align-self: flex-start; margin: 8px 0 0 8px; }
+  .pillars { margin-top: var(--space-4); }
+  @media (min-width: 1100px) { .pillars { grid-template-columns: repeat(5, 1fr); gap: 16px; } }
+  .ico { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--color-primary); margin-bottom: var(--space-2); }
+  .green { color: var(--color-primary); }
+  .use { border-top: 3px solid var(--color-primary); padding-top: var(--space-2); }
+  .use h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; }
+  .use ul { padding-left: 1.1em; margin: 0; }
+  .use li { margin-top: 6px; }
+  .use a { display: inline-block; min-height: 32px; }
+  .more { margin-top: var(--space-4); font-weight: 700; }
+  .aud { list-style: none; padding: 0; margin: var(--space-3) 0 0; border-top: 1px solid var(--color-line); }
+  .aud a { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 18px 4px; text-decoration: none; border-bottom: 1px solid var(--color-line); align-items: center; }
+  .aud a:hover strong { text-decoration: underline; }
+  .aud strong { font-size: 1.2rem; }
+  .aud span { grid-column: 1; color: var(--color-muted); }
+  .aud :global(svg) { grid-column: 2; grid-row: 1 / span 2; }
+</style>

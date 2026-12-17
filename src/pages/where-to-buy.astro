@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { facts, fact } from '../data/facts';
+import { groups } from '../data/faqs';
+import { faqPage } from '../data/schema';
+import Faq from '../components/Faq.astro';
+const shops = fact(facts.marketplaces) ?? [];
+const who: Record<string, string> = { BigBasket: 'For home delivery in Indian cities.', JioMart: 'For home delivery across India.', Hyperpure: 'For restaurants and cloud kitchens buying supplies online.' };
+const faqs = groups.find((g) => g.id === 'buying')!.faqs;
+---
+<Base title="Where to buy Fresh2go" description="Buy Fresh2go tortillas and flatbreads on BigBasket and JioMart, or through Hyperpure for restaurants. Businesses can request samples direct." crumbs={[{ name: 'Where to buy', path: '/where-to-buy/' }]} schema={[faqPage(faqs, '/where-to-buy/')]}>
+  <PageHead h1="Where can you buy Fresh2go?" answer="Home cooks in India can buy selected Fresh2go products online on BigBasket and JioMart, and restaurants and cloud kitchens can order through Hyperpure. What you see depends on your city and the partner’s stock. Businesses buying in volume or for export should request samples and trade pricing from our team directly." />
+  <section class="section section--tight container">
+    <ul class="grid grid--3 shops" data-stagger>
+      {shops.map((s) => (
+        <li class="card">
+          <span class="ico"><Icon name="cart" /></span>
+          <h2 class="sh">{s.name}</h2>
+          <p>{who[s.name] ?? ''}</p>
+          <a class="btn btn--dark" href={s.url} target="_blank" rel="noopener" data-track="marketplace_click" data-marketplace={s.name}>Shop on {s.name}<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="section section--green">
+    <div class="container"><h2>Buying for a business?</h2><p class="lede">Restaurants, chains, distributors and importers get samples, spec sheets and trade pricing from our team.</p><a class="btn btn--dark" href="/request-a-sample/" data-track="sample_cta_click" data-location="where-to-buy">Request a sample</a></div>
+  </section>
+  <Faq faqs={faqs} title="Buying questions" />
+</Base>
+<style>
+  .shops { list-style: none; padding: 0; margin: 0; }
+  .sh { font-family: var(--font-body); font-weight: 700; font-size: 1.4rem; }
+  .ico { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--color-primary); margin-bottom: 16px; }
+</style>

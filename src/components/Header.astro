@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/products/', label: 'Products' },
+  { href: '/food-service/', label: 'Food Service' },
+  { href: '/export/', label: 'Export' },
+  { href: '/recipes/', label: 'Recipes' },
+  { href: '/faq/', label: 'FAQ' },
+];
+const current = (h: string) => (path === h || path.startsWith(h) ? 'page' : undefined);
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="home" aria-label="Fresh2go home"><Logo /></a>
+    <nav class="desk" aria-label="Main">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--primary cta" href="/request-a-sample/" data-track="sample_cta_click" data-location="header">Request a sample</a>
+    <details class="mob">
+      <summary aria-label="Menu"><Icon name="menu" /><span class="visually-hidden">Menu</span></summary>
+      <nav aria-label="Main (mobile)">
+        <ul>
+          {nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}
+          <li><a class="btn btn--primary" href="/request-a-sample/" data-track="sample_cta_click" data-location="mobile-menu">Request a sample</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgb(255 251 244 / 0.96); border-bottom: 1px solid var(--color-line); backdrop-filter: saturate(1.2) blur(6px); }
+  .bar { height: var(--header-h); display: flex; align-items: center; gap: var(--space-3); }
+  .home { text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+  .desk { margin-left: auto; }
+  .desk ul, .mob ul { list-style: none; margin: 0; padding: 0; }
+  .desk ul { display: flex; gap: 4px; }
+  .desk a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-weight: 600; border-radius: 999px; }
+  .desk a:hover { background: var(--color-surface); }
+  .desk a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .cta { min-height: 44px; padding: 10px 20px; }
+  .mob { display: none; margin-left: auto; position: relative; }
+  .mob summary { list-style: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; cursor: pointer; border: 2px solid var(--color-foreground); }
+  .mob summary::-webkit-details-marker { display: none; }
+  .mob nav { position: absolute; right: 0; top: calc(100% + 12px); width: min(88vw, 320px); background: var(--color-background); border: 1px solid var(--color-line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; }
+  .mob li a:not(.btn) { display: flex; align-items: center; min-height: 48px; padding: 0 12px; text-decoration: none; font-weight: 700; font-size: 1.125rem; border-radius: 10px; }
+  .mob li a:not(.btn):hover { background: var(--color-surface); }
+  .mob .btn { width: 100%; margin-top: 8px; }
+  @media (max-width: 1023px) { .desk, .cta { display: none; } .mob { display: block; } }
+</style>

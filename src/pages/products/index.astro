@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Answer from '../../components/Answer.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SampleCta from '../../components/SampleCta.astro';
+import { categories, productsIn, categoryPath, productPath, products, CONTENT_UPDATED } from '../../data/products';
+import { collection } from '../../data/schema';
+
+const desc = `The full Fresh2go range: ${products.length} tortillas, Indian flatbreads, pita and pizza bases for professional kitchens, in ambient and frozen formats.`;
+const schema = [collection('Fresh2go product range', '/products/', desc, products.map((p) => ({ name: p.name, path: productPath(p) })))];
+---
+<Base title="Product range: tortillas, naan, paratha, pita and pizza bases" description={desc} crumbs={[{ name: 'Products', path: '/products/' }]} schema={schema}>
+  <section class="page-head container">
+    <h1>Product range</h1>
+    <Answer>Fresh2go makes {products.length} breads for professional kitchens in five families: ambient tortillas, frozen tortillas with corn tacos and nachos, speciality tortillas, Indian flatbreads, and pizza bases and pita. Each product page lists size, pack, storage and ingredients, and every product can be requested as a sample.</Answer>
+    <p class="updated">Last updated <time datetime={CONTENT_UPDATED}>{new Date(CONTENT_UPDATED).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
+    <nav aria-label="Product families" class="jump">
+      <ul class="tags">{categories.map((c) => <li><a class="tag" href={`#${c.slug}`}>{c.name}</a></li>)}</ul>
+    </nav>
+  </section>
+
+  <div class="table-wrap container compare" role="region" aria-label="Range at a glance" tabindex="0">
+    <table>
+      <caption class="visually-hidden">Fresh2go families by format, storage and typical use</caption>
+      <thead><tr><th scope="col">Family</th><th scope="col">Format and storage</th><th scope="col">Sizes</th><th scope="col">Typical use</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="/products/ambient-tortillas/">Ambient tortillas</a></th><td>Ambient, cool and dry</td><td>6″, 8.5″, 10″</td><td>Tacos, lunch rolls, burritos</td></tr>
+        <tr><th scope="row"><a href="/products/frozen-tortillas/">Frozen tortillas, tacos, nachos</a></th><td>Frozen, −18 °C</td><td>6″ to 12″</td><td>Wraps, bowls, paninis, taco bars</td></tr>
+        <tr><th scope="row"><a href="/products/speciality-health-tortillas/">Speciality tortillas</a></th><td>Frozen, −18 °C</td><td>8″ to 11.5″</td><td>Healthy wraps, pinwheels</td></tr>
+        <tr><th scope="row"><a href="/products/indian-flatbreads/">Indian flatbreads</a></th><td>Frozen, −18 °C</td><td>7″ to 9″, 35 g chapati</td><td>Curries, thalis, rolls</td></tr>
+        <tr><th scope="row"><a href="/products/pizza-bases-pita/">Pizza bases and pita</a></th><td>Frozen, −18 °C</td><td>6″ and 8″</td><td>Shawarma, falafel, pizza</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {categories.map((c) => (
+    <section class="section section--tight container" id={c.slug} aria-labelledby={`h-${c.slug}`}>
+      <div class="fam-head">
+        <h2 id={`h-${c.slug}`}><a href={categoryPath(c)}>{c.name}</a></h2>
+        <a href={categoryPath(c)} class="fam-link">About this family</a>
+      </div>
+      <p class="muted">{c.short}</p>
+      <div class="grid grid--4" data-stagger>
+        {productsIn(c.slug).map((p) => <ProductCard p={p} />)}
+      </div>
+    </section>
+  ))}
+  <SampleCta />
+</Base>
+<style>
+  .jump { margin-top: var(--space-3); }
+  .jump .tag { text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; padding-inline: 16px; }
+  .compare { margin-bottom: var(--space-4); }
+  .compare th[scope='row'] { width: auto; }
+  .fam-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+  .fam-head h2 a { text-decoration: none; }
+  .fam-link { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+</style>

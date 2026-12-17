@@ -1,0 +1,83 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Answer from '../../components/Answer.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SampleCta from '../../components/SampleCta.astro';
+import { recipes, iso, type Recipe } from '../../data/recipes';
+import { recipeImage } from '../../data/recipe-image';
+import { productBySlug, fmtList } from '../../data/products';
+import { abs, ORG_ID } from '../../data/schema';
+
+export function getStaticPaths() {
+  return recipes.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Recipe };
+const img = recipeImage(r);
+const jpg = await getImage({ src: img.src, format: 'jpg', width: 1200 });
+const prods = r.products.map((s) => productBySlug(s)!).filter(Boolean);
+const answer = `${r.summary} This ${r.course.toLowerCase()} makes ${r.yield} and takes about ${r.prep + r.cook} minutes, using ${fmtList(prods.slice(0, 2).map((p) => `the Fresh2go ${p.name}`))}. It suits ${r.cuisine.toLowerCase()} menus, cafés and cloud kitchens, and scales up easily for service.`;
+const schema = [{
+  '@type': 'Recipe',
+  '@id': abs(`/recipes/${r.slug}/`) + '#recipe',
+  name: r.name,
+  description: r.summary,
+  image: [abs(jpg.src)],
+  author: { '@id': ORG_ID },
+  recipeCuisine: r.cuisine,
+  recipeCategory: r.course,
+  recipeYield: r.yield,
+  prepTime: iso(r.prep),
+  cookTime: iso(r.cook),
+  totalTime: iso(r.prep + r.cook),
+  keywords: prods.map((p) => p.name).join(', '),
+  recipeIngredient: r.ingredients,
+  recipeInstructions: r.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })),
+}];
+---
+<Base title={`${r.name} recipe`} description={r.summary} crumbs={[{ name: 'Recipes', path: '/recipes/' }, { name: r.name, path: `/recipes/${r.slug}/` }]} schema={schema}>
+  <article>
+    <section class="page-head container split">
+      <div>
+        <p class="eyebrow">{r.cuisine} · {r.course}</p>
+        <h1>{r.name}</h1>
+        <Answer>{answer}</Answer>
+        <dl class="meta">
+          <div><dt>Makes</dt><dd>{r.yield}</dd></div>
+          <div><dt>Prep</dt><dd>{r.prep} min</dd></div>
+          <div><dt>Cook</dt><dd>{r.cook ? `${r.cook} min` : 'No cooking'}</dd></div>
+        </dl>
+      </div>
+      <div class:list={['photo', 'rph', r.image.kind]}><Image src={img.src} alt={r.image.alt} widths={[480, 720]} sizes="(min-width: 900px) 50vw, 100vw" loading="eager" fetchpriority="high" /></div>
+    </section>
+    <section class="section section--tight container two">
+      <div>
+        <h2>What do you need?</h2>
+        <ul class="ing">{r.ingredients.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      <div>
+        <h2>How do you make it?</h2>
+        <ol class="steps">{r.steps.map((s) => <li>{s}</li>)}</ol>
+        {r.tip && <p class="tip"><strong>Kitchen tip:</strong> {r.tip}</p>}
+      </div>
+    </section>
+    <section class="section section--tight container">
+      <h2>Which Fresh2go breads work?</h2>
+      <div class="grid grid--4">{prods.map((p) => <ProductCard p={p} />)}</div>
+    </section>
+  </article>
+  <SampleCta products={r.products} heading={`Put ${r.name.toLowerCase()} on your menu`} />
+</Base>
+<style>
+  .rph { aspect-ratio: 4 / 3; }
+  .rph.pack { background: var(--color-surface); }
+  .rph.pack :global(img) { object-fit: contain; padding: 24px; }
+  .meta { display: flex; gap: var(--space-4); margin: var(--space-3) 0 0; }
+  .meta dt { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); font-weight: 700; }
+  .meta dd { margin: 0; font-weight: 700; font-size: 1.125rem; }
+  .two { display: grid; gap: var(--space-5); }
+  @media (min-width: 900px) { .two { grid-template-columns: 1fr 1.4fr; } }
+  .ing { padding-left: 1.2em; } .ing li + li, .steps li + li { margin-top: 8px; }
+  .steps { padding-left: 1.4em; }
+  .tip { background: var(--color-surface); padding: 16px 20px; border-radius: var(--radius-sm); margin-top: var(--space-3); }
+</style>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { PARENT } from '../data/facts';
+---
+<Base title="Privacy policy" description={`How ${PARENT} uses the details you send through the Fresh2go website.`} crumbs={[{ name: 'Privacy policy', path: '/privacy-policy/' }]}>
+  <PageHead h1="Privacy policy" answer={`This policy explains what ${PARENT} collects through this website, why, and what you can ask us to do with it. In short: we use the details you give in the sample request form only to answer your enquiry, and analytics cookies only with your consent.`} updated />
+  <section class="section section--tight container prose">
+    <p><strong>Draft for legal review before launch.</strong></p>
+    <h2>What do we collect?</h2>
+    <p>When you send a sample request we receive the details you type in: name, company, role, email, phone, country, business type, products, volume, challenge and message. If you accept analytics cookies, we also collect anonymous usage data about the pages you visit.</p>
+    <h2>Why do we use it?</h2>
+    <p>To reply to your request, send samples and spec sheets, and follow up on your enquiry. We do not sell your details. We do not put your email or phone number into analytics.</p>
+    <h2>Who can see it?</h2>
+    <p>Our sales and export teams, and the service providers who host this website and deliver form submissions to us.</p>
+    <h2>How long do we keep it?</h2>
+    <p>For as long as needed to handle your enquiry and any business that follows, then we delete it.</p>
+    <h2>What are your rights?</h2>
+    <p>You can ask to see, correct or delete your details, and withdraw cookie consent at any time by clearing this site’s storage in your browser. Contact us through the <a href="/contact/">contact page</a>.</p>
+  </section>
+</Base>

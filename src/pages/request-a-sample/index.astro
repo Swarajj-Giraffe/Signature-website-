@@ -1,0 +1,183 @@
+---
+import Base from '../../layouts/Base.astro';
+import Answer from '../../components/Answer.astro';
+import { categories, productsIn } from '../../data/products';
+import { businessTypes, volumes, challenges, NOT_SURE } from '../../data/form';
+import { abs, ORG_ID } from '../../data/schema';
+const schema = [{ '@type': 'ContactPage', '@id': abs('/request-a-sample/'), url: abs('/request-a-sample/'), name: 'Request a Fresh2go sample', about: { '@id': ORG_ID } }];
+---
+<Base title="Request a sample" description="Request free Fresh2go samples for your kitchen, chain or market. Tell us what you cook and we will send the breads that fit, with spec sheets." crumbs={[{ name: 'Request a sample', path: '/request-a-sample/' }]} schema={schema}>
+  <section class="page-head container narrow">
+    <p class="eyebrow">Request a sample</p>
+    <h1>Let’s build your menu <em class="accent">together</em></h1>
+    <Answer>Tell us about your kitchen or business and which breads you want to try. Our team reads every request, checks it against your menu and volumes, and contacts you to arrange samples and spec sheets. Fields marked required are all we need to start; the rest helps us send the right breads.</Answer>
+  </section>
+
+  <section class="container narrow form-wrap">
+    <div class="form-error" id="form-error" role="alert" tabindex="-1" hidden></div>
+    <form id="sample-form" action="/api/sample/" method="post">
+      <fieldset>
+        <legend>About you</legend>
+        <div class="row">
+          <div class="field"><label for="f-name">Name <span class="req">(required)</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" /><p class="err" id="e-name"></p></div>
+          <div class="field"><label for="f-company">Company <span class="req">(required)</span></label><input id="f-company" name="company" autocomplete="organization" required aria-describedby="e-company" /><p class="err" id="e-company"></p></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-role">Your role</label><input id="f-role" name="role" autocomplete="organization-title" placeholder="e.g. Head chef, purchase manager" /></div>
+          <div class="field"><label for="f-email">Work email <span class="req">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email" /><p class="err" id="e-email"></p></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="h-phone e-phone" /><p class="hint" id="h-phone">With country code, so we can reach you on WhatsApp.</p><p class="err" id="e-phone"></p></div>
+          <div class="field"><label for="f-country">Country <span class="req">(required)</span></label><input id="f-country" name="country" autocomplete="country-name" required value="India" aria-describedby="e-country" /><p class="err" id="e-country"></p></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tell us about your operation</legend>
+        <div class="field"><label for="f-business">Type of business <span class="req">(required)</span></label>
+          <select id="f-business" name="business_type" required aria-describedby="e-business_type">
+            <option value="">Choose one</option>
+            {businessTypes.map((b) => <option>{b}</option>)}
+          </select><p class="err" id="e-business_type"></p></div>
+        <div class="row">
+          <div class="field"><label for="f-volume">Expected monthly volume</label>
+            <select id="f-volume" name="volume"><option value="">Choose one</option>{volumes.map((v) => <option>{v}</option>)}</select></div>
+          <div class="field"><label for="f-challenge">Biggest challenge with bread today</label>
+            <select id="f-challenge" name="challenge"><option value="">Choose one</option>{challenges.map((v) => <option>{v}</option>)}</select></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What are you looking to develop?</legend>
+        <p class="hint">Tick the breads you want to try.</p>
+        <label class="check notsure"><input type="checkbox" name="products" value={NOT_SURE} /> Not sure: recommend a format</label>
+        {categories.map((c) => (
+          <details class="pgroup" data-group={c.slug}>
+            <summary>{c.name} <span class="picked" aria-live="polite"></span></summary>
+            <div class="checks">
+              {productsIn(c.slug).map((p) => <label class="check"><input type="checkbox" name="products" value={p.slug} /> {p.name}</label>)}
+            </div>
+          </details>
+        ))}
+        <div class="field" style="margin-top:24px"><label for="f-message">Anything else?</label><textarea id="f-message" name="message" rows="5" placeholder="Your menu, dishes, current bread or a custom brief."></textarea></div>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <p class="hint">We use your details only to reply to this request. See our <a href="/privacy-policy/">privacy policy</a>.</p>
+      <button class="btn btn--primary submit" type="submit">Request your sample</button>
+    </form>
+  </section>
+</Base>
+<style>
+  .narrow { max-width: 820px; }
+  .form-wrap { padding-bottom: var(--space-7); }
+  fieldset { border: 0; padding: 0; margin: 0 0 var(--space-5); }
+  legend { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: var(--space-2); }
+  .row { display: grid; gap: 0 var(--space-3); }
+  @media (min-width: 700px) { .row { grid-template-columns: 1fr 1fr; } }
+  .field { margin-bottom: var(--space-3); }
+  label { display: block; font-weight: 700; margin-bottom: 6px; }
+  .req { font-weight: 400; color: var(--color-muted); font-size: 0.9375rem; }
+  input:not([type='checkbox']), select, textarea {
+    width: 100%; min-height: 48px; padding: 12px 14px; font: inherit; font-size: 1rem; color: inherit;
+    background: #fff; border: 1.5px solid #8a8574; border-radius: 10px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--color-foreground); outline-offset: 1px; border-color: var(--color-foreground); }
+  [aria-invalid='true'] { border-color: var(--color-error) !important; border-width: 2px !important; }
+  .err { color: var(--color-error); font-weight: 600; font-size: 0.9375rem; margin: 6px 0 0; }
+  .err:empty { display: none; }
+  .hint { color: var(--color-muted); font-size: 0.9375rem; margin: 6px 0 0; }
+  .check { display: flex; align-items: center; gap: 12px; font-weight: 500; min-height: 44px; padding: 4px 0; cursor: pointer; }
+  .check input { width: 22px; height: 22px; accent-color: var(--color-foreground); flex: none; }
+  .notsure { font-weight: 700; margin: 8px 0; }
+  .pgroup { border: 1px solid var(--color-line); border-radius: 12px; background: #fff; margin-top: 10px; }
+  .pgroup summary { cursor: pointer; padding: 14px 16px; font-weight: 700; min-height: 48px; }
+  .picked { font-weight: 500; color: var(--color-muted); }
+  .checks { padding: 0 16px 12px; display: grid; gap: 0 16px; }
+  @media (min-width: 700px) { .checks { grid-template-columns: 1fr 1fr; } }
+  .hp { position: absolute; left: -9999px; }
+  .submit { width: 100%; min-height: 56px; font-size: 1.125rem; margin-top: var(--space-2); }
+  .submit[disabled] { opacity: 0.7; cursor: progress; }
+  .form-error { border: 2px solid var(--color-error); border-radius: 12px; padding: 16px 20px; margin-bottom: var(--space-3); background: #fff; }
+  .form-error ul { margin: 8px 0 0; padding-left: 1.2em; }
+</style>
+<script>
+  import { pushEvent } from '../../scripts/track';
+  const form = document.getElementById('sample-form') as HTMLFormElement;
+  form.noValidate = true; // JS takes over validation; without JS the browser checks required fields
+  const box = document.getElementById('form-error')!;
+  const params = new URLSearchParams(location.search);
+
+  // Pre-fill products (from a product page) and business/country (from Export or Food Service).
+  const pre = (params.get('products') ?? '').split(',').filter(Boolean);
+  form.querySelectorAll<HTMLInputElement>('input[name=products]').forEach((cb) => {
+    if (pre.includes(cb.value)) { cb.checked = true; (cb.closest('details') as HTMLDetailsElement | null)?.setAttribute('open', ''); }
+  });
+  const country = params.get('country'); if (country) (form.elements.namedItem('country') as HTMLInputElement).value = country;
+  const biz: Record<string, string> = { 'food-service': 'Restaurant or QSR chain', importer: 'Importer', 'private-label': 'Private-label brand' };
+  const b = biz[params.get('business') ?? '']; if (b) (form.elements.namedItem('business_type') as HTMLSelectElement).value = b;
+
+  const updateCounts = () => form.querySelectorAll<HTMLDetailsElement>('.pgroup').forEach((g) => {
+    const n = g.querySelectorAll('input:checked').length;
+    g.querySelector('.picked')!.textContent = n ? `(${n} selected)` : '';
+  });
+  form.addEventListener('change', updateCounts); updateCounts();
+
+  const rules: Record<string, (v: string) => string> = {
+    name: (v) => (v ? '' : 'Enter your name.'),
+    company: (v) => (v ? '' : 'Enter your company or business name.'),
+    email: (v) => (!v ? 'Enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter an email address like name@company.com.'),
+    phone: (v) => (!v || /^[+\d][\d\s()-]{6,}$/.test(v) ? '' : 'Enter a phone number with country code, like +91 98000 00000.'),
+    country: (v) => (v ? '' : 'Enter your country.'),
+    business_type: (v) => (v ? '' : 'Choose your type of business.'),
+  };
+  const show = (name: string, msg: string) => {
+    const el = form.elements.namedItem(name) as HTMLInputElement;
+    const e = document.getElementById(`e-${name}`); if (e) e.textContent = msg;
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  };
+  // Inline validation on blur, re-checked as the user fixes a field.
+  Object.keys(rules).forEach((name) => {
+    const el = form.elements.namedItem(name) as HTMLInputElement;
+    el.addEventListener('blur', () => show(name, rules[name](el.value.trim())));
+    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) show(name, rules[name](el.value.trim())); });
+  });
+
+  let sending = false;
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (sending) return;
+    const fd = new FormData(form);
+    const errs = Object.entries(rules).map(([k, fn]) => [k, fn(String(fd.get(k) ?? '').trim())] as const).filter(([, m]) => m);
+    Object.keys(rules).forEach((k) => show(k, ''));
+    errs.forEach(([k, m]) => show(k, m));
+    if (errs.length) {
+      box.hidden = false;
+      box.innerHTML = `<strong>Please fix ${errs.length === 1 ? 'one field' : `${errs.length} fields`}:</strong><ul>${errs.map(([k, m]) => `<li><a href="#${(form.elements.namedItem(k) as HTMLElement).id}">${m}</a></li>`).join('')}</ul>`;
+      box.focus();
+      return;
+    }
+    box.hidden = true;
+    sending = true;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    const body = Object.fromEntries([...fd.keys()].map((k) => [k, k === 'products' ? fd.getAll(k) : fd.get(k)]));
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw Object.assign(new Error('send'), { data });
+      // Fires once, only after the server confirms. No personal data.
+      pushEvent('generate_lead', { form_name: 'sample_request', business_type: String(body.business_type), country: String(body.country), products: (body.products as string[]).join(',') || 'none' });
+      sessionStorage.setItem('f2g-lead', '1');
+      location.assign('/request-a-sample/thanks/');
+    } catch (e: any) {
+      const fe = e?.data?.errors as Record<string, string> | undefined;
+      if (fe) Object.entries(fe).forEach(([k, m]) => show(k, m));
+      box.hidden = false;
+      box.textContent = fe ? 'Please check the highlighted fields.' : 'We could not send your request. Please try again, or email our team.';
+      box.focus();
+      sending = false; btn.disabled = false; btn.textContent = 'Request your sample';
+    }
+  });
+</script>

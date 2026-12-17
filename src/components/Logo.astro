@@ -1,0 +1,10 @@
+---
+/* Placeholder wordmark until the Fresh2go logo files arrive [TO CONFIRM]. */
+const { size = 'md' } = Astro.props as { size?: 'md' | 'lg' };
+---
+<span class:list={['logo', `logo--${size}`]} aria-hidden="true">Fresh<span class="two">2</span>go</span>
+<style>
+  .logo { font-family: var(--font-display); font-size: 1.6rem; line-height: 1; letter-spacing: -0.01em; display: inline-flex; align-items: center; white-space: nowrap; }
+  .logo--lg { font-size: 2.6rem; }
+  .two { display: inline-grid; place-items: center; background: var(--color-primary); color: var(--color-foreground); border-radius: 999px; width: 1.05em; height: 1.05em; margin-inline: 0.04em; font-size: 0.9em; }
+</style>

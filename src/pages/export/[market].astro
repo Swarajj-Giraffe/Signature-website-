@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SampleCta from '../../components/SampleCta.astro';
+import Icon from '../../components/Icon.astro';
+import { markets, type Market } from '../../data/markets';
+import { productBySlug } from '../../data/products';
+import { faqPage } from '../../data/schema';
+export function getStaticPaths() { return markets.map((m) => ({ params: { market: m.slug }, props: { m } })); }
+const { m } = Astro.props as { m: Market };
+const path = `/export/${m.slug}/`;
+---
+<Base title={`Export to the ${m.name}: Fresh2go breads for importers`} description={m.answer.slice(0, 155).replace(/\s\S*$/, '…')} crumbs={[{ name: 'Export', path: '/export/' }, { name: m.name, path }]} schema={[faqPage(m.faqs, path)]}>
+  <PageHead eyebrow={`Export · ${m.name}`} h1={m.h1} answer={m.answer} updated>
+    <div class="btn-row"><a class="btn btn--primary" href={`/request-a-sample/?business=importer&country=${encodeURIComponent(m.country)}`} data-track="sample_cta_click" data-location={`export-${m.slug}`}>Request samples for the {m.name}</a></div>
+  </PageHead>
+  <section class="section section--surface">
+    <div class="container split">
+      <div class="prose"><h2>Who buys Fresh2go in the {m.name}?</h2><p>{m.buyers}</p></div>
+      <div>
+        <h2>What do importers need from us?</h2>
+        <ul class="ticks">{m.needs.map((n) => <li><Icon name="check" size={20} />{n}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>Which breads should you start with?</h2>
+      <div class="grid grid--4" data-stagger>
+        {m.picks.map((p) => <div class="pick"><ProductCard p={productBySlug(p.slug)!} /><p class="why">{p.why}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <Faq faqs={m.faqs} title={`Questions from ${m.name} buyers`} />
+  <SampleCta heading={`Request samples for the ${m.name}`} text="Tell us your channel and monthly volume. Our export team will reply with samples, documents and a quotation." />
+</Base>
+<style>
+  .ticks { list-style: none; padding: 0; margin: 0; }
+  .ticks li { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; }
+  .ticks :global(svg) { flex: none; margin-top: 3px; }
+  .pick { display: flex; flex-direction: column; gap: 8px; }
+  .why { margin: 0; font-size: 1rem; }
+</style>

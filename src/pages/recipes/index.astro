@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import SampleCta from '../../components/SampleCta.astro';
+import { recipes } from '../../data/recipes';
+import { recipeImage } from '../../data/recipe-image';
+import { collection } from '../../data/schema';
+const desc = 'Menu ideas for professional kitchens using Fresh2go tortillas, naan, paratha, chapati and pita: quesadillas, shawarma rolls, chapati nachos and more.';
+---
+<Base title="Recipes and menu ideas" description={desc} crumbs={[{ name: 'Recipes', path: '/recipes/' }]} schema={[collection('Fresh2go recipes', '/recipes/', desc, recipes.map((r) => ({ name: r.name, path: `/recipes/${r.slug}/` })))]}>
+  <PageHead h1="Recipes and menu ideas" answer={`These ${recipes.length} recipes show how a few Fresh2go breads stretch across a menu: tortillas become quesadillas, panini wraps and sushi rounds, chapatis become nachos and samosas, and naan becomes pizza. Each recipe lists the bread to use, the method and the yield, ready to adapt to your kitchen.`} />
+  <section class="section section--tight container">
+    <ul class="grid grid--3 plain" data-stagger>
+      {recipes.map((r) => {
+        const img = recipeImage(r);
+        return (
+          <li class="card card--link rc">
+            <div class="photo rimg"><Image src={img.src} alt={r.image.alt} widths={[400, 640]} sizes="(min-width: 900px) 360px, 92vw" loading="lazy" class:list={[r.image.kind]} /></div>
+            <p class="eyebrow">{r.cuisine} · {r.course}</p>
+            <h2 class="rt"><a href={`/recipes/${r.slug}/`}>{r.name}</a></h2>
+            <p>{r.summary}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+  <SampleCta heading="Want ideas for your own menu?" text="Send us your menu with a sample request and we will suggest breads and dishes that fit it." />
+</Base>
+<style>
+  .plain { list-style: none; padding: 0; margin: 0; }
+  .rc { padding: var(--space-2); }
+  .rimg { aspect-ratio: 16 / 10; margin-bottom: var(--space-2); }
+  .rimg :global(img.pack) { object-fit: contain; padding: 12px; }
+  .rt { font-family: var(--font-body); font-weight: 700; font-size: 1.25rem; margin-bottom: 6px; }
+  .rt a { text-decoration: none; }
+</style>

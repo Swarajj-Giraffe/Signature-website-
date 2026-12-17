@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import SampleCta from '../components/SampleCta.astro';
+import Icon from '../components/Icon.astro';
+import { photo } from '../data/images';
+import { foodServiceFaqs } from '../data/faqs';
+import { faqPage } from '../data/schema';
+const segments = [
+  { h: 'QSR and restaurant chains', p: 'One bread spec across every outlet. Pick sizes that match your portion plan and pack counts that match your shift pattern.', items: ['8″ and 10″ tortillas for wraps and burritos', '8″ round pita for shawarma', '8″ pizza base for personal pizzas'] },
+  { h: 'Cloud kitchens', p: 'Breads that finish in seconds and hold up in a delivery box, from one storage format that fits a small kitchen.', items: ['Ambient tortillas when freezer space is short', 'Chapati and paratha for meal boxes', 'Grill-mark tortillas for pressed wraps'] },
+  { h: 'Hotels, buffets and banqueting', p: 'Indian, Middle Eastern and Mexican breads from one supplier, so the buffet line covers every station.', items: ['Naan, laccha and Malabar paratha', 'Pita pockets for mezze', 'Spinach and beetroot tortillas for platters'] },
+  { h: 'Cafés and caterers', p: 'Bases for quick menus and canapés that look made in-house.', items: ['Tortilla pinwheels and sushi rounds', 'Grill-mark panini wraps', 'Pita crisps with dips'] },
+];
+const steps = [
+  ['Tell us your menu', 'Share your dishes, covers and current bread. Our team suggests sizes and formats to try.'],
+  ['Trial the samples', 'We send samples with spec sheets. Your chefs test them on your line and in your packaging.'],
+  ['Agree the spec', 'Lock the sizes, packs and delivery pattern, or ask us to develop a bread to your own spec.'],
+  ['Stay on the menu', 'Our team stays in touch on forecasts and new menu ideas, so the bread is there every shift.'],
+];
+---
+<Base title="Food service: breads for restaurants, QSR, hotels and caterers" description="Fresh2go supplies tortillas, naan, paratha, chapati, pita and pizza bases to restaurant and QSR chains, cloud kitchens, hotels and caterers. Request a trial." crumbs={[{ name: 'Food service', path: '/food-service/' }]} schema={[faqPage(foodServiceFaqs, '/food-service/')]}>
+  <PageHead eyebrow="Always on the Menu" h1="Breads for restaurant chains, QSR, hotels and caterers" answer="Fresh2go supplies professional kitchens with tortillas, corn tacos, naan, paratha, chapati, pita and pizza bases in ambient and frozen formats. Choose the sizes your menu needs, trial them on your own line, and agree a spec your outlets can rely on. We can also develop a bread to your recipe." photo="grill-mark-wraps" photoAlt="Grill-marked chicken wraps on a wooden board">
+    <div class="btn-row"><a class="btn btn--primary" href="/request-a-sample/?business=food-service" data-track="sample_cta_click" data-location="food-service-head">Request a trial</a></div>
+  </PageHead>
+
+  <section class="section section--surface" aria-labelledby="seg-h">
+    <div class="container">
+      <h2 id="seg-h">Which breads suit your kitchen?</h2>
+      <div class="grid grid--2" data-stagger>
+        {segments.map((s) => (
+          <div class="card">
+            <h3>{s.h}</h3>
+            <p>{s.p}</p>
+            <ul class="ticks">{s.items.map((i) => <li><Icon name="check" size={20} />{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-h">
+    <div class="container">
+      <h2 id="how-h">How does a trial work?</h2>
+      <ol class="grid grid--4 steps" data-stagger>
+        {steps.map(([h, p], i) => <li class="card"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container split">
+      <div class="photo" data-reveal><Image src={photo('corn-nachos-bowl')} alt="A bowl of corn nachos topped with cheese and jalapeños, with salsa and guacamole" widths={[480, 720]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" /></div>
+      <div class="prose">
+        <h2>Why does the base matter so much?</h2>
+        <p>The bread is the part of a wrap, roll or taco that every guest touches first. When it tears, dries out or changes size between deliveries, your team works around it and your food cost drifts.</p>
+        <p>Every Fresh2go product page lists the size, pack, storage and heating method, so you can plan portions and train staff from the spec, not from guesswork.</p>
+        <p><a href="/products/">Compare the range</a> · <a href="/quality/">How we control quality</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={foodServiceFaqs} title="Food-service questions" />
+  <SampleCta />
+</Base>
+<style>
+  .ticks { list-style: none; padding: 0; margin: 0; }
+  .ticks li { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; }
+  .ticks :global(svg) { flex: none; margin-top: 3px; }
+  .steps { list-style: none; padding: 0; margin: var(--space-3) 0 0; }
+</style>

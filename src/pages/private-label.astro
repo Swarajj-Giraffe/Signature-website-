@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import SampleCta from '../components/SampleCta.astro';
+import { groups } from '../data/faqs';
+import { faqPage } from '../data/schema';
+const faqs = groups.find((g) => g.id === 'private-label')!.faqs;
+const options = [
+  ['Size and thickness', 'From small tacos to large wraps, matched to your portion and packaging.'],
+  ['Recipe and flavour', 'Flour blend, oil, colour and seasoning, developed with your team.'],
+  ['Format', 'Ambient or frozen, depending on your channel and supply chain.'],
+  ['Pack and label', 'Pack count, pack type and your brand on the label.'],
+];
+---
+<Base title="Private label and custom breads" description="Fresh2go develops tortillas and flatbreads to your specification and packs them under your brand, for retail, food service and export." crumbs={[{ name: 'Private label', path: '/private-label/' }]} schema={[faqPage(faqs, '/private-label/')]}>
+  <PageHead eyebrow="Made to your spec" h1="Private-label tortillas and flatbreads, made to your spec" answer="Fresh2go develops tortillas and flatbreads to a client’s specification and packs them under the client’s brand. You choose the size, recipe, format, pack and label; we develop samples, test them with your team and move into production. It suits retailers, restaurant chains, importers and food brands." photo="flatbread-pizzas" photoAlt="Rectangular flatbreads topped with tomato, egg, avocado and salad">
+    <div class="btn-row"><a class="btn btn--primary" href="/request-a-sample/?business=private-label" data-track="sample_cta_click" data-location="private-label-head">Start a development brief</a></div>
+  </PageHead>
+  <section class="section section--surface">
+    <div class="container">
+      <h2>What can you customise?</h2>
+      <div class="grid grid--4" data-stagger>{options.map(([h, p]) => <div class="card"><h3>{h}</h3><p>{p}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <h2>How does development work?</h2>
+      <ol>
+        <li><strong>Brief.</strong> Tell us the product, channel, target market, volume and any reference product.</li>
+        <li><strong>Samples.</strong> We make development samples for your team to test.</li>
+        <li><strong>Specification.</strong> We agree the recipe, size, pack, label and shelf-life target in writing.</li>
+        <li><strong>Production.</strong> The agreed spec moves into regular production under our quality system.</li>
+      </ol>
+      <p>Already know the bread you want? Start from one of our <a href="/products/">existing products</a> and change only what you need.</p>
+    </div>
+  </section>
+  <Faq faqs={faqs} title="Private-label questions" />
+  <SampleCta heading="Let’s build your menu together" text="Send a short brief and we will come back with questions and a plan for samples." />
+</Base>
