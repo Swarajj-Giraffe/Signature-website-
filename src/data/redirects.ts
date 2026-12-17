@@ -1,5 +1,5 @@
 /**
- * 301 map from the old WordPress site. Source of truth for astro.config redirects and the README table.
+ * 301 map from the old WordPress site. Covers every URL in the old Yoast sitemap (pages, posts, categories, portfolio, author) as of 17 Dec 2026. Source of truth for astro.config redirects and the README table.
  * Keys are old paths (with trailing slash). Add every URL from the old Yoast sitemap here.
  */
 export const redirects: Record<string, string> = {
@@ -23,4 +23,52 @@ export const redirects: Record<string, string> = {
   '/brouchure/': '/products/',
   '/blogs/': '/recipes/',
   '/blog-category/': '/recipes/',
+  // From the old Yoast sitemap (fetched 17 Dec 2026): pages
+  '/nachos-tacos/': '/products/frozen-tortillas/',
+  '/about-us/': '/about/',
+  '/careers/': '/contact/', // no careers page on the new site
+  '/pita/': '/products/pizza-bases-pita/',
+  '/lacha-malbar-paratha/': '/products/indian-flatbreads/',
+  '/chapati/': '/products/chapati-35g/',
+  '/fresh-naan/': '/products/restaurant-style-naan/',
+  '/fresh-chapati/': '/products/chapati-35g/',
+  '/fresh-pizza/': '/products/8in-pizza-base/',
+  '/fresh-pita/': '/products/pizza-bases-pita/',
+  '/disclosure/': '/privacy-policy/',
+  '/portfolio_page/': '/',
+  '/portfolio_page/tortilla-wrap/': '/products/',
+  '/elementor-hf/footer/': '/',
+  '/masonry-gallery-category/main/': '/',
+  '/author/cyrus/': '/recipes/',
+  // Old blog posts: closest recipe, else the bread they use
+  '/5-delicious-ramzan-inspired-tortilla-recipes/': '/recipes/',
+  '/pizza-base-panini/': '/products/8in-pizza-base/',
+  '/garlic-bread-pizza-sticks-secondary-dish/': '/products/8in-pizza-base/',
+  '/veggie-delight-pizza/': '/products/8in-pizza-base/',
+  '/margherita-pizza/': '/products/8in-pizza-base/',
+  '/mini-pizza-bites-finger-food/': '/products/8in-pizza-base/',
+  '/pita-chips-with-yogurt-dip/': '/recipes/pita-crisps/',
+  '/roasted-veggie-pita-wrap/': '/products/8in-round-pita/',
+  '/falafel-stuffed-pita-secondary-dish/': '/products/6in-pita-pockets/',
+  '/classic-veggie-pita-pocket/': '/products/6in-pita-pockets/',
+  '/pita-pizza-with-pesto/': '/products/pizza-bases-pita/',
+  '/tortilla-samosas-secondary-dish/': '/recipes/',
+  '/tortilla-breakfast-roll/': '/recipes/breakfast-burrito/',
+  '/grilled-veggie-tortilla-pizza/': '/products/frozen-tortillas/',
+  '/tortilla-chips-with-guacamole-dip/': '/products/corn-nachos/',
+  '/veggie-fiesta-wrap/': '/recipes/',
+  '/gluten-free-bread/': '/products/', // no gluten-free product in the range
+  // Old blog categories
+  '/category/type-of-bread/': '/products/',
+  '/category/type-of-bread/indian-breads/': '/products/indian-flatbreads/',
+  '/category/type-of-bread/pita/': '/products/pizza-bases-pita/',
+  '/category/type-of-bread/pizza-base/': '/products/pizza-bases-pita/',
+  '/category/type-of-bread/tortilla/': '/products/frozen-tortillas/',
+  '/category/prep-time/': '/recipes/',
+  '/category/prep-time/30-to-60-mins/': '/recipes/',
+  '/category/prep-time/under-30-mins/': '/recipes/',
+  '/category/health-preference/': '/recipes/',
+  '/category/health-preference/normal/': '/recipes/',
+  '/category/preference/': '/recipes/',
+  '/category/preference/vegetarian/': '/recipes/',
 };

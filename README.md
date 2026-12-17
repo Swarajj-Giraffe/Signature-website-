@@ -71,7 +71,7 @@ Every fact in `facts.ts` has `approved: true|false` and a `source`. Pages, JSON-
 - **Photos** are crops from the 2026 catalogue. Replace them with the original high-resolution files.
 - **Marketplace links** go to each store's home page. Swap in the Fresh2go store or search URLs.
 - **Privacy policy** is a draft for legal review.
-- **Redirects**: `/pancake-2/` and `/folded-flatbread-2/` point to the range because those products are not in the current list. The full old Yoast sitemap still needs adding (the old site was not reachable from the build environment).
+- **Redirects**: `/pancake-2/` and `/folded-flatbread-2/` point to the range because those products are not in the current list. Every URL in the old Yoast sitemap (67, fetched 17 Dec 2026) now has a 301; old blog posts go to the closest recipe or to the bread they use. `/careers/` goes to Contact because there is no careers page.
 
 ## Redirect map (301)
 
@@ -97,6 +97,51 @@ Every fact in `facts.ts` has `approved: true|false` and a `source`. Pages, JSON-
 | `/brouchure/` | `/products/` |
 | `/blogs/` | `/recipes/` |
 | `/blog-category/` | `/recipes/` |
+| `/nachos-tacos/` | `/products/frozen-tortillas/` |
+| `/about-us/` | `/about/` |
+| `/careers/` | `/contact/` |
+| `/pita/` | `/products/pizza-bases-pita/` |
+| `/lacha-malbar-paratha/` | `/products/indian-flatbreads/` |
+| `/chapati/` | `/products/chapati-35g/` |
+| `/fresh-naan/` | `/products/restaurant-style-naan/` |
+| `/fresh-chapati/` | `/products/chapati-35g/` |
+| `/fresh-pizza/` | `/products/8in-pizza-base/` |
+| `/fresh-pita/` | `/products/pizza-bases-pita/` |
+| `/disclosure/` | `/privacy-policy/` |
+| `/portfolio_page/` | `/` |
+| `/portfolio_page/tortilla-wrap/` | `/products/` |
+| `/elementor-hf/footer/` | `/` |
+| `/masonry-gallery-category/main/` | `/` |
+| `/author/cyrus/` | `/recipes/` |
+| `/5-delicious-ramzan-inspired-tortilla-recipes/` | `/recipes/` |
+| `/pizza-base-panini/` | `/products/8in-pizza-base/` |
+| `/garlic-bread-pizza-sticks-secondary-dish/` | `/products/8in-pizza-base/` |
+| `/veggie-delight-pizza/` | `/products/8in-pizza-base/` |
+| `/margherita-pizza/` | `/products/8in-pizza-base/` |
+| `/mini-pizza-bites-finger-food/` | `/products/8in-pizza-base/` |
+| `/pita-chips-with-yogurt-dip/` | `/recipes/pita-crisps/` |
+| `/roasted-veggie-pita-wrap/` | `/products/8in-round-pita/` |
+| `/falafel-stuffed-pita-secondary-dish/` | `/products/6in-pita-pockets/` |
+| `/classic-veggie-pita-pocket/` | `/products/6in-pita-pockets/` |
+| `/pita-pizza-with-pesto/` | `/products/pizza-bases-pita/` |
+| `/tortilla-samosas-secondary-dish/` | `/recipes/` |
+| `/tortilla-breakfast-roll/` | `/recipes/breakfast-burrito/` |
+| `/grilled-veggie-tortilla-pizza/` | `/products/frozen-tortillas/` |
+| `/tortilla-chips-with-guacamole-dip/` | `/products/corn-nachos/` |
+| `/veggie-fiesta-wrap/` | `/recipes/` |
+| `/gluten-free-bread/` | `/products/` |
+| `/category/type-of-bread/` | `/products/` |
+| `/category/type-of-bread/indian-breads/` | `/products/indian-flatbreads/` |
+| `/category/type-of-bread/pita/` | `/products/pizza-bases-pita/` |
+| `/category/type-of-bread/pizza-base/` | `/products/pizza-bases-pita/` |
+| `/category/type-of-bread/tortilla/` | `/products/frozen-tortillas/` |
+| `/category/prep-time/` | `/recipes/` |
+| `/category/prep-time/30-to-60-mins/` | `/recipes/` |
+| `/category/prep-time/under-30-mins/` | `/recipes/` |
+| `/category/health-preference/` | `/recipes/` |
+| `/category/health-preference/normal/` | `/recipes/` |
+| `/category/preference/` | `/recipes/` |
+| `/category/preference/vegetarian/` | `/recipes/` |
 
 ## Tracking
 
