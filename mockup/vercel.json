@@ -136,6 +136,136 @@
    "permanent": true
   },
   {
+   "source": "/5-delicious-ramzan-inspired-tortilla-recipes/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/pizza-base-panini/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/garlic-bread-pizza-sticks-secondary-dish/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/veggie-delight-pizza/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/margherita-pizza/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/pita-chips-with-yogurt-dip/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/roasted-veggie-pita-wrap/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/falafel-stuffed-pita-secondary-dish/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/pita-pizza-with-pesto/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/classic-veggie-pita-pocket/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/tortilla-samosas-secondary-dish/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/tortilla-breakfast-roll/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/grilled-veggie-tortilla-pizza/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/tortilla-chips-with-guacamole-dip/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/veggie-fiesta-wrap/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/mini-pizza-bites-finger-food/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/gluten-free-bread/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/careers/",
+   "destination": "/#about",
+   "permanent": true
+  },
+  {
+   "source": "/privacy-policy-2/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/disclosure/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/:path*",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio_page/:path*",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/category/:path*",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/masonry-gallery-category/:path*",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/author/:path*",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/elementor-hf/:path*",
+   "destination": "/",
+   "permanent": true
+  },
+  {
    "source": "/(.*)",
    "has": [
     {
