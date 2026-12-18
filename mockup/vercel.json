@@ -92,7 +92,7 @@
   },
   {
    "source": "/fresh2go/",
-   "destination": "/#shops",
+   "destination": "/#home",
    "permanent": true
   },
   {
@@ -102,7 +102,7 @@
   },
   {
    "source": "/why-signature-food/",
-   "destination": "/#technology",
+   "destination": "/#line",
    "permanent": true
   },
   {
