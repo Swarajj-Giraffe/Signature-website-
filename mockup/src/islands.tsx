@@ -51,3 +51,6 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-hairline-mount]')
     }
   });
 }
+
+/* GSAP: the hero's line photographs, counting figures, the render and the line figures drawing in */
+import('./gsap-motion');

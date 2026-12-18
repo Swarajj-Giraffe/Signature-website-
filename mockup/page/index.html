@@ -18,7 +18,7 @@
 <meta name="page-type" content="product">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -33,6 +33,7 @@
   --p-inv-accent: #f6f1e7; --p-inv-accent-ink: #2b241e; --p-inv-action: #f6f1e7; --p-inv-action-ink: #2b241e;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --display-weight: 400;
   --display-tracking: -0.012em;
   --display-tracking-xl: -0.016em;
@@ -50,8 +51,6 @@
 <!-- page CSS: only inside a visual (the hairline figures, the year, the develop frame) -->
 <style>
   .menu-card .panel { --p-h: 200px; }
-  /* the render frame stops at the stage foot, 24px above the fold, so the hero holds it whole */
-  .hero--product .hero__stage > [data-product] { inset: -7% 0 0; }
   /* hairline line figures: plate = the ground they sit on, strokes from the page ink */
   .figure { margin: 0; aspect-ratio: 5 / 4; position: relative; border-radius: var(--r-lg); background: var(--surface);
     --hairline-plate: var(--surface); --hairline-hi: var(--p-accent); --hairline-edge: #6a5f54; --hairline-mid: #b3a794; --hairline-lo: #d9cfbe; --hairline-stroke: 1; }
@@ -77,22 +76,56 @@
   .form-card :is(.astryx-text-input > input, .astryx-selector > button) { align-self: stretch; min-height: 46px; }
   #sample .form-card { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-8); }
   @media (max-width: 1023px) { .develop { margin-top: var(--s-7); } }
-  /* on a laptop the three technology cards share the section's second screen: each drawing takes what the words leave */
-  @media (min-width: 1024px) {
-    #technology > .wrap > .grid > .card { display: flex; flex-direction: column; }
-    #technology > .wrap > .grid > .card > figure { flex: 1 1 auto; aspect-ratio: auto; min-height: 0; margin-top: var(--s-5); }
-  }
-  /* below the laptop the three technology cards stack: each sets its drawing beside its words, so the section stays two screens */
-  @media (max-width: 1023px) {
-    #technology .card { --fig: 200px; display: grid; grid-template-columns: minmax(0, 1fr) var(--fig); column-gap: var(--s-5); row-gap: var(--s-3); align-items: start; }
-    #technology .card > :not(figure) { grid-column: 1; }
-    #technology .card > figure { grid-column: 2; grid-row: 1 / span 2; width: var(--fig); aspect-ratio: 1; margin: 0; }
-    /* the two kitchen tiles sit side by side: portrait pictures fill the screen they share */
-    #kitchens .tile--wide { --tile-ratio: 4 / 5; }
-    #technology .line-photo { aspect-ratio: 16 / 9; }
-  }
-  @media (max-width: 639px) { #about .team-photo { aspect-ratio: 1; } #technology .line-photo { aspect-ratio: 5 / 4; } #technology .card { --fig: 112px; } #kitchens .tile--wide { --tile-ratio: 16 / 9; } }
+  @media (max-width: 639px) { #about .team-photo { aspect-ratio: 1; } #kitchens .tile--wide { --tile-ratio: 16 / 9; } }
   @media (max-width: 639px) { #sample .form-card { padding: var(--s-5); } .form-card label { min-height: 44px; display: flex; align-items: center; } }
+
+  /* ---- unslop pass: sections take their content's height on one rhythm, no empty screen-filler bands */
+  main > .section, footer.closing { height: auto; padding: 128px 0 calc(128px + var(--bar)); }
+  main > .section > .wrap { height: auto; }
+  footer.closing { padding-top: 96px; padding-bottom: calc(48px + var(--bar)); }
+  #promise { padding-block: 96px; }
+  #kitchens { padding-block: 112px; }
+  #about .team-photo { margin-top: 64px; }
+  @media (max-width: 1023px) { main > .section { padding: 96px 0 calc(96px + var(--bar)); } }
+  @media (max-width: 639px) { main > .section { padding: 72px 0 calc(72px + var(--bar)); } footer.closing { padding-top: 64px; } }
+  /* a heading's grey half sits on its own line instead of after a full stop */
+  .h-sub { display: block; }
+  /* signature: facts read like a spec sheet, mono figures on hairlines */
+  .spec, .rows__value, .tile__facts { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .spec { color: var(--muted); }
+  .rows__value { color: var(--ink); }
+  /* hero: the real line, one wide photograph over a smaller one and the line's live figure */
+  .hero-text.hero-split { align-items: center; height: 100%; }
+  .hero-text.hero-split > .hero-copy { align-self: center; height: auto; display: block; }
+  .hero h1 { hyphens: manual; }
+  .hero-split > .hero-visual { height: auto; }
+  .line-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 16px; }
+  .line-mosaic figure { margin: 0; position: relative; overflow: hidden; border-radius: var(--r-lg); }
+  .lm-main { grid-column: 1 / -1; aspect-ratio: 712 / 441; }
+  .lm-side { aspect-ratio: 4 / 3; }
+  @media (max-width: 639px) { .lm-side { aspect-ratio: auto; min-height: 160px; } }
+  .line-mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lm-stat { border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .lm-stat__n { font: 400 clamp(48px, 5.2vw, 76px)/1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .lm-stat__u { font-size: var(--t-small); color: var(--muted); }
+  @media (max-height: 860px) and (min-width: 1024px) { .lm-main { aspect-ratio: 16 / 8.4; } }
+  /* technology: the render beside the facts, then three compact spec items */
+  .render-frame { position: relative; aspect-ratio: 16 / 11; border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+  .specs { margin-top: 64px; }
+  .spec-item { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: start; padding-top: 24px; border-top: 1px solid var(--line); }
+  .spec-item .figure { aspect-ratio: 1; border-radius: var(--r-md, 12px); }
+  .spec-item h3 { font-size: var(--t-card, 18px); margin: 0 0 8px; }
+  .spec-item p { color: var(--muted); font-size: var(--t-small); line-height: 1.5; margin: 0; }
+  @media (max-width: 1023px) { .render-frame { margin-top: 40px; } .spec-item { grid-column: 1 / -1; } .specs { row-gap: 32px; margin-top: 64px; } }
+  /* below the laptop the hero grows with its stacked mosaic instead of running into the range */
+  @media (max-width: 1023px) { main > section.hero { height: auto; min-height: 100svh; padding-bottom: 48px; } }
+  /* on a phone a spec row stacks: the name, then its value under it */
+  @media (max-width: 639px) {
+    .rows > li { grid-template-columns: 1fr; }
+    .rows__value { grid-column: 1; grid-row: 2; text-align: left; white-space: normal; max-width: none; }
+    .spec, .rows__value, .tile__facts { font-size: 13px; }
+  }
+  /* GSAP sets the start states itself; without script, or with reduced motion, everything simply shows */
 </style>
 </head>
 <body>
@@ -148,26 +181,31 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__head">
-        <div>
-          <h1 id="hero-h">Flatbreads for restaurants and caterers</h1>
-          <p class="hero__lead">31 tortillas and flatbreads, baked at our own site in Nashik for QSR chains, airline caterers, importers and private-label brands.</p>
+  <section class="hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap grid hero-text hero-split">
+      <div class="hero-copy span-5">
+        <h1 id="hero-h">Flatbreads for restaurants and caterers</h1>
+        <p class="hero__lead">31 tortillas and flatbreads, baked at our own site in Nashik for QSR chains, airline caterers, importers and private-label brands.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#sample">Request a sample</a><a class="btn btn--secondary" href="#range">See the range</a></div>
+      </div>
+      <div class="hero-visual span-7 start-6">
+        <div class="line-mosaic">
+          <figure class="lm-main frame--photo" data-gs="reveal"><img class="frame__img" src="img/line-robot-arm-712.webp" srcset="img/line-robot-arm-360.webp 360w, img/line-robot-arm-712.webp 712w" sizes="(min-width: 1024px) 740px, 100vw" alt="A robot arm stacking flatbreads on the packing line in Nashik" width="712" height="441" data-source="client" data-subject="automated stacking"></figure>
+          <figure class="lm-side frame--photo" data-gs="reveal"><img class="frame__img" src="img/line-shaping-712.webp" alt="Hands pressing rounds of dough on the line's blue belt" width="712" height="441" data-source="client" data-subject="dough on the line"></figure>
+          <div class="lm-stat" data-gs="reveal">
+            <span class="spec">Lead line</span>
+            <span class="lm-stat__n"><span data-gs-count="40000">40,000</span></span>
+            <span class="lm-stat__u">pieces an hour</span>
+          </div>
         </div>
-        <div class="btn-row"><a class="btn btn--primary" href="#sample">Request a sample<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#range">See the range</a></div>
       </div>
-      <div class="hero__stage">
-        <div class="frame" data-product="assets/objects/product-render/specs/flatbreads.json" data-product-place="stage" data-product-view="three-quarter"
-             aria-label="A stack of plain tortillas, a stack of round pita and two rolled wraps on an oak board"></div>
-      </div>
-    </div></div>
+    </div>
   </section>
 
   <section class="section" id="range" aria-labelledby="range-h">
     <div class="wrap">
       <div class="section-head section-head--row">
-        <h2 id="range-h">Our products. <span class="muted">31 breads in four families, frozen or ambient.</span></h2>
+        <h2 id="range-h">Our products <span class="muted h-sub">31 breads in four families, frozen or ambient</span></h2>
       </div>
       <div class="grid">
         <article class="tile tile--portrait span-3">
@@ -194,11 +232,11 @@
     </div>
   </section>
 
-  <section class="section g2" id="technology" aria-labelledby="technology-h">
+  <section class="section" id="technology" aria-labelledby="technology-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="technology-h">Technology on the line. <span class="muted">Three lines run 24 hours a day, 7 days a week.</span></h2>
+          <h2 id="technology-h">Technology on the line <span class="muted h-sub">Three lines run 24 hours a day, 7 days a week</span></h2>
         </div>
         <div class="grid">
           <div class="span-5 stack-6">
@@ -209,34 +247,33 @@
               <li><span class="rows__name">Rejected before packing</span><span class="rows__value">Out of shape or size</span></li>
             </ul>
           </div>
-          <div class="frame frame--photo line-photo span-6 start-7">
-            <img class="frame__img" src="img/line-robot-arm-712.webp" srcset="img/line-robot-arm-360.webp 360w, img/line-robot-arm-712.webp 712w" sizes="(min-width: 1024px) 628px, 100vw" alt="A robot arm stacking pancakes on the packing line" width="712" height="441" loading="lazy" data-source="client" data-subject="automated stacking">
-          </div>
+          <div class="frame render-frame span-6 start-7" data-gs="reveal" data-product="assets/objects/product-render/specs/flatbreads.json" data-product-place="tile" data-product-view="three-quarter"
+               aria-label="A stack of plain tortillas, a stack of round pita and two rolled wraps on an oak board"></div>
         </div>
       </div>
-      <div class="grid">
-        <article class="card card--row card--open span-4">
-          <h3>Seals each pack in a clean room</h3>
-          <p>Packed under filtered air in hermetically sealed packs, some with modified-atmosphere packing.</p>
+      <div class="grid specs">
+        <article class="spec-item span-4" data-gs="spec">
           <figure class="figure" data-label="Line drawing of a padlock that opens as the pointer comes near"><div data-hairline-mount="padlock"></div></figure>
+          <div><h3>Seals each pack in a clean room</h3>
+          <p>Packed under filtered air in hermetically sealed packs, some with modified-atmosphere packing.</p></div>
         </article>
-        <article class="card card--row card--open span-4">
-          <h3>Freezes breads within 90 minutes</h3>
-          <p>Quick-frozen in-house at −35 °C, so a kitchen thaws only what the shift needs.</p>
+        <article class="spec-item span-4" data-gs="spec">
           <figure class="figure" data-label="Line drawing of a rack of trays sliding out"><div data-hairline-mount="cabinet"></div></figure>
+          <div><h3>Freezes breads within <span data-gs-count="90">90</span> minutes</h3>
+          <p>Quick-frozen in-house at −35 °C, so a kitchen thaws only what the shift needs.</p></div>
         </article>
-        <article class="card card--row card--open span-4">
-          <h3>Develops 10 to 12 breads a year</h3>
-          <p>New breads for the range, and breads made to a client’s own specification.</p>
+        <article class="spec-item span-4" data-gs="spec">
           <figure class="figure" data-label="Line drawing of three test sieves stacked over a pan"><div data-hairline-mount="sieve"></div></figure>
+          <div><h3>Develops 10 to 12 breads a year</h3>
+          <p>New breads for the range, and breads made to a client’s own specification.</p></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section statement" id="promise" data-moment="word-highlight" aria-label="Always on the Menu">
+  <section class="section statement" id="promise" data-moment="word-highlight" aria-label="Always on the menu">
     <div class="wrap">
-      <p class="t-label">Always on the Menu</p>
+      <p class="t-label spec">Always on the menu</p>
       <p class="mo-wh__text">The bread a chef approves at the trial is the bread that arrives <strong>every week</strong>: the same size, the same bake, from the first pack to the last, so the dish on the menu never has to change.</p>
     </div>
   </section>
@@ -245,7 +282,7 @@
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
-          <h2 id="quality-h">Certified to BRCGS grade AA. <span class="muted">FSSC 22000 and Halal too.</span></h2>
+          <h2 id="quality-h">Certified to BRCGS grade AA <span class="muted h-sub">FSSC 22000 and Halal too</span></h2>
           <p>Our own team, our customers and independent auditors audit the factory regularly.</p>
         </div>
         <ul class="rows">
@@ -280,7 +317,7 @@
     </div>
   </section>
 
-  <section class="section g2" id="about" aria-labelledby="about-h">
+  <section class="section" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <div class="group">
       <div class="section-head">
@@ -288,7 +325,7 @@
       </div>
       <div class="grid grid--top">
         <div class="span-5 stack-4">
-          <p class="year" aria-hidden="true">1984</p>
+          <p class="year" aria-hidden="true"><span data-gs-count="1984" data-gs-from="1900">1984</span></p>
           <p class="t-lead">Signature International began as a small family bakery founded by Samir Eid.</p>
         </div>
         <ul class="rows span-6 start-7">
@@ -320,7 +357,7 @@
           <li><span class="rows__name">Hyperpure, for restaurants</span><a class="link" href="https://www.hyperpure.com/" rel="noopener">Order on Hyperpure</a></li>
         </ul>
       </div>
-      <div class="frame frame--photo span-6 start-7" style="aspect-ratio: 1 / 1">
+      <div class="frame frame--photo span-6 start-7" style="aspect-ratio: 4 / 3">
         <img class="frame__img" src="img/corn-nachos-bowl-1170.webp" srcset="img/corn-nachos-bowl-640.webp 640w, img/corn-nachos-bowl-1170.webp 1170w" sizes="(min-width: 1024px) 628px, 100vw" alt="A bowl of corn nachos with beans, salsa and guacamole" width="1170" height="1654" loading="lazy" data-source="client" data-subject="corn nachos">
       </div>
     </div>
@@ -337,15 +374,8 @@
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-label="Footer">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Test our tortillas and flatbreads in your kitchen</h2>
-        <p>For restaurants, caterers, distributors and private-label brands.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#sample">Request a sample<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
@@ -353,10 +383,8 @@
           <img class="footer__parent" src="img/signature-logo-cream.png" alt="Signature International Foods" width="315" height="197" loading="lazy">
           <p class="footer__lede">Tortillas and flatbreads by Signature International Foods India Private Limited.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Range</h3><ul><li><a href="#range">All breads</a></li><li><a href="#technology">Technology</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#quality">Quality</a></li><li><a href="#about">About</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Food service</h3><ul><li><a href="#kitchens">Kitchens</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Home</h3><ul><li><a href="#shops">Shops</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Breads</h3><ul><li><a href="#range">The range</a></li><li><a href="#technology">Technology</a></li><li><a href="#quality">Quality</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="#about">About</a></li><li><a href="#kitchens">Food service</a></li><li><a href="#shops">Online shops</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Signature International Foods India Private Limited</span>
