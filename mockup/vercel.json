@@ -236,32 +236,32 @@
    "permanent": true
   },
   {
-   "source": "/portfolio/:path*",
+   "source": "/portfolio/(.*)",
    "destination": "/#range",
    "permanent": true
   },
   {
-   "source": "/portfolio_page/:path*",
+   "source": "/portfolio_page/(.*)",
    "destination": "/#range",
    "permanent": true
   },
   {
-   "source": "/category/:path*",
+   "source": "/category/(.*)",
    "destination": "/#range",
    "permanent": true
   },
   {
-   "source": "/masonry-gallery-category/:path*",
+   "source": "/masonry-gallery-category/(.*)",
    "destination": "/",
    "permanent": true
   },
   {
-   "source": "/author/:path*",
+   "source": "/author/(.*)",
    "destination": "/",
    "permanent": true
   },
   {
-   "source": "/elementor-hf/:path*",
+   "source": "/elementor-hf/(.*)",
    "destination": "/",
    "permanent": true
   },
