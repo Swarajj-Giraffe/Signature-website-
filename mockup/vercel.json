@@ -1,0 +1,150 @@
+{
+ "redirects": [
+  {
+   "source": "/tortilla/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/fresh-tortilla/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/fresh-tortilla1/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/nachos-tacos/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/pizza-base/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/fresh-pizza/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/pita/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/fresh-pita/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/naan/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/fresh-naan/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/lacha-malbar-paratha/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/fresh-paratha/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/chapati/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/fresh-chapati/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/tepla/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/folded-flatbread-2/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/pancake-2/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/",
+   "destination": "/#range",
+   "permanent": true
+  },
+  {
+   "source": "/fresh2go/",
+   "destination": "/#shops",
+   "permanent": true
+  },
+  {
+   "source": "/about-us/",
+   "destination": "/#about",
+   "permanent": true
+  },
+  {
+   "source": "/why-signature-food/",
+   "destination": "/#technology",
+   "permanent": true
+  },
+  {
+   "source": "/food-services/",
+   "destination": "/#kitchens",
+   "permanent": true
+  },
+  {
+   "source": "/contact-us/",
+   "destination": "/#sample",
+   "permanent": true
+  },
+  {
+   "source": "/brouchure/",
+   "destination": "/#sample",
+   "permanent": true
+  },
+  {
+   "source": "/vertical-home/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/blogs/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/blog-category/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/(.*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "www.signaturefoods.co.in"
+    }
+   ],
+   "destination": "https://signaturefoods.co.in/$1",
+   "permanent": true
+  }
+ ]
+}

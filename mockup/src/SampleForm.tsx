@@ -48,6 +48,9 @@ export function SampleForm() {
       first?.focus();
       return;
     }
+    // conversion event for Google Tag Manager: what kind of lead it is, never who (no name, email or company)
+    const w = window as unknown as {dataLayer?: Record<string, unknown>[]};
+    (w.dataLayer = w.dataLayer || []).push({event: 'sample_request', business_type: business, bread: format});
     setStatus('Opening your email app with the request.');
   }
 

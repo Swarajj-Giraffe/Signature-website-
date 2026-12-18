@@ -1,0 +1,15 @@
+# Fresh2go by Signature International Foods
+User-agent: *
+Allow: /
+
+# AI answer engines may read the site and its llms.txt
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://signaturefoods.co.in/sitemap.xml

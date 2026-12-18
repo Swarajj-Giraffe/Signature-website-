@@ -54,3 +54,11 @@ for (const el of document.querySelectorAll<HTMLElement>('[data-hairline-mount]')
 
 /* GSAP: the hero's line photographs, counting figures, the render and the line figures drawing in */
 import('./gsap-motion');
+
+/* the product render draws its still as an <img> with no alt: give it the frame's own description */
+for (const frame of document.querySelectorAll<HTMLElement>('[data-product][aria-label]')) {
+  const label = frame.getAttribute('aria-label')!;
+  const fix = () => frame.querySelectorAll('img:not([alt]), img[alt=""]').forEach((i) => i.setAttribute('alt', label));
+  fix();
+  new MutationObserver(fix).observe(frame, {childList: true, subtree: true});
+}
