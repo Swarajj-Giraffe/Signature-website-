@@ -16,6 +16,16 @@ if (top) {
   $$('.links a', top).forEach((a) => a.addEventListener('click', () => { top.classList.remove('open'); btn?.setAttribute('aria-expanded', 'false'); }));
 }
 
+/* phone action bar: steps aside while the hero's own buttons, the sample form or the footer are on screen */
+{
+  const seen = new Set<Element>();
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    document.body.classList.toggle('bar-off', seen.size > 0);
+  }, {threshold: 0.12});
+  $$('.hero, .p-hero, #sample, .close, .foot').forEach((w) => io.observe(w));
+}
+
 /* the 3D bread stage: loads three.js when the stage comes near, drag to turn, chips swap the bread or its size */
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
 for (const stage of $$('[data-bread]')) {

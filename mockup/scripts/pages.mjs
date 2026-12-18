@@ -140,6 +140,97 @@ function productPage(p) {
 `);
 }
 
+
+// FAQ: answers use only the approved facts. A question whose answer is still to confirm says so, and stays out of
+// the FAQPage schema.
+const FAQ = [
+  ['The company', [
+    ['Who makes Fresh2go flatbreads?', 'Signature International Foods India Private Limited bakes every Fresh2go bread at its own bakery in Nashik, India. The company was founded in 1984.'],
+    ['Where are the breads made?', 'In Nashik, India, on the company\'s own line, from pressing to packing. <a class="ulink" href="/#line">See the line, press to pack</a>.'],
+    ['Which certifications does the bakery hold?', 'BRCGS food safety at Grade AA, FSSC 22000 and Halal.'],
+  ]],
+  ['The range', [
+    ['What breads do you make?', 'Thirty-one breads in four families: <a class="ulink" href="/products/tortillas/">tortillas, tacos and nachos</a> (11), <a class="ulink" href="/products/multigrain-vegetable-tortillas/">multigrain and vegetable tortillas</a> (7), <a class="ulink" href="/products/indian-flatbreads/">Indian flatbreads</a> (9) and <a class="ulink" href="/products/pizza-bases-pita/">pizza bases and pita</a> (4).'],
+    ['Do the breads come frozen or ambient?', 'Both. Every family is sold frozen or ambient, so you can pick the format that suits your kitchen and your cold chain.'],
+    ['What sizes do the tortillas come in?', 'Wheat tortillas run from 6 to 12 inches. Sizes for the other three families come on their specification sheets.'],
+    ['Can I buy Fresh2go for my own kitchen at home?', 'Yes. Fresh2go packs for home cooks are listed on BigBasket and JioMart. <a class="ulink" href="/#home">See the home packs</a>.'],
+  ]],
+  ['Ordering and shipping', [
+    ['What is the minimum order?', null],
+    ['What is the lead time?', null],
+    ['What is the shelf life, and how should the breads be stored?', null],
+    ['Do you make private-label flatbreads?', null],
+    ['Which countries do you export to?', null],
+  ]],
+  ['Samples', [
+    ['How do I request a sample?', 'Fill in the <a class="ulink" href="/#sample">sample form</a> with your business and the breads you want to test. A full specification sheet comes with every sample.'],
+  ]],
+];
+const TBC_ANSWER = '<span class="tbc">To confirm.</span> Our team confirms this for your kitchen when you <a class="ulink" href="/#sample">request a sample</a>.';
+const strip = (h) => h.replace(/<[^>]+>/g, '');
+const slugify = (q) => q.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function faqPage() {
+  const url = `${SITE}/faq/`;
+  const answered = FAQ.flatMap(([, qs]) => qs).filter(([, a]) => a);
+  const ld = {'@context': 'https://schema.org', '@graph': [
+    {'@type': 'FAQPage', '@id': `${url}#faq`, url, mainEntity: answered.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: strip(a)}}))},
+    {'@type': 'BreadcrumbList', itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/`},
+      {'@type': 'ListItem', position: 2, name: 'FAQ', item: url}]},
+  ]};
+  const desc = 'Answers for trade buyers on Fresh2go flatbreads: who bakes them, the 31-bread range, frozen or ambient formats, certifications and how to request a sample.';
+  return fill(`<!doctype html>
+<html lang="en" class="light-top">
+<head>
+<!--#head-->
+<title>Questions about Fresh2go flatbreads | FAQ</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:title" content="Questions about Fresh2go flatbreads | FAQ">
+<meta property="og:description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+<!--#header-->
+<main id="main">
+  <section class="p-hero f-hero" aria-labelledby="f-h">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">FAQ</span></nav>
+      <div class="f-hero__grid">
+        <div class="enter">
+          <p class="kick">For trade buyers and home cooks</p>
+          <h1 id="f-h">Questions about Fresh2go flatbreads</h1>
+          <p class="lead">Who bakes them, what the range holds and how to test them in your kitchen. Anything still to confirm is marked, and our team answers it with your sample.</p>
+          <nav class="f-jump" aria-label="Topics">${FAQ.map(([t]) => `<a class="chip" href="#${slugify(t)}">${esc(t)}</a>`).join('')}</nav>
+        </div>
+        <figure class="f-hero__ph enter-stage">${img(['wrap-platter', 'A platter of filled tortilla wraps'], '(min-width: 1024px) 520px, 100vw')}</figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-sec" aria-label="Questions and answers" style="background:var(--sand)">
+    <div class="wrap faq">
+      ${FAQ.map(([t, qs]) => `<div class="faq__group" id="${slugify(t)}">
+        <h2>${esc(t)}</h2>
+        <div class="faq__list">${qs.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary><span>${esc(q)}</span><i aria-hidden="true"></i></summary><div class="faq__a"><p>${a || TBC_ANSWER}</p></div></details>`).join('')}</div>
+      </div>`).join('\n      ')}
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 id="close-h">Ask us with a sample in hand</h2>
+      <div class="btns"><a class="btn btn--go" href="/#sample">Request a sample ${A}</a><a class="btn btn--line" href="/#range">See the whole range</a></div>
+    </div>
+  </section>
+</main>
+<!--#footer-->
+</body>
+</html>
+`);
+}
+
 export async function buildPages(formHtml) {
   const home = await readFile('page/index.html', 'utf8');
   await writeFile('dist/index.html', fill(home).replace('<!--ssr:sample-form-->', formHtml));
@@ -147,7 +238,9 @@ export async function buildPages(formHtml) {
     await mkdir(`dist/products/${p.slug}`, {recursive: true});
     await writeFile(`dist/products/${p.slug}/index.html`, productPage(p));
   }
-  const urls = ['/', ...products.map((p) => `/products/${p.slug}/`)];
+  await mkdir('dist/faq', {recursive: true});
+  await writeFile('dist/faq/index.html', faqPage());
+  const urls = ['/', ...products.map((p) => `/products/${p.slug}/`), '/faq/'];
   await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log(`pages written: ${urls.length}`);
 }
