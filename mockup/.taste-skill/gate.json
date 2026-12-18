@@ -1,43 +1,16 @@
 {
- "start": "2026-12-17T19:27:43.984Z",
- "round": 3,
+ "start": "2026-12-18T09:47:41.288Z",
+ "round": 0,
  "idle": 0,
  "errors": 0,
- "status": "open",
+ "status": "pass",
  "history": [
   {
-   "at": "2026-12-17T19:40:13.678Z",
+   "at": "2026-12-18T09:50:49.565Z",
    "mode": "manual",
-   "status": "fail",
-   "fails": 24,
-   "round": 1,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-17T19:40:17.283Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 24,
-   "round": 1,
-   "reused": true,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-17T19:53:41.628Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 3,
-   "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-17T20:12:47.107Z",
-   "mode": "manual",
-   "status": "open",
-   "fails": 1,
-   "round": 3,
+   "status": "pass",
+   "fails": 0,
+   "round": 0,
    "reused": false,
    "stopHookActive": false
   }
@@ -51,35 +24,14 @@
   "category": "Flatbreads and tortillas for food service",
   "primary": "Request a sample",
   "rounds": 3,
-  "start": "2026-12-17T19:27:43.984Z",
+  "start": "2026-12-18T09:47:41.288Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "02f11eacb01ded22:bd7dcf13",
- "roundFree": false,
- "idleFree": false,
- "blockKey": null,
- "fp": "02f11eacb01ded22",
+ "fp": "59e7dfe43de02040",
  "page": "dist/index.html",
  "found": {
   "fails": [
-   {
-    "check": "no-visual",
-    "where": "section#about \"Three generations of flatbread bakers\"",
-    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "no-visual"
-    ],
-    "wheres": [
-     "section#about \"Three generations of flatbread bakers\""
-    ]
-   },
    {
     "check": "no-visual",
     "where": "section#sample \"Samples for food service kitchens\"",
@@ -130,25 +82,20 @@
     "wheres": [
      "section#range > div.wrap > div.grid \"Tortillas, tacos and nachos 11 products \""
     ]
-   },
-   {
-    "check": "no-visual",
-    "where": "section#technology \"Technology on the line. Three lines run \"",
-    "msg": "pictures, effects and mocks cover 13% of this section; a feature section needs a visual (about 25% or more)",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "no-visual"
-    ],
-    "wheres": [
-     "section#technology \"Technology on the line. Three lines run \""
-    ]
    }
   ],
   "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#promise > div.wrap > p.mo-wh__text \"The bread a chef approves at the trial i\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
    {
     "check": "scroll-reveal",
     "where": "section#quality > div.wrap.grid > figure.develop.span-6",
@@ -161,10 +108,21 @@
     "from": "consistency"
    },
    {
-    "check": "scroll-reveal",
-    "where": "section#promise > div.wrap > p.mo-wh__text \"The bread a chef approves at the trial i\"",
-    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(7) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "check": "cta",
+    "where": "section#technology \"Technology on the line. Three lines run \"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#about \"Three generations of flatbread bakers\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
     "widths": [
      1440,
      390
@@ -184,17 +142,7 @@
    {
     "check": "section-gaps",
     "where": "main#top > section.hero.hero--product / section#range",
-    "msg": "196px between these sections, -34% against the median 298px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#about / section#shops",
-    "msg": "414px between these sections, +39% against the median 298px",
+    "msg": "196px between these sections, -34% against the median 297px",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
@@ -312,12 +260,32 @@
     "from": "consistency"
    },
    {
-    "check": "section-air",
-    "where": "section#about \"Three generations of flatbread bakers 19\"",
-    "msg": "the content fills 53.9% of the section's height (486 of 900px): 55% or more (40% WARN) (SR-3)",
-    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "check": "no-visual",
+    "where": "section#technology \"Technology on the line. Three lines run \"",
+    "msg": "pictures, effects and mocks cover 17% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
-     1440
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#about \"Three generations of flatbread bakers\"",
+    "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#about / section#shops",
+    "msg": "312px between these sections, +38% against the median 226px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
     ],
     "from": "consistency"
    },
@@ -326,6 +294,16 @@
     "where": "section#range > div.wrap > div.grid \"Tortillas, tacos and nachos 11 products \"",
     "msg": "the rows sit 12px apart, about as close as a picture to its own caption (16px): a caption reads with the row below",
     "fix": "set the gap between rows at twice the gap between a picture and its caption or more",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "section#about > div.wrap > div.frame.frame--photo > img.frame__img \"team-nashik-800.webp\"",
+    "msg": "6 photographs in more than one look: saturation from 0.27 to 0.60; the odd one out is team-nashik-800.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      390
     ],
@@ -343,47 +321,12 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 158,
-   "layout": 4
+   "consistency": 164,
+   "layout": 23
   }
  },
- "open": [
-  {
-   "check": "no-visual",
-   "where": "section#technology \"Technology on the line. Three lines run \"",
-   "msg": "pictures, effects and mocks cover 13% of this section; a feature section needs a visual (about 25% or more)",
-   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "no-visual"
-   ],
-   "wheres": [
-    "section#technology \"Technology on the line. Three lines run \""
-   ]
-  }
- ],
+ "open": [],
  "waived": [
-  {
-   "check": "no-visual",
-   "where": "section#about \"Three generations of flatbread bakers\"",
-   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "no-visual"
-   ],
-   "wheres": [
-    "section#about \"Three generations of flatbread bakers\""
-   ],
-   "reason": "the heritage section is the page's one type moment: the founding year 1984 set at display size; the client has no archive or factory photographs yet, and every catalogue photograph is already used once elsewhere"
-  },
   {
    "check": "no-visual",
    "where": "section#sample \"Samples for food service kitchens\"",
@@ -439,7 +382,6 @@
    "reason": "the range section is the line-up recipe: four product families shown as one row of equal portrait tiles is the recipe itself; no other section on the page uses this tile"
   }
  ],
- "warnCount": 19,
- "at": "2026-12-17T20:12:47.107Z",
- "openTold": true
+ "warnCount": 23,
+ "at": "2026-12-18T09:50:49.565Z"
 }

@@ -57,8 +57,14 @@
   /* the drawing fills its figure and sits centred in it, however tall the card makes the figure */
   .figure > [data-hairline] { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; }
   .figure > [data-hairline] > svg { inset: 0; width: 100%; height: 100%; }
-  .figure--line { --hairline-stroke: 1.2; }
-  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit)); }
+  .line-photo { aspect-ratio: 712 / 441; }
+  .team-photo { aspect-ratio: 1600 / 708; }
+  /* the parent company's own logo beside the Fresh2go name */
+  .nav__by { display: inline-flex; align-items: center; margin-left: var(--s-4); padding-left: var(--s-4); border-left: 1px solid var(--line, currentColor); }
+  .nav__by img { height: 36px; width: auto; }
+  @media (max-width: 639px) { .nav__by { display: none; } }
+  .footer__parent { height: 56px; width: auto; }
+  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 692 / 597; }
   .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .year { font: var(--display-weight) clamp(120px, 24vw, 340px)/0.9 var(--font-display); letter-spacing: -0.02em; margin: 0; }
   /* Astryx's base layer colours every heading and paragraph; on this page they take the ground's ink */
@@ -69,7 +75,7 @@
   .form-card :is(.astryx-text-input, .astryx-selector) { padding-block: 0; }
   .form-card :is(.astryx-text-input > input, .astryx-selector > button) { align-self: stretch; min-height: 46px; }
   #sample .form-card { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-8); }
-  @media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+  @media (max-width: 1023px) { .develop { margin-top: var(--s-7); } }
   /* on a laptop the three technology cards share the section's second screen: each drawing takes what the words leave */
   @media (min-width: 1024px) {
     #technology > .wrap > .grid > .card { display: flex; flex-direction: column; }
@@ -82,9 +88,9 @@
     #technology .card > figure { grid-column: 2; grid-row: 1 / span 2; width: var(--fig); aspect-ratio: 1; margin: 0; }
     /* the two kitchen tiles sit side by side: portrait pictures fill the screen they share */
     #kitchens .tile--wide { --tile-ratio: 4 / 5; }
-    #technology .figure--line { aspect-ratio: 16 / 9; }
+    #technology .line-photo { aspect-ratio: 16 / 9; }
   }
-  @media (max-width: 639px) { #technology .card { --fig: 112px; } #kitchens .tile--wide { --tile-ratio: 16 / 9; } }
+  @media (max-width: 639px) { #about .team-photo { aspect-ratio: 1; } #technology .line-photo { aspect-ratio: 5 / 4; } #technology .card { --fig: 112px; } #kitchens .tile--wide { --tile-ratio: 16 / 9; } }
   @media (max-width: 639px) { #sample .form-card { padding: var(--s-5); } .form-card label { min-height: 44px; display: flex; align-items: center; } }
 </style>
 </head>
@@ -95,13 +101,14 @@
      palette flour-terracotta: a flour-white ground and a baked-crust terracotta accent, the colours of the bread itself and near Fresh2go's tomato red
      type instrument-serif (Instrument Serif / Instrument Sans; dealt bricolage first, which took 3 lines for the h1 at 390)
      moments: word-highlight (#promise, the Always on the Menu statement), picture-develops (#quality, the grill-marked wraps)
-     line figures: hairline (the user's choice) in #technology: slow (the line through the camera gate), padlock, cabinet, sieve
+     line figures: hairline (the user's choice) in the three #technology cards: padlock, cabinet, sieve
+     photographs: the client's catalogue shots and its own factory and team photographs from signaturefoods.co.in
      form: Astryx (the user's choice), themed to the page in src/theme/fresh2go.ts -->
 
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Fresh2go</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Fresh2go<span class="nav__by"><img src="img/signature-logo.png" alt="by Signature International Foods" width="315" height="197"></span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item">
         <a class="nav__link" href="#range">Range <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -201,10 +208,9 @@
               <li><span class="rows__name">Rejected before packing</span><span class="rows__value">Out of shape or size</span></li>
             </ul>
           </div>
-          <figure class="figure figure--line span-6 start-7" data-label="Line drawing of breads riding a belt through an inspection gate">
-            <div data-hairline-mount="slow" data-play></div>
-            <button class="loop-pause" type="button" aria-pressed="false" aria-label="Pause the line"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
-          </figure>
+          <div class="frame frame--photo line-photo span-6 start-7">
+            <img class="frame__img" src="img/line-robot-arm-712.webp" srcset="img/line-robot-arm-360.webp 360w, img/line-robot-arm-712.webp 712w" sizes="(min-width: 1024px) 628px, 100vw" alt="A robot arm stacking pancakes on the packing line" width="712" height="441" loading="lazy" data-source="client" data-subject="automated stacking">
+          </div>
         </div>
       </div>
       <div class="grid">
@@ -248,7 +254,7 @@
           <li><span class="rows__name">Production</span><span class="rows__value">One site, Nashik</span></li>
         </ul>
       </div>
-      <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="img/grill-mark-wraps-1170.webp" srcset="img/grill-mark-wraps-640.webp 640w, img/grill-mark-wraps-1170.webp 1170w" sizes="(min-width: 1024px) 628px, 100vw" alt="Two grill-marked tortilla wraps with chicken and salad on a wooden board" width="1170" height="1654" loading="lazy" data-source="client" data-subject="grill-mark wraps"></figure>
+      <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="img/line-conveyor-692.webp" srcset="img/line-conveyor-360.webp 360w, img/line-conveyor-692.webp 692w" sizes="(min-width: 1024px) 628px, 100vw" alt="Stacks of tortillas riding a blue conveyor past the line's control panel at the Nashik bakery" width="692" height="597" loading="lazy" data-source="client" data-subject="tortilla line"></figure>
     </div>
   </section>
 
@@ -273,8 +279,9 @@
     </div>
   </section>
 
-  <section class="section" id="about" aria-labelledby="about-h">
+  <section class="section g2" id="about" aria-labelledby="about-h">
     <div class="wrap">
+      <div class="group">
       <div class="section-head">
         <h2 id="about-h">Three generations of flatbread bakers</h2>
       </div>
@@ -291,6 +298,10 @@
           <li><span class="rows__name">Airline catering</span><span class="rows__value">A supplier for about 15 years</span></li>
           <li><span class="rows__name">Award</span><span class="rows__value">Supplier of the Year, Yum! Brands</span></li>
         </ul>
+      </div>
+      </div>
+      <div class="frame frame--photo team-photo">
+        <img class="frame__img" src="img/team-nashik-1600.webp" srcset="img/team-nashik-400.webp 400w, img/team-nashik-800.webp 800w, img/team-nashik-1600.webp 1600w" sizes="(min-width: 1440px) 1280px, (min-width: 640px) 100vw, 780px" alt="The Signature team in Nashik, standing together in the office in front of the company's certificates and awards" width="1600" height="708" loading="lazy" data-source="client" data-subject="the Nashik team">
       </div>
     </div>
   </section>
@@ -338,6 +349,7 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Fresh2go</a>
+          <img class="footer__parent" src="img/signature-logo-cream.png" alt="Signature International Foods" width="315" height="197" loading="lazy">
           <p class="footer__lede">Tortillas and flatbreads by Signature International Foods India Private Limited.</p>
         </div>
         <div class="span-2 footer__col"><h3>Range</h3><ul><li><a href="#range">All breads</a></li><li><a href="#technology">Technology</a></li></ul></div>

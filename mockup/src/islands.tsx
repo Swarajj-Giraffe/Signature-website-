@@ -1,6 +1,6 @@
 import '@astryxdesign/core/astryx.css';
 import './theme/fresh2go.css';
-import {slow, padlock, cabinet, sieve} from '@lucasmarkes/hairline';
+import {padlock, cabinet, sieve} from '@lucasmarkes/hairline';
 
 /* The sample form is prerendered, so it shows at once; React and Astryx (most of the page's script) load
    only when the reader comes within a screen and a half of it, or reaches into it first. */
@@ -19,7 +19,7 @@ if (formEl) {
 }
 
 /* hairline line figures, drawn on the page's own ground */
-const figures = {slow, padlock, cabinet, sieve} as const;
+const figures = {padlock, cabinet, sieve} as const;
 type Name = keyof typeof figures;
 for (const el of document.querySelectorAll<HTMLElement>('[data-hairline-mount]')) {
   const name = el.dataset.hairlineMount as Name;
