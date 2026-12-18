@@ -1,11 +1,10 @@
-// Renders the Astryx form to HTML and writes dist/index.html from page/index.html.
+// Renders the Astryx form to HTML, then writes every page into dist/ (scripts/pages.mjs).
 import {build} from 'vite';
-import {readFile, writeFile, rm} from 'node:fs/promises';
+import {rm} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
+import {buildPages} from './pages.mjs';
 
 await build({configFile: 'vite.config.mjs', logLevel: 'warn', build: {ssr: 'src/prerender.tsx', outDir: '.ssr', emptyOutDir: true, rollupOptions: {input: 'src/prerender.tsx', output: {entryFileNames: 'prerender.mjs'}}}, ssr: {noExternal: ['@astryxdesign/core']}});
 const {render} = await import(pathToFileURL('.ssr/prerender.mjs').href);
-const page = await readFile('page/index.html', 'utf8');
-await writeFile('dist/index.html', page.replace('<!--ssr:sample-form-->', render()));
+await buildPages(render());
 await rm('.ssr', {recursive: true, force: true});
-console.log('dist/index.html written');

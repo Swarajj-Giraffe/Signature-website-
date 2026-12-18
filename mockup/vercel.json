@@ -2,77 +2,77 @@
  "redirects": [
   {
    "source": "/tortilla/",
-   "destination": "/#range",
+   "destination": "/products/tortillas/",
    "permanent": true
   },
   {
    "source": "/fresh-tortilla/",
-   "destination": "/#range",
+   "destination": "/products/tortillas/",
    "permanent": true
   },
   {
    "source": "/fresh-tortilla1/",
-   "destination": "/#range",
+   "destination": "/products/tortillas/",
    "permanent": true
   },
   {
    "source": "/nachos-tacos/",
-   "destination": "/#range",
+   "destination": "/products/tortillas/",
    "permanent": true
   },
   {
    "source": "/pizza-base/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/fresh-pizza/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/pita/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/fresh-pita/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/naan/",
-   "destination": "/#range",
+   "destination": "/products/indian-flatbreads/",
    "permanent": true
   },
   {
    "source": "/fresh-naan/",
-   "destination": "/#range",
+   "destination": "/products/indian-flatbreads/",
    "permanent": true
   },
   {
    "source": "/lacha-malbar-paratha/",
-   "destination": "/#range",
+   "destination": "/products/indian-flatbreads/",
    "permanent": true
   },
   {
    "source": "/fresh-paratha/",
-   "destination": "/#range",
+   "destination": "/products/indian-flatbreads/",
    "permanent": true
   },
   {
    "source": "/chapati/",
-   "destination": "/#range",
+   "destination": "/products/indian-flatbreads/",
    "permanent": true
   },
   {
    "source": "/fresh-chapati/",
-   "destination": "/#range",
+   "destination": "/products/indian-flatbreads/",
    "permanent": true
   },
   {
    "source": "/tepla/",
-   "destination": "/#range",
+   "destination": "/products/indian-flatbreads/",
    "permanent": true
   },
   {
@@ -137,82 +137,82 @@
   },
   {
    "source": "/5-delicious-ramzan-inspired-tortilla-recipes/",
-   "destination": "/#range",
+   "destination": "/products/tortillas/",
    "permanent": true
   },
   {
    "source": "/pizza-base-panini/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/garlic-bread-pizza-sticks-secondary-dish/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/veggie-delight-pizza/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/margherita-pizza/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/pita-chips-with-yogurt-dip/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/roasted-veggie-pita-wrap/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/falafel-stuffed-pita-secondary-dish/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/pita-pizza-with-pesto/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/classic-veggie-pita-pocket/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {
    "source": "/tortilla-samosas-secondary-dish/",
-   "destination": "/#range",
+   "destination": "/products/tortillas/",
    "permanent": true
   },
   {
    "source": "/tortilla-breakfast-roll/",
-   "destination": "/#range",
+   "destination": "/products/tortillas/",
    "permanent": true
   },
   {
    "source": "/grilled-veggie-tortilla-pizza/",
-   "destination": "/#range",
+   "destination": "/products/tortillas/",
    "permanent": true
   },
   {
    "source": "/tortilla-chips-with-guacamole-dip/",
-   "destination": "/#range",
+   "destination": "/products/tortillas/",
    "permanent": true
   },
   {
    "source": "/veggie-fiesta-wrap/",
-   "destination": "/#range",
+   "destination": "/products/tortillas/",
    "permanent": true
   },
   {
    "source": "/mini-pizza-bites-finger-food/",
-   "destination": "/#range",
+   "destination": "/products/pizza-bases-pita/",
    "permanent": true
   },
   {

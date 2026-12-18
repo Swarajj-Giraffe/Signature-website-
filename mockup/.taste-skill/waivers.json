@@ -1,17 +1,27 @@
 [
-  {
-    "check": "no-visual",
-    "target": "section#sample",
-    "reason": "the sample request form is the section's subject (the starter's booking-form pattern); a picture beside it would push the form below the fold on a laptop"
-  },
-  {
-    "check": "card-family",
-    "target": "section#quality > div.wrap.grid > div.span-6",
-    "reason": "the quality section's left column is the split's text column with the section h2, not a card; it is grouped with the kitchens tiles only because both span six columns"
-  },
-  {
-    "check": "card-layout",
-    "target": "section#range > div.wrap > div.grid",
-    "reason": "the range section is the line-up recipe: four product families shown as one row of equal portrait tiles is the recipe itself; no other section on the page uses this tile"
-  }
+ {
+  "check": "product-shown",
+  "target": "div.stage.enter-stage",
+  "reason": "Split hero approved on the direction board: the copy holds half the width and the live 3D stack the other half; the bread fills its own column"
+ },
+ {
+  "check": "sparse",
+  "target": "section.line",
+  "reason": "The production line is the pinned moment: the section is several screens tall so scrolling drives the five stations, and one screen of it is full"
+ },
+ {
+  "check": "photo-repeat",
+  "target": "tortilla-wrap-salad",
+  "reason": "The client has eight food photographs for eight slots plus the range; the export card reuses one until Signature supplies an export photograph"
+ },
+ {
+  "check": "no-visual",
+  "target": "section#sample",
+  "reason": "The sample request form is the section's subject; a picture beside it would push the form below the fold on a laptop"
+ },
+ {
+  "check": "pinned",
+  "target": "section.line",
+  "reason": "The production line is the page's dealt moment: it holds while the five stations play, inside its own section only"
+ }
 ]

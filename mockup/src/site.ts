@@ -1,0 +1,124 @@
+/* Page behaviour shared by the home page and the product pages. Everything rests under reduced motion. */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(s) as NodeListOf<T>);
+
+/* header: solid once the page leaves the hero; the phone menu */
+const top = document.querySelector<HTMLElement>('.top');
+if (top) {
+  const onScroll = () => top.classList.toggle('solid', scrollY > 40);
+  onScroll(); addEventListener('scroll', onScroll, {passive: true});
+  const btn = top.querySelector<HTMLButtonElement>('.menu-btn');
+  btn?.addEventListener('click', () => {
+    const open = top.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  $$('.links a', top).forEach((a) => a.addEventListener('click', () => { top.classList.remove('open'); btn?.setAttribute('aria-expanded', 'false'); }));
+}
+
+/* the 3D bread stage: loads three.js when the stage comes near, drag to turn, chips swap the bread or its size */
+function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
+for (const stage of $$('[data-bread]')) {
+  const gl = stage.querySelector<HTMLElement>('.stage__gl')!;
+  if (!hasGL()) { stage.classList.add('no-gl'); continue; }
+  const io = new IntersectionObserver(async (es) => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    const {mountBread} = await import('./bread.js');
+    let bread: ReturnType<typeof mountBread>;
+    try { bread = mountBread(gl, {kind: stage.dataset.bread, count: Number(stage.dataset.count || 6), zoom: Number(stage.dataset.zoom || 1.2), onError: () => stage.classList.add('no-gl')}); } catch { stage.classList.add('no-gl'); return; }
+    bread.canvas.setAttribute('role', 'img');
+    bread.canvas.setAttribute('aria-label', stage.dataset.label || 'A stack of flatbreads');
+    stage.classList.add('ready');
+    for (const chip of $$<HTMLButtonElement>('[data-pick]', stage)) chip.addEventListener('click', () => {
+      $$('[data-pick]', stage).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      bread.setBread(chip.dataset.pick!);
+      bread.canvas.setAttribute('aria-label', chip.dataset.label || '');
+    });
+    for (const chip of $$<HTMLButtonElement>('[data-size]', stage)) chip.addEventListener('click', () => {
+      $$('[data-size]', stage).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      bread.setScale(Number(chip.dataset.size));
+    });
+    const pause = stage.querySelector<HTMLButtonElement>('[data-pause]');
+    if (reduce && pause) pause.hidden = true;
+    pause?.addEventListener('click', () => {
+      const paused = pause.getAttribute('aria-pressed') !== 'true';
+      pause.setAttribute('aria-pressed', String(paused));
+      pause.setAttribute('aria-label', paused ? 'Turn the bread' : 'Stop the bread turning');
+      paused ? bread.pause() : bread.resume();
+    });
+  }, {rootMargin: '200px'});
+  io.observe(stage);
+}
+
+/* the production line: the section holds while the line runs from press to pack */
+const line = document.querySelector<HTMLElement>('.line');
+if (line) {
+  const steps = $$<HTMLButtonElement>('.line__steps button', line);
+  const frames = $$('.line__frames figure', line);
+  const bar = line.querySelector<HTMLElement>('.line__bar i');
+  let cur = -1;
+  const show = (i: number) => {
+    if (i === cur) return; cur = i;
+    steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+    frames.forEach((f, k) => { f.classList.toggle('on', k === i); f.classList.toggle('past', k < i); });
+  };
+  show(0);
+  const pinned = () => getComputedStyle(line.querySelector('.line__pin')!).position === 'sticky';
+  const onScroll = () => {
+    if (!pinned()) return;
+    const r = line.getBoundingClientRect(), run = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / run));
+    if (bar) bar.style.width = `${p * 100}%`;
+    show(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
+  };
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  steps.forEach((s, k) => s.addEventListener('click', () => {
+    if (!pinned()) { show(k); if (bar) bar.style.width = `${((k + 1) / steps.length) * 100}%`; return; }
+    const run = line.offsetHeight - innerHeight;
+    scrollTo({top: line.offsetTop + run * ((k + 0.5) / steps.length), behavior: reduce ? 'auto' : 'smooth'});
+  }));
+}
+
+/* figures count up once, the first time they are seen */
+const nums = $$('[data-count]');
+if (nums.length && !reduce) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const el = e.target as HTMLElement, to = Number(el.dataset.count), from = Number(el.dataset.from || 0), t0 = performance.now();
+    const tick = () => { const p = Math.min(1, (performance.now() - t0) / 1600), k = 1 - (1 - p) ** 3; el.textContent = String(Math.round(from + (to - from) * k)); if (p < 1) requestAnimationFrame(tick); };
+    tick();
+  }), {threshold: 0.6});
+  nums.forEach((n) => io.observe(n));
+}
+
+/* format picker: frozen or ambient swaps the photograph and the rows that differ */
+for (const pick of $$('[data-picker]')) {
+  const chips = $$<HTMLButtonElement>('[data-format]', pick);
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const f = c.dataset.format!;
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    $$<HTMLImageElement>('[data-when]', pick).forEach((el) => { el.hidden = el.dataset.when !== f; });
+  }));
+}
+
+/* the line film: plays while seen, with a pause button that always wins */
+for (const v of $$<HTMLVideoElement>('video[data-loop]')) {
+  const btn = v.parentElement?.querySelector<HTMLButtonElement>('[data-video-pause]');
+  let held = reduce;
+  if (reduce) { v.removeAttribute('autoplay'); v.pause(); btn?.setAttribute('aria-pressed', 'true'); btn?.setAttribute('aria-label', 'Play the film'); }
+  new IntersectionObserver((es) => { if (held) return; es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, {threshold: 0.25}).observe(v);
+  btn?.addEventListener('click', () => {
+    held = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(held));
+    btn.setAttribute('aria-label', held ? 'Play the film' : 'Pause the film');
+    held ? v.pause() : v.play().catch(() => {});
+  });
+}
+
+/* pack flow: bread, pack, case, pallet build up once when seen */
+for (const flow of $$('.flow')) {
+  if (reduce) { flow.classList.add('run'); continue; }
+  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { flow.classList.add('run'); io.disconnect(); } }, {threshold: 0.5});
+  io.observe(flow);
+}
