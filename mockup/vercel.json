@@ -97,7 +97,7 @@
   },
   {
    "source": "/about-us/",
-   "destination": "/#about",
+   "destination": "/#quality",
    "permanent": true
   },
   {
@@ -222,7 +222,7 @@
   },
   {
    "source": "/careers/",
-   "destination": "/#about",
+   "destination": "/#quality",
    "permanent": true
   },
   {
