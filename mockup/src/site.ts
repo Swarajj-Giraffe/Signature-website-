@@ -10,10 +10,11 @@ if (top) {
   const btn = top.querySelector<HTMLButtonElement>('.menu-btn');
   btn?.addEventListener('click', () => {
     const open = top.classList.toggle('open');
+    document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
-  $$('.links a', top).forEach((a) => a.addEventListener('click', () => { top.classList.remove('open'); btn?.setAttribute('aria-expanded', 'false'); }));
+  $$('.links a', top).forEach((a) => a.addEventListener('click', () => { top.classList.remove('open'); document.body.classList.remove('menu-open'); btn?.setAttribute('aria-expanded', 'false'); btn?.setAttribute('aria-label', 'Open menu'); }));
 }
 
 /* phone action bar: steps aside while the hero's own buttons, the sample form or the footer are on screen */

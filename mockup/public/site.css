@@ -78,9 +78,12 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 1023px) {
   .links, .top .btn { display: none; }
   .menu-btn { display: grid; }
-  .top.open .links { display: flex; position: fixed; inset: var(--nav) 0 0; flex-direction: column; gap: 4px; padding: 24px var(--gut); background: var(--cream); }
+  .top.open .links { display: flex; position: fixed; top: var(--nav); left: 0; right: 0; bottom: auto; height: calc(100dvh - var(--nav)); overflow-y: auto; overscroll-behavior: contain; flex-direction: column; gap: 4px; margin: 0; padding: 24px var(--gut) 40px; background: var(--cream); color: var(--ink); }
   .top.open .links a { font: 400 34px/1.2 var(--disp); padding: 12px 0; }
-  .top.open .links .btn { display: inline-flex; margin-top: 20px; font: 600 16px/1 var(--text); align-self: flex-start; }
+  .top.open .links .btn { display: inline-flex; margin-top: 20px; font: 600 16px/1 var(--text); align-self: stretch; justify-content: center; min-height: 52px; padding: 0 28px; }
+  .top.open .links a:not(.btn) { border-bottom: 1px solid var(--line); border-radius: 0; }
+  body.menu-open { overflow: hidden; }
+  body.menu-open .actionbar { display: none; }
 }
 .links .btn { display: none; }
 
