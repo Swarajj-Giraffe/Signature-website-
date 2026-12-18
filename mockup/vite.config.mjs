@@ -11,7 +11,7 @@ export default defineConfig({
     cssCodeSplit: false,
     rollupOptions: {
       input: 'src/islands.tsx',
-      output: {entryFileNames: '_app/islands.js', chunkFileNames: '_app/[name].js', assetFileNames: '_app/islands[extname]'},
+      output: {entryFileNames: 'app/islands.js', chunkFileNames: 'app/[name].js', assetFileNames: 'app/islands[extname]'},
     },
   },
 });

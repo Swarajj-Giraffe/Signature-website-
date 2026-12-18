@@ -2,7 +2,7 @@
 import postcss from 'postcss';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 
-const dir = 'dist/_app';
+const dir = 'dist/app';
 const files = (await readdir(dir)).filter((f) => f.endsWith('.js')).map((f) => `${dir}/${f}`);
 const text = (await Promise.all([...files, 'dist/index.html'].map((f) => readFile(f, 'utf8')))).join('\n');
 const used = new Set(text.match(/\bx[a-z0-9]{4,9}\b/g));
