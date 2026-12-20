@@ -1,7 +1,7 @@
 // A stack of flatbreads rendered in three.js. Drag to turn; setBread() swaps the kind.
 import * as THREE from 'three';
 
-const KINDS = {
+export const KINDS = {
   tortilla: { base: '#efd8a4', base2: '#e6c98c', char: '#6e3c17', spots: 70, size: [1, 1], blister: 0.025, layers: false, herbs: false },
   naan:     { base: '#f0cf8e', base2: '#dfb36a', char: '#5a2e10', spots: 38, size: [1.32, 0.92], blister: 0.06, layers: false, herbs: true },
   multigrain: { base: '#d9b07a', base2: '#c49560', char: '#5e3414', spots: 44, size: [1, 1], blister: 0.025, layers: false, herbs: false, seeds: true },
@@ -11,7 +11,7 @@ const KINDS = {
 
 function rand(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
-function bakeTexture(kind, seed) {
+export function bakeTexture(kind, seed) {
   const k = KINDS[kind], N = 1024, r = rand(seed);
   const c = document.createElement('canvas'); c.width = c.height = N;
   const g = c.getContext('2d');

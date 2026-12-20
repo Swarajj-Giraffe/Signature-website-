@@ -331,9 +331,9 @@ function exportPage() {
 `);
 }
 
-export async function buildPages(formHtml) {
+export async function buildPages(formHtml, capsHtml = '') {
   const home = await readFile('page/index.html', 'utf8');
-  await writeFile('dist/index.html', fill(home).replace('<!--ssr:sample-form-->', formHtml));
+  await writeFile('dist/index.html', fill(home).replace('<!--ssr:sample-form-->', formHtml).replace('<!--ssr:capabilities-->', capsHtml));
   for (const p of products) {
     await mkdir(`dist/products/${p.slug}`, {recursive: true});
     await writeFile(`dist/products/${p.slug}/index.html`, productPage(p));

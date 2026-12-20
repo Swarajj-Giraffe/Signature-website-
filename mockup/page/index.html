@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="light-top">
 <head>
 <!--#head-->
 <title>Fresh2go: flatbreads for QSR chains, caterers and private label</title>
@@ -137,37 +137,58 @@
      Moments: the 3D bread stack in the hero, and the pinned production line. Video: the line film in #quality, built from the client's line photographs until Signature supplies footage. -->
 <!--#header-->
 <main id="main">
-  <section class="hero dark" data-enter aria-labelledby="hero-h">
+  <section class="hero" data-enter aria-labelledby="hero-h">
     <div class="wrap hero__grid">
       <div class="hero__copy enter">
-        <p class="kick">Flatbread manufacturer · Nashik · since 1984</p>
-        <h1 id="hero-h">Flatbreads for kitchens that serve <em>thousands</em></h1>
-        <p class="lead">Tortillas, naan, paratha and pita, baked on our own line for QSR chains, airline caterers, importers and private-label brands. Frozen or ambient, in the size your menu is built on.</p>
-        <div class="btns"><a class="btn btn--go" href="#sample">Request a sample <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--line" href="#range">See the range</a></div>
+        <h1 id="hero-h">Flatbreads for kitchens that serve thousands</h1>
+        <p class="lead">Tortillas, naan, paratha and pita, baked on our own line in Nashik.</p>
+        <div class="btns"><a class="btn btn--go" href="#sample">Request a sample</a><a class="btn btn--line" href="#range">See the range</a></div>
       </div>
-      <div class="stage enter-stage" data-bread="tortilla" data-label="A stack of wheat tortillas, turning slowly">
-        <div class="stage__gl"></div>
-        <img class="stage__fallback" src="/img/ambient-tortilla-board-1170.webp" alt="Plain tortillas on a wooden board" width="1170" height="1654">
-        <p class="stage__hint"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8a6 6 0 1 0 2-4.5M2 2v3h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Drag to turn</p>
-        <div class="stage__bar">
-          <div class="stage__chips" role="group" aria-label="Choose a bread">
-            <button class="chip" type="button" data-pick="tortilla" data-label="A stack of wheat tortillas" aria-pressed="true">Tortilla</button>
-            <button class="chip" type="button" data-pick="naan" data-label="A stack of naan" aria-pressed="false">Naan</button>
-            <button class="chip" type="button" data-pick="paratha" data-label="A stack of laccha paratha" aria-pressed="false">Laccha paratha</button>
-            <button class="chip" type="button" data-pick="pita" data-label="A stack of round pita" aria-pressed="false">Pita</button>
+      <div class="lstage enter-stage" data-line="tortilla">
+        <div class="lstage__gl" role="img" aria-label="A 3D model of the flatbread line: dough is pressed, baked, cooled and stacked"></div>
+        <img class="lstage__fallback" src="/img/line-loop-poster.jpg" alt="The flatbread line in Nashik" width="1280" height="720">
+        <div class="lstage__top">
+          <p class="lstage__now" aria-live="polite"><b>The line</b><span>Drag to look around. Pick a station to go to it.</span></p>
+          <div class="lstage__tools"><div class="seg seg--quiet" role="group" aria-label="Choose the bread on the line">
+            <button type="button" data-kind="tortilla" aria-pressed="true">Tortilla</button>
+            <button type="button" data-kind="naan" aria-pressed="false">Naan</button>
+            <button type="button" data-kind="paratha" aria-pressed="false">Paratha</button>
+            <button type="button" data-kind="pita" aria-pressed="false">Pita</button>
           </div>
-          <button class="icon-btn" type="button" data-pause aria-pressed="false" aria-label="Stop the bread turning"><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11M11 1.5v11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg></button>
+          <button class="icon-btn" type="button" data-line-pause aria-pressed="false" aria-label="Stop the line"><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11M11 1.5v11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg></button></div>
+        </div>
+        <div class="lstage__bar">
+          <div class="seg" role="group" aria-label="Go to a station">
+            <button type="button" data-go="line" aria-pressed="true">Whole line</button>
+            <button type="button" data-go="press" aria-pressed="false">Press</button>
+            <button type="button" data-go="bake" aria-pressed="false">Bake</button>
+            <button type="button" data-go="cool" aria-pressed="false">Cool</button>
+            <button type="button" data-go="stack" aria-pressed="false">Stack</button>
+          </div>
         </div>
       </div>
     </div>
     <div class="wrap facts">
       <ul>
-        <li><b>1984</b>Baking since</li>
-        <li><b>31</b>breads in four families</li>
-        <li><b>BRCGS</b>grade AA</li>
-        <li><b>FSSC 22000</b>and Halal</li>
-        <li><b>Frozen</b>or ambient</li>
+        <li><b>1984</b><span>Baking since</span></li>
+        <li><b>31</b><span>Breads in four families</span></li>
+        <li><b>AA</b><span>BRCGS food safety grade</span></li>
+        <li><b>FSSC 22000</b><span>and Halal certified</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="sec story" id="story" aria-labelledby="story-h">
+    <div class="wrap story__grid">
+      <figure class="print"><img src="/img/team-nashik-1600.webp" srcset="/img/team-nashik-800.webp 800w, /img/team-nashik-1600.webp 1600w" sizes="(min-width: 1024px) 640px, 100vw" alt="The Signature team in Nashik, standing together in front of the company's certificates and awards" width="1600" height="708" loading="lazy"><figcaption><b>The Nashik team</b><span>Signature International Foods</span></figcaption></figure>
+      <div>
+        <h2 id="story-h">A family bakery that grew up</h2>
+        <p class="lead muted">Samir Eid started Signature as a family bakery in 1984. Third-generation bakers now run bakeries in the UK and India.</p>
+        <dl class="ledger">
+          <div><dt>Bespoke baking</dt><dd>Product, ingredients, size, pack and shelf life, made to your brief.</dd></div>
+          <div><dt>Indian and continental</dt><dd>Tortillas and pita on the same line as naan, paratha and thepla.</dd></div>
+                  </dl>
+      </div>
     </div>
   </section>
 
@@ -194,7 +215,6 @@
     <div class="line__pin">
       <div class="wrap line__grid">
         <div>
-          <p class="kick">From dough to pallet</p>
           <h2 id="line-h">The flatbread line, press to pack</h2>
           <ol class="line__steps">
             <li><button type="button"><b>Press</b><span>Each ball of dough is pressed to the same width and thickness.</span></button></li>
@@ -213,6 +233,16 @@
           <div class="line__bar"><i></i></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="capabilities" aria-labelledby="cap-h">
+    <div class="wrap">
+      <div class="sh">
+        <h2 id="cap-h">Inside the Nashik bakery</h2>
+        <p class="lead">An automated plant with its own clean room, chilled unit and freezing, so one partner covers the whole bread.</p>
+      </div>
+      <div class="caps" data-island="capabilities"><!--ssr:capabilities--></div>
     </div>
   </section>
 
@@ -235,8 +265,7 @@
     <div class="wrap">
       <div class="proof__grid">
         <div>
-          <p class="kick">Quality and proof</p>
-          <h2 id="quality-h" style="margin-top:14px">Quality checks at the Nashik bakery</h2>
+          <h2 id="quality-h">Quality checks at the Nashik bakery</h2>
           <p class="lead muted" style="margin-top:22px">Our Nashik site holds BRCGS grade AA, FSSC 22000 and Halal certification. Our own team, our customers and independent auditors audit the factory regularly.</p>
           <div class="nums">
             <div><b data-count="1984" data-from="1900">1984</b><span>Baking since</span></div>
@@ -251,7 +280,6 @@
           <button class="icon-btn" type="button" data-video-pause aria-pressed="false" aria-label="Pause the film"><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11M11 1.5v11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg></button>
         </div>
       </div>
-      <figure class="team" style="margin-inline:0"><img src="/img/team-nashik-1600.webp" srcset="/img/team-nashik-800.webp 800w, /img/team-nashik-1600.webp 1600w" sizes="(max-width: 1023px) 200vw, 1280px" alt="The Signature team in Nashik, standing together in front of the company's certificates and awards" width="1600" height="708" loading="lazy"></figure>
     </div>
   </section>
 
@@ -259,7 +287,6 @@
     <img src="/img/corn-nachos-bowl-1170.webp" srcset="/img/corn-nachos-bowl-640.webp 640w, /img/corn-nachos-bowl-1170.webp 1170w" sizes="(max-width: 767px) 200vw, 100vw" alt="A bowl of corn nachos with beans, salsa and guacamole" width="1170" height="1654" loading="lazy">
     <div class="wrap">
       <div class="inner">
-        <p class="kick" style="color:var(--orange)">Fresh2go at home</p>
         <h2 id="home-h">Fresh2go packs for home cooks</h2>
         <p class="lead">Wraps for lunch, nachos for the weekend, naan with dinner. Find Fresh2go packs in online shops across India.</p>
         <div class="shops">

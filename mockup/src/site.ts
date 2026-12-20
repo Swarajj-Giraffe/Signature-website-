@@ -62,6 +62,45 @@ for (const stage of $$('[data-bread]')) {
   io.observe(stage);
 }
 
+/* the 3D flatbread line in the hero: three.js loads when the stage is near; stations move the camera */
+for (const stage of $$('[data-line]')) {
+  const gl = stage.querySelector<HTMLElement>('.lstage__gl')!;
+  if (!hasGL()) { stage.classList.add('no-gl'); continue; }
+  const now = stage.querySelector<HTMLElement>('.lstage__now');
+  const TEXT: Record<string, [string, string]> = {
+    line: ['The line', 'Drag to look around. Pick a station to go to it.'],
+    press: ['Press', 'Each ball of dough is pressed to the same width and thickness.'],
+    bake: ['Bake', 'The rounds ride the belt through the oven, so every bread gets the same bake.'],
+    cool: ['Cool', 'Fans cool the breads on the belt before they are counted.'],
+    stack: ['Stack', 'Counted breads land in stacks, ready for packing.'],
+  };
+  const say = (k: string) => { if (now) now.innerHTML = `<b>${TEXT[k][0]}</b><span>${TEXT[k][1]}</span>`; };
+  const io = new IntersectionObserver(async (es) => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    const {mountLine} = await import('./line3d.js');
+    let line: ReturnType<typeof mountLine>;
+    const goBtns = $$<HTMLButtonElement>('[data-go]', stage);
+    const mark = (v: string) => goBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.go === v)));
+    try {
+      line = mountLine(gl, {kind: stage.dataset.line, onError: () => stage.classList.add('no-gl'),
+        onStation: (view: string, hover: string | null) => { say(hover || view); mark(view); }});
+    } catch { stage.classList.add('no-gl'); return; }
+    stage.classList.add('ready');
+    goBtns.forEach((b) => b.addEventListener('click', () => { line.go(b.dataset.go!); mark(b.dataset.go!); say(b.dataset.go!); }));
+    const kinds = $$<HTMLButtonElement>('[data-kind]', stage);
+    kinds.forEach((b) => b.addEventListener('click', () => { kinds.forEach((k) => k.setAttribute('aria-pressed', String(k === b))); line.setKind(b.dataset.kind!); }));
+    const pause = stage.querySelector<HTMLButtonElement>('[data-line-pause]');
+    if (reduce && pause) pause.hidden = true;
+    pause?.addEventListener('click', () => {
+      const p = pause.getAttribute('aria-pressed') !== 'true';
+      pause.setAttribute('aria-pressed', String(p)); pause.setAttribute('aria-label', p ? 'Start the line' : 'Stop the line');
+      p ? line.pause() : line.resume();
+    });
+  }, {rootMargin: '200px'});
+  io.observe(stage);
+}
+
 /* the production line: the section holds while the line runs from press to pack */
 const line = document.querySelector<HTMLElement>('.line');
 if (line) {
