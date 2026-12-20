@@ -231,6 +231,106 @@ function faqPage() {
 `);
 }
 
+// Export markets: only approved facts (range, formats, certifications, Nashik). Countries, terms, lead time and
+// minimum order are not approved yet, so they show To confirm and stay out of the schema.
+function exportPage() {
+  const url = `${SITE}/export/`;
+  const desc = 'Fresh2go tortillas and flatbreads for importers and distributors: 31 breads from one Nashik bakery, frozen or ambient, certified to BRCGS grade AA, FSSC 22000 and Halal.';
+  const ld = {'@context': 'https://schema.org', '@graph': [
+    {'@type': 'WebPage', '@id': `${url}#page`, url, name: 'Flatbread exports from Nashik', description: desc, about: {'@id': `${SITE}/#org`}},
+    {'@type': 'BreadcrumbList', itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/`},
+      {'@type': 'ListItem', position: 2, name: 'Export', item: url}]},
+  ]};
+  const tbc = [
+    ['Countries we ship to', 'The market list comes from the export team.'],
+    ['Shipping terms', 'Incoterms and ports of loading.'],
+    ['Minimum order', 'Per container, frozen or ambient.'],
+    ['Lead time', 'From order to loading in Nashik.'],
+    ['Labels and languages', 'Pack text for your market.'],
+    ['Market certificates', 'Health and import papers your country asks for.'],
+  ];
+  return fill(`<!doctype html>
+<html lang="en" class="light-top">
+<head>
+<!--#head-->
+<title>Flatbread exports for importers and distributors | Fresh2go</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:title" content="Flatbread exports for importers and distributors | Fresh2go">
+<meta property="og:description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+<!--#header-->
+<main id="main">
+  <section class="p-hero f-hero" aria-labelledby="x-h">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Export</span></nav>
+      <div class="f-hero__grid">
+        <div class="enter">
+          <p class="kick">For importers and distributors</p>
+          <h1 id="x-h">Flatbread exports from Nashik</h1>
+          <p class="lead">Thirty-one tortillas and flatbreads from one certified bakery, shipped frozen or ambient. Tell us your market and we confirm the formats, terms and paperwork with your sample.</p>
+          <div class="btns"><a class="btn btn--go" href="/#sample">Request an export sample ${A}</a><a class="btn btn--line" href="#markets">See what we confirm</a></div>
+        </div>
+        <figure class="f-hero__ph enter-stage">${img(['pita-sandwiches', 'Filled pita breads on a serving board'], '(min-width: 1024px) 520px, 100vw')}</figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="ships" aria-labelledby="ships-h">
+    <div class="wrap ship">
+      <div>
+        <p class="kick">What ships</p>
+        <h2 id="ships-h" style="margin-top:14px">One bakery, four families, two formats</h2>
+        <p class="lead muted" style="margin-top:22px">Every bread is baked, packed and certified in Nashik, then sent frozen or ambient to suit your cold chain.</p>
+        <ol class="flow">${flowIcons.map(([t, s]) => `<li>${s}<span>${t}</span></li>`).join('')}</ol>
+      </div>
+      <div class="ship__tiles">
+        <div><span>Range</span><b>31 breads in four families</b></div>
+        <div><span>Formats</span><b>Frozen or ambient</b></div>
+        <div><span>Certified</span><b>BRCGS grade AA</b></div>
+        <div><span>Also certified</span><b>FSSC 22000 and Halal</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="markets" aria-labelledby="markets-h" style="background:var(--sand)">
+    <div class="wrap">
+      <div class="sh"><h2 id="markets-h">Markets and terms</h2><p class="lead">These details come from Signature's export team. Until they are approved for the site, we confirm each one with your sample request.</p></div>
+      <ul class="x-grid">${tbc.map(([t, d]) => `<li><span>${esc(t)}</span><b class="tbc">To confirm</b><p>${esc(d)}</p></li>`).join('')}</ul>
+    </div>
+  </section>
+
+  <section class="sec" id="range" aria-labelledby="range-h">
+    <div class="wrap">
+      <div class="sh"><h2 id="range-h">Breads for your market</h2><p class="lead">Each family has its own page with formats, specifications and the dishes it goes into.</p></div>
+      <div class="range">${products.map((o) => `<a class="card" href="/products/${o.slug}/"><span class="ph">${img(o.photoAmbient, '(min-width: 1024px) 400px, 100vw', 'loading="lazy"')}</span><h3>${esc(o.name)}</h3><p>${esc(o.count)}: ${esc(o.family)}.</p><span class="more">See ${esc(o.short.toLowerCase())} ${A}</span></a>`).join('')}</div>
+    </div>
+  </section>
+
+  <section class="sec" id="start" aria-labelledby="start-h" style="background:var(--sand)">
+    <div class="wrap x-start">
+      <div>
+        <h2 id="start-h">How an export order starts</h2>
+        <ol class="steps-list">
+          <li><b>1</b><span>Request a sample and tell us your country, your format and the breads you want to test.</span></li>
+          <li><b>2</b><span>A full specification sheet comes with every sample.</span></li>
+          <li><b>3</b><span>The export team confirms terms, lead time and paperwork for your market.</span></li>
+        </ol>
+        <div class="btns" style="margin-top:32px"><a class="btn btn--go" href="/#sample">Request an export sample ${A}</a><a class="btn btn--line" href="/faq/">Read the FAQ</a></div>
+      </div>
+      <figure class="x-start__ph">${img(['wrap-platter', 'A platter of filled tortilla wraps'], '(min-width: 900px) 560px, 100vw', 'loading="lazy"')}</figure>
+    </div>
+  </section>
+</main>
+<!--#footer-->
+</body>
+</html>
+`);
+}
+
 export async function buildPages(formHtml) {
   const home = await readFile('page/index.html', 'utf8');
   await writeFile('dist/index.html', fill(home).replace('<!--ssr:sample-form-->', formHtml));
@@ -240,7 +340,9 @@ export async function buildPages(formHtml) {
   }
   await mkdir('dist/faq', {recursive: true});
   await writeFile('dist/faq/index.html', faqPage());
-  const urls = ['/', ...products.map((p) => `/products/${p.slug}/`), '/faq/'];
+  await mkdir('dist/export', {recursive: true});
+  await writeFile('dist/export/index.html', exportPage());
+  const urls = ['/', ...products.map((p) => `/products/${p.slug}/`), '/export/', '/faq/'];
   await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log(`pages written: ${urls.length}`);
 }
