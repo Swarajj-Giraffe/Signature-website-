@@ -12,23 +12,28 @@ const CAPS = [
   {id: 'production', label: 'Production', img: 'line-robot-arm-712', alt: 'A robot arm stacking flatbreads on the packing line in Nashik',
     title: 'An automated line, checked by cameras',
     body: 'Bespoke production lines bake with little manual handling, and cameras reject any bread that is out of shape.',
-    points: ['Automated plant built to international standards', 'Camera checks on every bread', 'Indian and continental breads on our own lines']},
+    points: ['Automated plant built to international standards', 'Camera checks on every bread', 'Indian and continental breads on our own lines'],
+    more: 'Dough is pressed, baked and cooled on one line, so every bread in an order is made the same way, whichever family it comes from.'},
   {id: 'packaging', label: 'Packaging', img: 'line-conveyor-692', alt: 'Stacks of tortillas riding a conveyor towards packing',
     title: 'Sealed packs that keep bread fresh',
     body: 'Breads are packed in hermetically sealed pouches with modified-atmosphere packaging, so they reach your kitchen fresh.',
-    points: ['Hermetically sealed pouches', 'Modified-atmosphere packaging (MAP)', 'Frozen or ambient packs']},
+    points: ['Hermetically sealed pouches', 'Modified-atmosphere packaging (MAP)', 'Frozen or ambient packs'],
+    more: 'Packs are sealed straight off the line and sent frozen or ambient, to suit the way your kitchen stores bread.'},
   {id: 'clean-room', label: 'Clean room', img: 'line-cooling-712', alt: 'Flatbreads cooling on the line before packing',
     title: 'Packed in a clean room',
     body: 'Short-life and long-life breads are packed and sealed in a clean room with filtered air.',
-    points: ['Filtered-air packing and sealing', 'A fully vegetarian site', 'Regular audits by our team, customers and third parties']},
+    points: ['Filtered-air packing and sealing', 'A fully vegetarian site', 'Regular audits by our team, customers and third parties'],
+    more: 'The site holds BRCGS grade AA, FSSC 22000 and Halal certification.'},
   {id: 'chilled', label: 'Chilled and frozen', img: 'flatbread-pizzas-640', alt: 'Flatbread pizzas with fresh toppings',
     title: 'Chilled breads, filled and topped',
     body: 'A chilled unit makes chilled breads, including filled and topped flatbreads, and breads are quick-frozen in-house.',
-    points: ['Chilled production unit', 'Filled and topped flatbreads', 'In-house quick freezing']},
+    points: ['Chilled production unit', 'Filled and topped flatbreads', 'In-house quick freezing'],
+    more: 'Chilled breads, filled and topped ones included, are made and quick-frozen on the same site.'},
   {id: 'custom', label: 'Made to order', img: 'wrap-platter-640', alt: 'A platter of filled tortilla wraps',
     title: 'Your bread, to your brief',
     body: 'Recipe, size, pack and shelf life are set to your menu, for food service, export or your own label.',
-    points: ['Custom recipes and sizes', 'Your pack and your label', 'Shelf life set to how you store bread']},
+    points: ['Custom recipes and sizes', 'Your pack and your label', 'Shelf life set to how you store bread'],
+    more: 'Tell us the dish, the size and how you store bread, and the bakery confirms what the line can make with your sample.'},
 ];
 
 export function Capabilities() {
@@ -45,6 +50,7 @@ export function Capabilities() {
             <VStack gap={4}>
               <Heading level={3}>{c.title}</Heading>
               <Text as="p" type="large" color="secondary">{c.body}</Text>
+              <Text as="p" color="secondary">{c.more}</Text>
               <Divider />
               <VStack gap={2}>
                 {c.points.map((p) => <Text key={p} as="p">{p}</Text>)}

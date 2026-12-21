@@ -241,3 +241,15 @@ if (hlHost) {
   }, {rootMargin: '200px'});
   io.observe(hlHost);
 }
+
+/* the side index on long pages marks the section in view */
+const docNav = $$<HTMLAnchorElement>('.doc__nav a');
+if (docNav.length) {
+  const targets = docNav.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean) as HTMLElement[];
+  const mark = () => {
+    let cur = targets[0];
+    for (const t of targets) if (t.getBoundingClientRect().top < innerHeight * 0.35) cur = t;
+    docNav.forEach((a) => a.setAttribute('aria-current', String(a.hash === '#' + cur.id)));
+  };
+  addEventListener('scroll', mark, {passive: true}); mark();
+}

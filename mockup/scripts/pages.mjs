@@ -72,6 +72,33 @@ function productPage(p) {
     </div>
   </section>
 
+  <section class="glance" aria-label="At a glance">
+    <div class="wrap"><ul>
+      <li><span>In this family</span><b>${esc(p.count)}</b></li>
+      <li><span>Sizes</span><b>${p.sizes === 'To confirm' ? TBC : esc(p.sizes)}</b></li>
+      <li><span>Formats</span><b>Frozen or ambient</b></li>
+      <li><span>Certified</span><b>BRCGS grade AA</b></li>
+    </ul></div>
+  </section>
+
+  <section class="sec" aria-labelledby="overview-h">
+    <div class="wrap doc">
+      <nav class="doc__nav" aria-label="On this page"><ol>${[['overview', 'Overview'], ['breads', 'The breads'], ['kitchens', 'In the kitchen'], ['storage', 'Storage'], ['specs', 'Specs'], ['questions', 'Questions']].map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>
+      <div class="doc__body">
+        <section id="overview" aria-labelledby="overview-h"><h2 id="overview-h" class="state">${esc(p.statement)}</h2>${p.overview.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
+        <section id="breads" aria-labelledby="breads-h"><h2 id="breads-h">The breads in this family</h2><p>${esc(p.count)} in all. The full list, with codes and pack sizes, comes with the specification sheet.</p>
+          <ul class="list">${p.breads.map(([n, d]) => `<li><b>${esc(n)}</b><span>${d ? esc(d) : TBC}</span></li>`).join('')}<li><b>Full list of ${esc(p.count)}</b><span>${TBC}</span></li></ul></section>
+        <section id="kitchens" aria-labelledby="kitchens-h"><h2 id="kitchens-h">How kitchens use it</h2><p>${esc(p.usesText)}</p>
+          <div class="kgrid">${p.kitchens.map(([t, d]) => `<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div></section>
+        <section id="storage" aria-labelledby="storage-h"><h2 id="storage-h">Storage and handling</h2><p>Choose the format that suits your cold chain. Storage figures come from Signature's specification sheets.</p>
+          <div class="two"><div><h3>Frozen</h3><ul class="list"><li><b>Store at</b><span>${TBC}</span></li><li><b>Shelf life</b><span>${TBC}</span></li><li><b>To thaw</b><span>${TBC}</span></li></ul></div>
+          <div><h3>Ambient</h3><ul class="list"><li><b>Store at</b><span>${TBC}</span></li><li><b>Shelf life</b><span>${TBC}</span></li><li><b>Once opened</b><span>${TBC}</span></li></ul></div></div></section>
+      </div>
+    </div>
+  </section>
+
+  <figure class="bleed">${img(p.bleed, '100vw', 'loading="lazy"')}</figure>
+
   <section class="sec" id="specs" aria-labelledby="specs-h" style="background:var(--sand)">
     <div class="wrap">
       <div class="sh sh--hl"><div><h2 id="specs-h">Formats and specs</h2><p class="lead">Choose frozen or ambient to see the pack that suits your kitchen. A full specification sheet comes with every sample.</p></div><figure class="hl" data-hl="pouch"><div class="hl__stage"></div><figcaption><span>Move across the pack to open it</span><span class="hl__read" aria-live="polite"></span></figcaption></figure></div>
@@ -97,10 +124,15 @@ function productPage(p) {
     </div>
   </section>
 
-  <section class="sec" id="uses" aria-labelledby="uses-h">
-    <div class="wrap">
-      <div class="sh"><h2 id="uses-h">Where it ends up</h2><p class="lead">${esc(p.usesText)}</p></div>
-      <div class="uses">${p.uses.map((u, i) => `<figure>${img(u, i ? '(min-width: 900px) 520px, 100vw' : '(min-width: 900px) 740px, 100vw', 'loading="lazy"')}</figure>`).join('')}</div>
+  <section class="sec" aria-labelledby="questions-h">
+    <div class="wrap doc">
+      <div aria-hidden="true"></div>
+      <div class="doc__body"><section id="questions" class="qa" aria-labelledby="questions-h"><h2 id="questions-h">Questions about ${esc(p.short.toLowerCase())}</h2>
+        <details open><summary>Can I get a size that is not on the list?</summary><p>Tell us the size and the dish with your sample request, and the bakery confirms what the line can make.</p></details>
+        <details><summary>How should I warm them?</summary><p>Warming guidance for each bread and format comes with the specification sheet.</p></details>
+        <details><summary>Can the packs carry my own brand?</summary><p>The bakery packs to your own label for food service and export. Ask with your sample request.</p></details>
+        <p style="margin-top:24px"><a class="ulink" href="/faq/">Read every question in the FAQ</a></p>
+      </section></div>
     </div>
   </section>
 
@@ -297,6 +329,17 @@ function exportPage() {
     </div>
   </section>
 
+  <section class="sec" id="partners" aria-labelledby="partners-h">
+    <div class="wrap">
+      <div class="sh"><h2 id="partners-h">Built for importers, distributors and foodservice groups</h2><p class="lead">One bakery in Nashik, three ways to buy from it.</p></div>
+      <div class="kgrid kgrid--wide">
+        <div><h3>Importers</h3><p>Frozen or ambient bread across the four families, with pack text for your market.</p></div>
+        <div><h3>Distributors</h3><p>Mixed orders across the range, so one supplier covers a whole bread menu.</p></div>
+        <div><h3>Foodservice groups</h3><p>One specification for every site, baked on the same line in Nashik.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="markets" aria-labelledby="markets-h" style="background:var(--sand)">
     <div class="wrap">
       <div class="sh sh--hl"><div><h2 id="markets-h">Markets and terms</h2><p class="lead">These details come from Signature's export team. Until they are approved for the site, we confirm each one with your sample request.</p></div><figure class="hl" data-hl="pallet"><div class="hl__stage"></div><figcaption><span>Point at a layer of the pallet</span><span class="hl__read" aria-live="polite"></span></figcaption></figure></div>
@@ -304,14 +347,31 @@ function exportPage() {
     </div>
   </section>
 
-  <section class="sec" id="range" aria-labelledby="range-h">
+  <section class="sec" id="papers" aria-labelledby="papers-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="papers-h">Papers with every shipment</h2>
+        <p class="lead" style="margin-top:20px">The export team confirms the documents your market needs before the first order ships.</p>
+        <ul class="list">
+          <li><b>Specification sheet</b><span>With every sample</span></li>
+          <li><b>Halal certificate</b><span>Certified site</span></li>
+          <li><b>Food safety certificates</b><span>BRCGS grade AA, FSSC 22000</span></li>
+          <li><b>Certificate of origin</b><span>${TBC}</span></li>
+          <li><b>Health certificate</b><span>${TBC}</span></li>
+        </ul>
+      </div>
+      <figure class="split__ph"><img src="/img/line-conveyor-692.webp" alt="Stacks of tortillas riding a conveyor towards packing" width="692" height="441" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="range" aria-labelledby="range-h" style="background:var(--sand)">
     <div class="wrap">
       <div class="sh"><h2 id="range-h">Breads for your market</h2><p class="lead">Each family has its own page with formats, specifications and the dishes it goes into.</p></div>
       <div class="range">${products.map((o) => `<a class="card" href="/products/${o.slug}/"><span class="ph">${img(o.photoAmbient, '(min-width: 1024px) 400px, 100vw', 'loading="lazy"')}</span><h3>${esc(o.name)}</h3><p>${esc(o.count)}: ${esc(o.family)}.</p><span class="more">See ${esc(o.short.toLowerCase())} ${A}</span></a>`).join('')}</div>
     </div>
   </section>
 
-  <section class="sec" id="start" aria-labelledby="start-h" style="background:var(--sand)">
+  <section class="sec" id="start" aria-labelledby="start-h">
     <div class="wrap x-start">
       <div>
         <h2 id="start-h">How an export order starts</h2>

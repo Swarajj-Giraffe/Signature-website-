@@ -79,14 +79,38 @@ ${head('About Signature International Foods | Fresh2go', 'A family bakery starte
     </div>
   </section>
 
+  <section class="sec" id="make" aria-labelledby="make-h">
+    <div class="wrap">
+      <div class="sh"><h2 id="make-h">What we make</h2><p class="lead">31 breads in four families, each sold frozen or ambient.</p></div>
+      <ul class="make">
+        <li><a href="/products/tortillas/"><b>11</b><span>Tortillas, tacos and nachos</span></a></li>
+        <li><a href="/products/multigrain-vegetable-tortillas/"><b>7</b><span>Multigrain and vegetable tortillas</span></a></li>
+        <li><a href="/products/indian-flatbreads/"><b>9</b><span>Indian flatbreads</span></a></li>
+        <li><a href="/products/pizza-bases-pita/"><b>4</b><span>Pizza bases and pita</span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="sec" id="values" aria-labelledby="values-h">
     <div class="wrap">
       <div class="sh"><h2 id="values-h">How we bake</h2><p class="lead">Technology on the line, care in the recipe.</p></div>
       <div class="vals" data-reveal>
-        <article class="val"><figure class="print">${img('line-shaping-712.webp', 712, 441, 'Hands pressing rounds of dough on the line', 'loading="lazy"')}</figure><h3>Bespoke baking</h3><p>Product, ingredients, size, pack and shelf life, set to your menu.</p></article>
-        <article class="val"><figure class="print">${img('line-robot-arm-712.webp', 712, 441, 'A robot arm stacking flatbreads on the packing line', 'loading="lazy"')}</figure><h3>Technology and care</h3><p>Automated lines with little manual handling, and cameras that reject any bread out of shape.</p></article>
-        <article class="val"><figure class="print">${img('line-cooling-712.webp', 712, 441, 'Flatbreads cooling on the line before packing', 'loading="lazy"')}</figure><h3>Quality you can audit</h3><p>Our team, our customers and third parties audit the site regularly.</p></article>
+        <article class="val"><figure class="print">${img('line-shaping-712.webp', 712, 441, 'Hands pressing rounds of dough on the line', 'loading="lazy"')}</figure><h3>Bespoke baking</h3><p>Product, ingredients, size, pack and shelf life, set to your menu. A kitchen tells us the dish and the bakery works back to the bread, so one bakery can make a soft wrap for a lunch counter and a base for a café pizza.</p></article>
+        <article class="val"><figure class="print">${img('line-robot-arm-712.webp', 712, 441, 'A robot arm stacking flatbreads on the packing line', 'loading="lazy"')}</figure><h3>Technology and care</h3><p>Automated lines with little manual handling, and cameras that reject any bread out of shape. The recipes are the family's own, handed down and kept the same from batch to batch.</p></article>
+        <article class="val"><figure class="print">${img('line-cooling-712.webp', 712, 441, 'Flatbreads cooling on the line before packing', 'loading="lazy"')}</figure><h3>Quality you can audit</h3><p>Our team, our customers and third parties audit the site regularly. Breads are packed in a clean room with filtered air, on a fully vegetarian site.</p></article>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="people" aria-labelledby="people-h" style="background:var(--sand)">
+    <div class="wrap">
+      <div class="sh"><h2 id="people-h">The people who run the bakery</h2><p class="lead">Names and photos come from Signature before launch.</p></div>
+      <ul class="list list--people">
+        <li><b>Founder</b><span>Samir Eid</span></li>
+        <li><b>Managing director</b><span class="tbc">To confirm</span></li>
+        <li><b>Head of quality</b><span class="tbc">To confirm</span></li>
+        <li><b>Export lead</b><span class="tbc">To confirm</span></li>
+      </ul>
     </div>
   </section>
 

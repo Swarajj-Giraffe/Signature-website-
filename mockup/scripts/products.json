@@ -1,164 +1,316 @@
 [
- {
-  "slug": "tortillas",
-  "name": "Tortillas, tacos and nachos",
-  "short": "Tortillas",
-  "h1": "Wheat tortillas, tacos and nachos",
-  "lead": "Soft, foldable wheat tortillas that hold a full wrap, with corn tacos and nachos in the same family. Frozen or ambient, from 6 to 12 inches.",
-  "count": "11 breads",
-  "family": "6 to 12 inches, with corn tacos and nachos",
-  "kind": "tortilla",
-  "chips": [
-   {
-    "size": "0.62",
-    "label": "6 in"
-   },
-   {
-    "size": "1",
-    "label": "12 in"
-   }
-  ],
-  "chipsLabel": "Size",
-  "sizes": "6 to 12 inches",
-  "photoAmbient": [
-   "ambient-tortilla-board",
-   "Plain tortillas on a board, one filled with roast vegetables and chickpeas"
-  ],
-  "photoFrozen": [
-   "wrap-platter",
-   "A platter of filled tortilla wraps with dips and salsa"
-  ],
-  "uses": [
-   [
-    "wrap-platter",
-    "A platter of filled tortilla wraps with dips and salsa"
-   ],
-   [
-    "corn-nachos-bowl",
-    "A bowl of corn nachos with beans, salsa and guacamole"
-   ],
-   [
-    "grill-mark-wraps",
-    "Grill-marked wraps cut in half on a board"
-   ]
-  ],
-  "usesText": "A QSR wrap at lunch, nachos on a sharing menu, a toasted roll on a café counter: the same tortilla, folded a different way."
- },
- {
-  "slug": "multigrain-vegetable-tortillas",
-  "name": "Multigrain and vegetable tortillas",
-  "short": "Multigrain tortillas",
-  "h1": "Multigrain and vegetable tortillas",
-  "lead": "Whole wheat, spinach and beetroot tortillas that bring colour to a wrap counter and a choice to a menu. Frozen or ambient.",
-  "count": "7 breads",
-  "family": "whole wheat, spinach and beetroot",
-  "kind": "multigrain",
-  "chips": [],
-  "chipsLabel": "",
-  "sizes": "To confirm",
-  "photoAmbient": [
-   "tortilla-wrap-salad",
-   "An open tortilla wrap filled with grilled paneer, lettuce and cucumber"
-  ],
-  "photoFrozen": [
-   "grill-mark-wraps",
-   "Grill-marked wraps cut in half on a board"
-  ],
-  "uses": [
-   [
-    "tortilla-wrap-salad",
-    "An open tortilla wrap filled with grilled paneer, lettuce and cucumber"
-   ],
-   [
-    "grill-mark-wraps",
-    "Grill-marked wraps cut in half on a board"
-   ],
-   [
-    "wrap-platter",
-    "A platter of filled tortilla wraps with dips and salsa"
-   ]
-  ],
-  "usesText": "A lighter wrap on a lunch menu, a coloured roll on a buffet, a choice for guests who ask for whole wheat."
- },
- {
-  "slug": "indian-flatbreads",
-  "name": "Indian flatbreads",
-  "short": "Indian flatbreads",
-  "h1": "Naan, paratha, chapati and thepla",
-  "lead": "Indian flatbreads for curries, thalis and rolls, made for kitchens that serve them by the hundred. Frozen or ambient.",
-  "count": "9 breads",
-  "family": "naan, paratha, chapati and thepla",
-  "kind": "naan",
-  "chips": [
-   {
-    "pick": "naan",
-    "label": "Naan"
-   },
-   {
-    "pick": "paratha",
-    "label": "Laccha paratha"
-   }
-  ],
-  "chipsLabel": "Bread",
-  "sizes": "To confirm",
-  "photoAmbient": [
-   "naan-curry",
-   "A naan with butter on a wooden board beside paneer curry and chutney"
-  ],
-  "photoFrozen": [
-   "pita-sandwiches",
-   "Filled pita pockets on a serving board beside naan and salad"
-  ],
-  "uses": [
-   [
-    "naan-curry",
-    "A naan with butter on a wooden board beside paneer curry and chutney"
-   ],
-   [
-    "pita-sandwiches",
-    "Filled pita pockets on a serving board beside naan and salad"
-   ],
-   [
-    "flatbread-pizzas",
-    "Four flatbread pizzas with fresh toppings"
-   ]
-  ],
-  "usesText": "Naan beside a curry, paratha in a breakfast roll, chapati on a thali: the breads Indian menus are built around."
- },
- {
-  "slug": "pizza-bases-pita",
-  "name": "Pizza bases and pita breads",
-  "short": "Pizza bases and pita",
-  "h1": "Pizza bases and pita breads",
-  "lead": "Round pita, pockets and oval bases for pizzas, mezze and filled sandwiches. Frozen or ambient.",
-  "count": "4 breads",
-  "family": "round pita, pockets and oval",
-  "kind": "pita",
-  "chips": [],
-  "chipsLabel": "",
-  "sizes": "To confirm",
-  "photoAmbient": [
-   "flatbread-pizzas",
-   "Four flatbread pizzas with tomato, egg, avocado and cucumber toppings"
-  ],
-  "photoFrozen": [
-   "pita-sandwiches",
-   "Filled pita pockets on a serving board beside naan and salad"
-  ],
-  "uses": [
-   [
-    "flatbread-pizzas",
-    "Four flatbread pizzas with tomato, egg, avocado and cucumber toppings"
-   ],
-   [
-    "pita-sandwiches",
-    "Filled pita pockets on a serving board beside naan and salad"
-   ],
-   [
-    "naan-curry",
-    "A naan with butter on a wooden board beside paneer curry and chutney"
-   ]
-  ],
-  "usesText": "A flatbread pizza on a café menu, pita pockets at a sandwich bar, a mezze board for sharing."
- }
+  {
+    "slug": "tortillas",
+    "name": "Tortillas, tacos and nachos",
+    "short": "Tortillas",
+    "h1": "Wheat tortillas, tacos and nachos",
+    "lead": "Soft, foldable wheat tortillas that hold a full wrap, with corn tacos and nachos in the same family. Frozen or ambient, from 6 to 12 inches.",
+    "count": "11 breads",
+    "family": "6 to 12 inches, with corn tacos and nachos",
+    "kind": "tortilla",
+    "chips": [
+      {
+        "size": "0.62",
+        "label": "6 in"
+      },
+      {
+        "size": "1",
+        "label": "12 in"
+      }
+    ],
+    "chipsLabel": "Size",
+    "sizes": "6 to 12 inches",
+    "photoAmbient": [
+      "ambient-tortilla-board",
+      "Plain tortillas on a board, one filled with roast vegetables and chickpeas"
+    ],
+    "photoFrozen": [
+      "wrap-platter",
+      "A platter of filled tortilla wraps with dips and salsa"
+    ],
+    "uses": [
+      [
+        "wrap-platter",
+        "A platter of filled tortilla wraps with dips and salsa"
+      ],
+      [
+        "corn-nachos-bowl",
+        "A bowl of corn nachos with beans, salsa and guacamole"
+      ],
+      [
+        "grill-mark-wraps",
+        "Grill-marked wraps cut in half on a board"
+      ]
+    ],
+    "usesText": "A QSR wrap at lunch, nachos on a sharing menu, a toasted roll on a café counter: the same tortilla, folded a different way.",
+    "statement": "A tortilla that holds a full wrap and still folds.",
+    "overview": [
+      "Our wheat tortillas are pressed, baked and cooled on the Nashik line, then packed frozen or ambient. They stay soft when warmed, fold without cracking and hold a full filling, so one bread covers a lunch wrap, a quesadilla and a toasted roll.",
+      "The family also covers corn tacos and nachos, so one supplier can cover a whole Mexican-style menu."
+    ],
+    "breads": [
+      [
+        "Wheat tortillas",
+        "6 to 12 inches"
+      ],
+      [
+        "Corn tacos",
+        null
+      ],
+      [
+        "Nachos",
+        null
+      ]
+    ],
+    "kitchens": [
+      [
+        "Quick service",
+        "Warmed to order and rolled round a full filling for the lunch rush."
+      ],
+      [
+        "Catering",
+        "Nachos and cut wraps for sharing platters at events and canteens."
+      ],
+      [
+        "Cafés and counters",
+        "Folded, toasted and cut in half for a roll at the counter."
+      ]
+    ],
+    "bleed": [
+      "grill-mark-wraps",
+      "Grill-marked wraps cut in half on a board"
+    ]
+  },
+  {
+    "slug": "multigrain-vegetable-tortillas",
+    "name": "Multigrain and vegetable tortillas",
+    "short": "Multigrain tortillas",
+    "h1": "Multigrain and vegetable tortillas",
+    "lead": "Whole wheat, spinach and beetroot tortillas that bring colour to a wrap counter and a choice to a menu. Frozen or ambient.",
+    "count": "7 breads",
+    "family": "whole wheat, spinach and beetroot",
+    "kind": "multigrain",
+    "chips": [],
+    "chipsLabel": "",
+    "sizes": "To confirm",
+    "photoAmbient": [
+      "tortilla-wrap-salad",
+      "An open tortilla wrap filled with grilled paneer, lettuce and cucumber"
+    ],
+    "photoFrozen": [
+      "grill-mark-wraps",
+      "Grill-marked wraps cut in half on a board"
+    ],
+    "uses": [
+      [
+        "tortilla-wrap-salad",
+        "An open tortilla wrap filled with grilled paneer, lettuce and cucumber"
+      ],
+      [
+        "grill-mark-wraps",
+        "Grill-marked wraps cut in half on a board"
+      ],
+      [
+        "wrap-platter",
+        "A platter of filled tortilla wraps with dips and salsa"
+      ]
+    ],
+    "usesText": "A lighter wrap on a lunch menu, a coloured roll on a buffet, a choice for guests who ask for whole wheat.",
+    "statement": "More grain and more colour, the same fold.",
+    "overview": [
+      "Whole wheat, spinach and beetroot tortillas, pressed and baked on the same Nashik line as our wheat tortillas. They fold and roll the same way, so a menu can add colour and whole grain without changing how the kitchen works.",
+      "Seven breads in all, packed frozen or ambient."
+    ],
+    "breads": [
+      [
+        "Whole wheat tortillas",
+        null
+      ],
+      [
+        "Spinach tortillas",
+        null
+      ],
+      [
+        "Beetroot tortillas",
+        null
+      ]
+    ],
+    "kitchens": [
+      [
+        "Quick service",
+        "A whole wheat wrap for guests who ask for one."
+      ],
+      [
+        "Catering",
+        "Coloured rolls, cut and stacked on a buffet."
+      ],
+      [
+        "Cafés and counters",
+        "A lighter wrap on a lunch menu."
+      ]
+    ],
+    "bleed": [
+      "tortilla-wrap-salad",
+      "A wrap filled with grilled paneer and salad"
+    ]
+  },
+  {
+    "slug": "indian-flatbreads",
+    "name": "Indian flatbreads",
+    "short": "Indian flatbreads",
+    "h1": "Naan, paratha, chapati and thepla",
+    "lead": "Indian flatbreads for curries, thalis and rolls, made for kitchens that serve them by the hundred. Frozen or ambient.",
+    "count": "9 breads",
+    "family": "naan, paratha, chapati and thepla",
+    "kind": "naan",
+    "chips": [
+      {
+        "pick": "naan",
+        "label": "Naan"
+      },
+      {
+        "pick": "paratha",
+        "label": "Laccha paratha"
+      }
+    ],
+    "chipsLabel": "Bread",
+    "sizes": "To confirm",
+    "photoAmbient": [
+      "naan-curry",
+      "A naan with butter on a wooden board beside paneer curry and chutney"
+    ],
+    "photoFrozen": [
+      "pita-sandwiches",
+      "Filled pita pockets on a serving board beside naan and salad"
+    ],
+    "uses": [
+      [
+        "naan-curry",
+        "A naan with butter on a wooden board beside paneer curry and chutney"
+      ],
+      [
+        "pita-sandwiches",
+        "Filled pita pockets on a serving board beside naan and salad"
+      ],
+      [
+        "flatbread-pizzas",
+        "Four flatbread pizzas with fresh toppings"
+      ]
+    ],
+    "usesText": "Naan beside a curry, paratha in a breakfast roll, chapati on a thali: the breads Indian menus are built around.",
+    "statement": "The breads Indian menus are built around.",
+    "overview": [
+      "Naan, paratha, chapati and thepla, baked on our Nashik line and packed frozen or ambient, ready to warm in the kitchen.",
+      "Nine breads in all, for a curry, a breakfast roll or a full thali."
+    ],
+    "breads": [
+      [
+        "Naan",
+        null
+      ],
+      [
+        "Paratha",
+        null
+      ],
+      [
+        "Chapati",
+        null
+      ],
+      [
+        "Thepla",
+        null
+      ]
+    ],
+    "kitchens": [
+      [
+        "Restaurants",
+        "Naan beside a curry, warmed to order."
+      ],
+      [
+        "Catering",
+        "Paratha and chapati for a thali or a canteen line."
+      ],
+      [
+        "Cafés and counters",
+        "Paratha rolled round a filling for breakfast."
+      ]
+    ],
+    "bleed": [
+      "naan-curry",
+      "A naan with butter beside paneer curry and chutney"
+    ]
+  },
+  {
+    "slug": "pizza-bases-pita",
+    "name": "Pizza bases and pita breads",
+    "short": "Pizza bases and pita",
+    "h1": "Pizza bases and pita breads",
+    "lead": "Round pita, pockets and oval bases for pizzas, mezze and filled sandwiches. Frozen or ambient.",
+    "count": "4 breads",
+    "family": "round pita, pockets and oval",
+    "kind": "pita",
+    "chips": [],
+    "chipsLabel": "",
+    "sizes": "To confirm",
+    "photoAmbient": [
+      "flatbread-pizzas",
+      "Four flatbread pizzas with tomato, egg, avocado and cucumber toppings"
+    ],
+    "photoFrozen": [
+      "pita-sandwiches",
+      "Filled pita pockets on a serving board beside naan and salad"
+    ],
+    "uses": [
+      [
+        "flatbread-pizzas",
+        "Four flatbread pizzas with tomato, egg, avocado and cucumber toppings"
+      ],
+      [
+        "pita-sandwiches",
+        "Filled pita pockets on a serving board beside naan and salad"
+      ],
+      [
+        "naan-curry",
+        "A naan with butter on a wooden board beside paneer curry and chutney"
+      ]
+    ],
+    "usesText": "A flatbread pizza on a café menu, pita pockets at a sandwich bar, a mezze board for sharing.",
+    "statement": "A base for the pizza, a pocket for the sandwich.",
+    "overview": [
+      "Round pita, pita pockets and oval pizza bases, baked on our Nashik line and packed frozen or ambient.",
+      "Four breads in all, for a café pizza, a sandwich bar or a sharing board."
+    ],
+    "breads": [
+      [
+        "Round pita",
+        null
+      ],
+      [
+        "Pita pockets",
+        null
+      ],
+      [
+        "Oval pizza bases",
+        null
+      ]
+    ],
+    "kitchens": [
+      [
+        "Cafés",
+        "A flatbread pizza, topped and baked to order."
+      ],
+      [
+        "Sandwich bars",
+        "Pita pockets, filled at the counter."
+      ],
+      [
+        "Catering",
+        "Pita cut for mezze and sharing boards."
+      ]
+    ],
+    "bleed": [
+      "pita-sandwiches",
+      "Pita pockets filled with salad"
+    ]
+  }
 ]
