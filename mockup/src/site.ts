@@ -101,6 +101,41 @@ for (const stage of $$('[data-line]')) {
   io.observe(stage);
 }
 
+/* About and Contact: GSAP components, the globe and the sample box */
+if (document.querySelector('[data-split], [data-reveal], [data-timeline]')) import('./motion').then((m) => m.initMotion());
+
+function lazyStage(sel: string, mount: (stage: HTMLElement, gl: HTMLElement) => Promise<void>) {
+  for (const stage of $$(sel)) {
+    const gl = stage.querySelector<HTMLElement>('.st3d__gl')!;
+    if (!hasGL()) { stage.classList.add('no-gl'); continue; }
+    const io = new IntersectionObserver(async (es) => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      try { await mount(stage, gl); stage.classList.add('ready'); } catch { stage.classList.add('no-gl'); }
+    }, {rootMargin: '200px'});
+    io.observe(stage);
+  }
+}
+lazyStage('[data-globe]', async (stage, gl) => {
+  const {mountGlobe} = await import('./globe3d.js');
+  const g = mountGlobe(gl, {onError: () => stage.classList.add('no-gl')});
+  const btns = $$<HTMLButtonElement>('[data-place]', stage);
+  btns.forEach((b) => b.addEventListener('click', () => { btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); g.focus(b.dataset.place!); }));
+});
+lazyStage('[data-box]', async (stage, gl) => {
+  await document.fonts.load('400 40px Ristoy').catch(() => {});
+  await document.fonts.load('500 40px Poppins').catch(() => {});
+  const {mountBox} = await import('./box3d.js');
+  const box = mountBox(gl, {kind: 'tortilla', onError: () => stage.classList.add('no-gl')});
+  const toggle = stage.querySelector<HTMLButtonElement>('[data-box-open]');
+  const set = (v: boolean) => { box.setOpen(v); if (toggle) { toggle.setAttribute('aria-pressed', String(v)); toggle.textContent = v ? 'Close the box' : 'Open the box'; } };
+  toggle?.addEventListener('click', () => set(!box.open));
+  box.canvas.addEventListener('click', () => { if (box.moved < 6) set(!box.open); });
+  const kinds = $$<HTMLButtonElement>('[data-box-kind]', stage);
+  kinds.forEach((b) => b.addEventListener('click', () => { kinds.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); box.setKind(b.dataset.boxKind!); if (!box.open) set(true); }));
+  // it opens by itself once, a moment after it is first seen
+  setTimeout(() => { if (!box.open) set(true); }, 900);
+});
+
 /* the production line: the section holds while the line runs from press to pack */
 const line = document.querySelector<HTMLElement>('.line');
 if (line) {

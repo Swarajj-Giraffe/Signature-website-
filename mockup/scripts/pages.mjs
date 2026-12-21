@@ -1,6 +1,7 @@
 // Builds every page into dist/: the home page from page/index.html and one product page per family from
 // scripts/products.json, with the shared head, header and footer from page/partials.
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
+import {aboutPage, contactPage} from './company-pages.mjs';
 
 const part = async (n) => readFile(`page/partials/${n}.html`, 'utf8');
 const [head, header, footer] = await Promise.all(['head', 'header', 'footer'].map(part));
@@ -342,7 +343,11 @@ export async function buildPages(formHtml, capsHtml = '') {
   await writeFile('dist/faq/index.html', faqPage());
   await mkdir('dist/export', {recursive: true});
   await writeFile('dist/export/index.html', exportPage());
-  const urls = ['/', ...products.map((p) => `/products/${p.slug}/`), '/export/', '/faq/'];
+  await mkdir('dist/about', {recursive: true});
+  await writeFile('dist/about/index.html', aboutPage(fill));
+  await mkdir('dist/contact', {recursive: true});
+  await writeFile('dist/contact/index.html', contactPage(fill, formHtml));
+  const urls = ['/', ...products.map((p) => `/products/${p.slug}/`), '/export/', '/faq/', '/about/', '/contact/'];
   await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log(`pages written: ${urls.length}`);
 }
