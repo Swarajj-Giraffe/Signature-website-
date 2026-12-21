@@ -74,7 +74,7 @@ function productPage(p) {
 
   <section class="sec" id="specs" aria-labelledby="specs-h" style="background:var(--sand)">
     <div class="wrap">
-      <div class="sh"><h2 id="specs-h">Formats and specs</h2><p class="lead">Choose frozen or ambient to see the pack that suits your kitchen. A full specification sheet comes with every sample.</p></div>
+      <div class="sh sh--hl"><div><h2 id="specs-h">Formats and specs</h2><p class="lead">Choose frozen or ambient to see the pack that suits your kitchen. A full specification sheet comes with every sample.</p></div><figure class="hl" data-hl="pouch"><div class="hl__stage"></div><figcaption><span>Move across the pack to open it</span><span class="hl__read" aria-live="polite"></span></figcaption></figure></div>
       <div class="spec" data-picker>
         <div class="spec__ph">
           ${img(p.photoAmbient, '(min-width: 900px) 640px, 100vw', 'data-when="ambient" hidden loading="lazy"')}
@@ -299,7 +299,7 @@ function exportPage() {
 
   <section class="sec" id="markets" aria-labelledby="markets-h" style="background:var(--sand)">
     <div class="wrap">
-      <div class="sh"><h2 id="markets-h">Markets and terms</h2><p class="lead">These details come from Signature's export team. Until they are approved for the site, we confirm each one with your sample request.</p></div>
+      <div class="sh sh--hl"><div><h2 id="markets-h">Markets and terms</h2><p class="lead">These details come from Signature's export team. Until they are approved for the site, we confirm each one with your sample request.</p></div><figure class="hl" data-hl="pallet"><div class="hl__stage"></div><figcaption><span>Point at a layer of the pallet</span><span class="hl__read" aria-live="polite"></span></figcaption></figure></div>
       <ul class="x-grid">${tbc.map(([t, d]) => `<li><span>${esc(t)}</span><b class="tbc">To confirm</b><p>${esc(d)}</p></li>`).join('')}</ul>
     </div>
   </section>

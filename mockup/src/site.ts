@@ -207,3 +207,37 @@ for (const flow of $$('.flow')) {
   const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { flow.classList.add('run'); io.disconnect(); } }, {threshold: 0.5});
   io.observe(flow);
 }
+
+/* Hairline figures: line drawings that answer the pointer. One per page, loaded when it nears the screen.
+   The kernel and the figure files in /hairline/ are the package's, unchanged; this is the host around them. */
+const hlHost = document.querySelector<HTMLElement>('[data-hl]');
+if (hlHost) {
+  const io = new IntersectionObserver((es) => {
+    if (!es[0].isIntersecting) return; io.disconnect();
+    const stage = hlHost.querySelector<HTMLElement>('.hl__stage')!;
+    const out = hlHost.querySelector<HTMLElement>('.hl__read');
+    const w = window as unknown as {HL: any; hairline?: (f: any) => void};
+    w.hairline = (figure) => {
+      const HL = w.HL;
+      HL.inject(document);
+      stage.setAttribute('data-hairline', figure.name);
+      stage.setAttribute('role', 'img');
+      stage.setAttribute('aria-label', figure.means);
+      const svg = HL.mk('svg', {viewBox: '0 0 400 320', 'aria-hidden': 'true'}, stage);
+      let text = '';
+      const read = {get textContent() { return text; }, set textContent(v: string) { text = v == null ? '' : String(v); if (out) out.textContent = text === 'rest' ? '' : text; }};
+      figure.mount({stage, svg, read}, figure.range[1]);
+      hlHost.classList.add('ready');
+      // the lap plays once when the figure is first seen, and gives way to a real hand
+      if (!reduce) {
+        const last = (figure.tour || HL.LAP).length - 1;
+        const lap = HL.tour(stage, figure.tour || HL.LAP, (i: number) => { if (i === last) lap.stop(); });
+      }
+    };
+    const k = document.createElement('script');
+    k.src = '/hairline/kernel.js';
+    k.onload = () => { const f = document.createElement('script'); f.type = 'module'; f.src = `/hairline/${hlHost.dataset.hl}.js`; document.body.appendChild(f); };
+    document.body.appendChild(k);
+  }, {rootMargin: '200px'});
+  io.observe(hlHost);
+}

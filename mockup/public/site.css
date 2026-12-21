@@ -11,7 +11,7 @@
 
 :root {
   --cream: #FBF1DF; --sand: #F3E4C6; --line: #E3D3B1; --leaf: #294519; --leaf2: #34571F; --green: #5C943D;
-  --orange: #F58126; --ink: #14130F; --muted: #4F4A3F; --inv-muted: #D3DCC4;
+  --orange: #F58126; --stone: #8C8467; --ink: #14130F; --muted: #4F4A3F; --inv-muted: #D3DCC4;
   --disp: "Ristoy", "Poppins", system-ui, sans-serif; --text: "Poppins", system-ui, sans-serif;
   --gut: clamp(20px, 5.5vw, 80px); --r: 22px; --r-s: 14px; --nav: 76px;
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -608,3 +608,14 @@ body { background: var(--paper); }
   .st3d .seg { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
   .st3d .seg button { flex: none; }
 }
+
+/* Hairline figures: one line drawing per page, beside a section head */
+.sh--hl { align-items: center; }
+.sh--hl .lead { margin-top: 18px; }
+.hl { margin: 0; width: 100%; max-width: 480px; justify-self: end;
+  --hairline-plate: var(--sand); --hairline-hi: var(--orange); --hairline-edge: var(--leaf); --hairline-mid: var(--stone); --hairline-lo: var(--line); --hairline-stroke: 1.1; }
+.hl__stage { aspect-ratio: 5 / 4; cursor: crosshair; }
+.hl figcaption { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--muted); margin-top: 6px; min-height: 1.6em; }
+.hl__read { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hl:not(.ready) figcaption { visibility: hidden; }
+@media (max-width: 899px) { .hl { justify-self: center; } }
