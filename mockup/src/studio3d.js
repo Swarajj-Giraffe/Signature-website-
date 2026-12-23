@@ -19,7 +19,7 @@ export function studio(renderer, scene, {span = 4, key = [-4, 7, 5], env = 0.55,
   if (!tex) { const pm = new THREE.PMREMGenerator(renderer); tex = pm.fromScene(new RoomEnvironment(), 0.04).texture; envCache.set(renderer, tex); }
   scene.environment = tex; scene.environmentIntensity = env;
   const k = new THREE.DirectionalLight('#fff1dc', 2.4); k.position.set(...key); k.castShadow = true;
-  k.shadow.mapSize.set(2048, 2048); k.shadow.radius = 6; k.shadow.bias = -0.0004;
+  k.shadow.mapSize.setScalar(matchMedia('(pointer: coarse)').matches ? 1024 : 2048); k.shadow.radius = 6; k.shadow.bias = -0.0004;
   Object.assign(k.shadow.camera, {left: -span, right: span, top: span, bottom: -span, near: 0.5, far: 40});
   scene.add(k);
   const rim = new THREE.DirectionalLight('#ffd9a8', 0.9 * warm); rim.position.set(5, 3, -5); scene.add(rim);
@@ -167,7 +167,7 @@ export function mountStage(el, build, {fov = 30, onError, drag = true, span = 4,
   const reduce = reduceMotion();
   const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
   if (onError) renderer.debug.onShaderError = () => onError();
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene(); studio(renderer, scene, {span, key, env});
   const cam = new THREE.PerspectiveCamera(fov, 1, 0.05, 120);

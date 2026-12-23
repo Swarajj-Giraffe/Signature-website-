@@ -10,7 +10,7 @@ const SITE = 'https://signaturefoods.co.in';
 const A = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PAUSE = '<svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11M11 1.5v11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg>';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const img = ([f, alt], sizes, extra = '') => `<img src="/img/${f}-1170.webp" srcset="/img/${f}-640.webp 640w, /img/${f}-1170.webp 1170w" sizes="${sizes}" alt="${esc(alt)}" width="1170" height="1654" ${extra}>`;
+const img = ([f, alt], sizes, extra = '') => `<img src="/img/${f}-1170.webp" srcset="/img/${f}-640.webp 640w, /img/${f}-900.webp 900w, /img/${f}-1170.webp 1170w" sizes="${sizes}" alt="${esc(alt)}" width="1170" height="1654" ${extra}>`;
 const fill = (html) => html.replace('<!--#head-->', head).replace('<!--#header-->', header).replace('<!--#footer-->', footer);
 const TBC = '<span class="tbc">To confirm</span>';
 
@@ -64,7 +64,7 @@ function productPage(p) {
         </div>
         <div class="stage enter-stage" data-bread="${p.kind}" data-label="A stack of ${esc(p.short.toLowerCase())}, turning slowly">
           <div class="stage__gl"></div>
-          ${img(p.photoAmbient, '(min-width: 1024px) 740px, 100vw', 'class="stage__fallback"')}
+          ${img(p.photoAmbient, '(min-width: 1024px) 740px, 80vw', 'class="stage__fallback"')}
           <p class="stage__hint">Drag to turn</p>
           <div class="stage__bar">${chips}<button class="icon-btn" type="button" data-pause aria-pressed="false" aria-label="Stop the bread turning">${PAUSE}</button></div>
         </div>
@@ -105,8 +105,8 @@ function productPage(p) {
       <div class="spec" data-picker>
         <div class="spec__ph">
           <div class="st3d st3d--cold" data-scene="cold"  data-mode="frozen"><div class="st3d__gl" role="img" aria-label="A sealed pack of tortillas that frosts over when frozen is chosen and warms when ambient is chosen"></div></div>
-          ${img(p.photoAmbient, '(min-width: 900px) 640px, 100vw', 'data-when="ambient" hidden loading="lazy"')}
-          ${img(p.photoFrozen, '(min-width: 900px) 640px, 100vw', 'data-when="frozen" loading="lazy"')}
+          ${img(p.photoAmbient, '(min-width: 900px) 640px, 80vw', 'data-when="ambient" hidden loading="lazy"')}
+          ${img(p.photoFrozen, '(min-width: 900px) 640px, 80vw', 'data-when="frozen" loading="lazy"')}
         </div>
         <div class="spec__body">
           <div class="btns" role="group" aria-label="Format"><button class="chip" type="button" data-format="frozen" aria-pressed="true">Frozen</button><button class="chip" type="button" data-format="ambient" aria-pressed="false">Ambient</button></div>
@@ -157,7 +157,7 @@ function productPage(p) {
   <section class="sec" id="related" aria-labelledby="related-h" style="background:var(--sand)">
     <div class="wrap">
       <div class="sh"><h2 id="related-h">More from the range</h2><p class="lead">31 breads in four families, all baked on the same line in Nashik.</p></div>
-      <div class="range" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${others.map((o) => `<a class="card" href="/products/${o.slug}/"><span class="ph">${img(o.photoAmbient, '(min-width: 1024px) 400px, 100vw', 'loading="lazy"')}</span><h3>${esc(o.name)}</h3><p>${esc(o.count)}: ${esc(o.family)}.</p><span class="more">See ${esc(o.short.toLowerCase())} ${A}</span></a>`).join('')}</div>
+      <div class="range" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${others.map((o) => `<a class="card" href="/products/${o.slug}/"><span class="ph">${img(o.photoAmbient, '(min-width: 1024px) 400px, 80vw', 'loading="lazy"')}</span><h3>${esc(o.name)}</h3><p>${esc(o.count)}: ${esc(o.family)}.</p><span class="more">See ${esc(o.short.toLowerCase())} ${A}</span></a>`).join('')}</div>
     </div>
   </section>
 
@@ -238,7 +238,7 @@ function faqPage() {
           <p class="lead">Who bakes them, what the range holds and how to test them in your kitchen. Anything still to confirm is marked, and our team answers it with your sample.</p>
           <nav class="f-jump" aria-label="Topics">${FAQ.map(([t]) => `<a class="chip" href="#${slugify(t)}">${esc(t)}</a>`).join('')}</nav>
         </div>
-        <figure class="f-hero__ph enter-stage">${img(['wrap-platter', 'A platter of filled tortilla wraps'], '(min-width: 1024px) 520px, 100vw')}</figure>
+        <figure class="f-hero__ph enter-stage">${img(['wrap-platter', 'A platter of filled tortilla wraps'], '(min-width: 1024px) 520px, 80vw', 'fetchpriority="high"')}</figure>
       </div>
     </div>
   </section>
@@ -308,7 +308,7 @@ function exportPage() {
           <p class="lead">Thirty-one tortillas and flatbreads from one certified bakery, shipped frozen or ambient. Tell us your market and we confirm the formats, terms and paperwork with your sample.</p>
           <div class="btns"><a class="btn btn--go" href="/#sample">Request an export sample ${A}</a><a class="btn btn--line" href="#markets">See what we confirm</a></div>
         </div>
-        <figure class="f-hero__ph enter-stage">${img(['pita-sandwiches', 'Filled pita breads on a serving board'], '(min-width: 1024px) 520px, 100vw')}</figure>
+        <figure class="f-hero__ph enter-stage">${img(['pita-sandwiches', 'Filled pita breads on a serving board'], '(min-width: 1024px) 520px, 80vw', 'fetchpriority="high"')}</figure>
       </div>
     </div>
   </section>
@@ -368,7 +368,7 @@ function exportPage() {
   <section class="sec" id="range" aria-labelledby="range-h" style="background:var(--sand)">
     <div class="wrap">
       <div class="sh"><h2 id="range-h">Breads for your market</h2><p class="lead">Each family has its own page with formats, specifications and the dishes it goes into.</p></div>
-      <div class="range">${products.map((o) => `<a class="card" href="/products/${o.slug}/"><span class="ph">${img(o.photoAmbient, '(min-width: 1024px) 400px, 100vw', 'loading="lazy"')}</span><h3>${esc(o.name)}</h3><p>${esc(o.count)}: ${esc(o.family)}.</p><span class="more">See ${esc(o.short.toLowerCase())} ${A}</span></a>`).join('')}</div>
+      <div class="range">${products.map((o) => `<a class="card" href="/products/${o.slug}/"><span class="ph">${img(o.photoAmbient, '(min-width: 1024px) 400px, 80vw', 'loading="lazy"')}</span><h3>${esc(o.name)}</h3><p>${esc(o.count)}: ${esc(o.family)}.</p><span class="more">See ${esc(o.short.toLowerCase())} ${A}</span></a>`).join('')}</div>
     </div>
   </section>
 
@@ -383,7 +383,7 @@ function exportPage() {
         </ol>
         <div class="btns" style="margin-top:32px"><a class="btn btn--go" href="/#sample">Request an export sample ${A}</a><a class="btn btn--line" href="/faq/">Read the FAQ</a></div>
       </div>
-      <figure class="x-start__ph">${img(['wrap-platter', 'A platter of filled tortilla wraps'], '(min-width: 900px) 560px, 100vw', 'loading="lazy"')}</figure>
+      <figure class="x-start__ph">${img(['wrap-platter', 'A platter of filled tortilla wraps'], '(min-width: 900px) 560px, 80vw', 'loading="lazy"')}</figure>
     </div>
   </section>
 </main>

@@ -711,3 +711,19 @@ body { background: var(--paper); }
   .st3d--cap, .st3d--turn, .st3d--sample, .st3d--export, .st3d--retail, .st3d--basket { aspect-ratio: 1 / .9; }
   :is(.st3d--cap, .st3d--turn, .st3d--sample, .st3d--export, .st3d--retail, .st3d--basket, .st3d--cold) .st3d__gl { bottom: 0; }
 }
+
+/* phones: card rows swipe sideways instead of stacking a screen per card; hover-only 3D steps aside */
+@media (max-width: 767px) {
+  .aud, .range { display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut);
+    margin-inline: calc(-1 * var(--gut)); padding: 4px var(--gut) 14px; scrollbar-width: none; }
+  .aud::-webkit-scrollbar, .range::-webkit-scrollbar { display: none; }
+  .aud > a, .range > .card { flex: 0 0 min(78%, 320px); scroll-snap-align: start; }
+  .aud a { aspect-ratio: 3 / 4; }
+  .aud p { max-height: none; opacity: 1; font-size: 14px; }
+  .range .ph img { aspect-ratio: 4 / 4.2; object-fit: cover; }
+  .st3d--turn, .st3d--retail, .st3d--sample { display: none; }
+  .sh--3d { grid-template-columns: minmax(0, 1fr); }
+  .lstage__tools .seg, .lstage__bar { display: none; }
+}
+@media (pointer: coarse) { .st3d--turn { display: none; } }
+@media (max-width: 599px) { .lstage { aspect-ratio: 1 / .78; } #range .hl { display: none; } }

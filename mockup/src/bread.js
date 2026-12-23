@@ -94,7 +94,7 @@ export const BREAD_KINDS = Object.keys(KINDS);
 export function mountBread(el, { kind = 'tortilla', count = 6, still = false, zoom = 1, onError } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   if (onError) renderer.debug.onShaderError = () => onError();
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.appendChild(renderer.domElement);
@@ -104,7 +104,7 @@ export function mountBread(el, { kind = 'tortilla', count = 6, still = false, zo
   cam.position.set(0, 2.6 / zoom, 4.4 / zoom); cam.lookAt(0, 0.25, 0);
   scene.add(new THREE.HemisphereLight('#fff6e6', '#5c4a2a', 0.7));
   const key = new THREE.DirectionalLight('#fff1d6', 2.6); key.position.set(2.5, 5, 2.2); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.camera.left = key.shadow.camera.bottom = -2.5; key.shadow.camera.right = key.shadow.camera.top = 2.5;
+  key.shadow.mapSize.setScalar(matchMedia('(pointer: coarse)').matches ? 1024 : 2048); key.shadow.radius = 6; key.shadow.camera.left = key.shadow.camera.bottom = -2.5; key.shadow.camera.right = key.shadow.camera.top = 2.5;
   scene.add(key);
   const rim = new THREE.DirectionalLight('#ffd9a8', 0.9); rim.position.set(-3, 1.5, -2); scene.add(rim);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.22 }));

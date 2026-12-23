@@ -70,7 +70,7 @@ export function mountLine(el, {kind = 'tortilla', onStation, onError} = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
   if (onError) renderer.debug.onShaderError = () => onError();
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.appendChild(renderer.domElement);
@@ -82,7 +82,7 @@ export function mountLine(el, {kind = 'tortilla', onStation, onError} = {}) {
 
   scene.add(new THREE.HemisphereLight('#fff7ea', '#1d3212', 0.7));
   const key = new THREE.DirectionalLight('#fff1d9', 2.4); key.position.set(-4, 9, 6); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.bias = -0.0004;
+  key.shadow.mapSize.setScalar(matchMedia('(pointer: coarse)').matches ? 1024 : 2048); key.shadow.radius = 5; key.shadow.bias = -0.0004;
   Object.assign(key.shadow.camera, {left: -9, right: 9, top: 5, bottom: -5, near: 1, far: 30});
   scene.add(key);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.ShadowMaterial({opacity: 0.4}));

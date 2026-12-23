@@ -98,7 +98,9 @@ for (const stage of $$('[data-line]')) {
       p ? line.pause() : line.resume();
     });
   }, {rootMargin: '200px'});
-  io.observe(stage);
+  // the poster carries the first paint; three.js starts once the page has loaded and the main thread is free
+  const later = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(() => io.observe(stage), {timeout: 2500}) : setTimeout(() => io.observe(stage), 600));
+  document.readyState === 'complete' ? later() : addEventListener('load', later, {once: true});
 }
 
 /* About and Contact: GSAP components, the globe and the sample box */
@@ -264,7 +266,7 @@ function scanScenes() {
     const gl = stage.querySelector<HTMLElement>('.st3d__gl');
     if (!gl || !hasGL()) { stage.classList.add('no-gl'); continue; }
     const io = new IntersectionObserver(async (es) => {
-      if (!es[0].isIntersecting) return; io.disconnect();
+      if (!es[0].isIntersecting || !stage.offsetParent) return; io.disconnect();
       try {
         await Promise.all([document.fonts.load('400 40px Ristoy'), document.fonts.load('500 40px Poppins')]).catch(() => {});
         const {SCENES} = await import('./scenes3d.js');

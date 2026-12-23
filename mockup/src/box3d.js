@@ -39,7 +39,7 @@ export function mountBox(el, {kind = 'tortilla', onError} = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
   if (onError) renderer.debug.onShaderError = () => onError();
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
@@ -47,7 +47,7 @@ export function mountBox(el, {kind = 'tortilla', onError} = {}) {
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50); cam.position.set(0, 3.2, 6.2); cam.lookAt(0, 0.75, 0);
   scene.add(new THREE.HemisphereLight('#fff6e6', '#6b5a3a', 1.2));
   const key = new THREE.DirectionalLight('#fff1d6', 2.4); key.position.set(3, 6, 4); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; Object.assign(key.shadow.camera, {left: -3, right: 3, top: 3, bottom: -3});
+  key.shadow.mapSize.setScalar(matchMedia('(pointer: coarse)').matches ? 1024 : 2048); key.shadow.radius = 6; Object.assign(key.shadow.camera, {left: -3, right: 3, top: 3, bottom: -3});
   scene.add(key);
   const rim = new THREE.DirectionalLight('#F58126', 0.6); rim.position.set(-4, 2, -3); scene.add(rim);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({opacity: 0.2}));

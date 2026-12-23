@@ -9,8 +9,10 @@
 <meta name="page-type" content="product">
 <link rel="preload" href="/fonts/ristoy.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/poppins-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/app/islands.css">
 <link rel="stylesheet" href="/site.css">
+<!-- the Astryx styles sit in cascade layers and only dress the form and the tabs, so they load without holding up the first paint -->
+<link rel="preload" href="/app/islands.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/app/islands.css"></noscript>
 <!-- Google Search Console: the property owner pastes the verification tag here (or verifies by DNS) -->
 <!-- Google Tag Manager: the live container loads here once approved; the page pushes cta_click events to dataLayer, no personal data -->
 <script>window.dataLayer=window.dataLayer||[];document.addEventListener('click',e=>{const a=e.target.closest('a[href$="#sample"]');if(a)dataLayer.push({event:'cta_click',cta:'request_sample',location:(a.closest('section,header,footer,nav')||{}).id||'page',page:location.pathname})});</script>
