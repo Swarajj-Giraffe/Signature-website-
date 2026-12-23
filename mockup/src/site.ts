@@ -284,8 +284,8 @@ function wireScene(name: string, stage: HTMLElement, s: any) {
     const pick = stage.closest('[data-picker]');
     if (pick) $$<HTMLButtonElement>('[data-format]', pick).forEach((b) => b.addEventListener('click', () => s.setMode(b.dataset.format)));
   }
-  if (name === 'turntable') {
-    const cards = $$<HTMLElement>('.aud > a', stage.closest('section') || document);
+  if (name === 'turntable' || name === 'ladder') {
+    const cards = $$<HTMLElement>(name === 'ladder' ? '.ladder li' : '.aud > a', stage.closest('section') || document);
     cards.forEach((c, i) => {
       c.addEventListener('pointerenter', () => s.focus(i)); c.addEventListener('focus', () => s.focus(i));
       c.addEventListener('pointerleave', () => s.focus(-1)); c.addEventListener('blur', () => s.focus(-1));

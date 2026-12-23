@@ -57,10 +57,10 @@ function productPage(p) {
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#range">Products</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.short)}</span></nav>
       <div class="p-hero__grid">
         <div class="p-hero__copy enter">
-          <p class="kick">${esc(p.count)} · ${esc(p.family)}</p>
+          <p class="kick">${esc(p.count)}: ${esc(p.family)}</p>
           <h1 id="p-h">${esc(p.h1)}</h1>
           <p class="lead">${esc(p.lead)}</p>
-          <div class="btns"><a class="btn btn--go" href="/#sample">Request a sample ${A}</a><a class="btn btn--line" href="#specs">See formats and specs</a></div>
+          <div class="btns"><a class="btn btn--go" href="/#sample">Request samples and a spec sheet ${A}</a><a class="btn btn--line" href="#specs">See formats and specs</a></div>
         </div>
         <div class="stage enter-stage" data-bread="${p.kind}" data-label="A stack of ${esc(p.short.toLowerCase())}, turning slowly">
           <div class="stage__gl"></div>
@@ -72,13 +72,15 @@ function productPage(p) {
     </div>
   </section>
 
-  <section class="glance" aria-label="At a glance">
+  <section class="glance glance--spec" aria-label="Buyer's specification">
     <div class="wrap"><ul>
-      <li><span>In this family</span><b>${esc(p.count)}</b></li>
       <li><span>Sizes</span><b>${p.sizes === 'To confirm' ? TBC : esc(p.sizes)}</b></li>
-      <li><span>Formats</span><b>Frozen or ambient</b></li>
-      <li><span>Certified</span><b>BRCGS grade AA</b></li>
-    </ul></div>
+      <li><span>Weight per bread</span><b>${TBC}</b></li>
+      <li><span>Shelf life</span><b>${TBC}</b></li>
+      <li><span>Pack</span><b>${TBC}</b></li>
+      <li><span>Case</span><b>${TBC}</b></li>
+      <li><span>Storage</span><b>Frozen or ambient</b></li>
+    </ul><p class="glance__note">The full specification sheet comes with your samples. <a href="/#sample">Ask for the spec sheet</a></p></div>
   </section>
 
   <section class="sec" aria-labelledby="overview-h">
@@ -164,7 +166,7 @@ function productPage(p) {
   <section class="close" aria-labelledby="close-h">
     <div class="wrap">
       <h2 id="close-h">Test ${esc(p.short.toLowerCase())} in your own kitchen</h2>
-      <div class="btns"><a class="btn btn--go" href="/#sample">Request a sample ${A}</a><a class="btn btn--line" href="/#range">See the whole range</a></div>
+      <div class="btns"><a class="btn btn--go" href="/#sample">Request samples ${A}</a><a class="btn btn--line" href="/#range">See the whole range</a></div>
     </div>
   </section>
 </main>
@@ -255,7 +257,7 @@ function faqPage() {
   <section class="close" aria-labelledby="close-h">
     <div class="wrap">
       <h2 id="close-h">Ask us with a sample in hand</h2>
-      <div class="btns"><a class="btn btn--go" href="/#sample">Request a sample ${A}</a><a class="btn btn--line" href="/#range">See the whole range</a></div>
+      <div class="btns"><a class="btn btn--go" href="/#sample">Request samples ${A}</a><a class="btn btn--line" href="/#range">See the whole range</a></div>
     </div>
   </section>
 </main>

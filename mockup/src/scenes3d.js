@@ -235,4 +235,32 @@ function basket(el, o) {
   }, {...o, span: 3});
 }
 
-export const SCENES = {cold, sample, turntable, export: exportScene, press, clean, retail, basket};
+/* 9. The pack ladder: a pouch, a case, a pallet of cases and a container in one row; each steps up in turn, and the one you point at lifts */
+function ladder(el, o) {
+  return mountStage(el, ({scene, cam}) => {
+    const items = [];
+    const add = (g, x, ry) => { g.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); const h = new THREE.Group(); h.position.x = x; h.rotation.y = ry; h.add(g); scene.add(h); items.push(h); return h; };
+    const p = pouch(0.62, 0.82, 0.07, packTex('Tortillas', false)); p.position.y = 0.45; add(p, -3.5, 0.25);
+    const cs = carton(0.9, 0.7, 0.7); cs.position.y = 0.35; add(cs, -2.2, 0.35);
+    const pal = new THREE.Group(); const wood = new THREE.MeshStandardMaterial({color: '#b08a58', roughness: 0.9});
+    for (const z of [-0.55, 0, 0.55]) { const b = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.12, 0.14), wood); b.position.set(0, 0.06, z); pal.add(b); }
+    for (let x = -0.6; x <= 0.61; x += 0.2) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.03, 1.3), wood); b.position.set(x, 0.135, 0); pal.add(b); }
+    for (let l = 0; l < 4; l++) for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { const c = carton(0.44, 0.34, 0.6); c.position.set(-0.46 + i * 0.46, 0.32 + l * 0.355, -0.31 + j * 0.62); pal.add(c); }
+    add(pal, -0.2, 0.3);
+    const paint = new THREE.MeshStandardMaterial({color: C.leaf, roughness: 0.55, metalness: 0.3}); const cont = new THREE.Group();
+    const L = 3.2, Wc = 1.6, Hc = 1.7; const body = new THREE.Mesh(new THREE.BoxGeometry(L, Hc, Wc), paint); body.position.y = Hc / 2; cont.add(body);
+    for (let x = -L / 2 + 0.1; x < L / 2; x += 0.16) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.07, Hc * 0.92, Wc + 0.04), paint); r.position.set(x, Hc / 2, 0); cont.add(r); }
+    const c = add(cont, 2.7, 0.3); c.position.z = -0.3;
+    look(cam, [0.1, 2.3, 7.4], [-0.25, 0.75, 0]);
+    let t0 = null, focus = -1; const lift = items.map(() => 0);
+    const pose = (t) => items.forEach((h, i) => { const k = o.reduce || t0 === null ? 1 : easeOut((t - t0 - i * 0.35) / 0.6); h.visible = k > 0.001; h.scale.setScalar(0.6 + 0.4 * Math.max(0, k)); h.position.y = (1 - Math.max(0, k)) * 0.6 + lift[i]; });
+    pose(0);
+    return {
+      tick(t, dt) { if (t0 === null) t0 = t; items.forEach((_, i) => { lift[i] = damp(lift[i], i === focus ? 0.25 : 0, 6, dt); }); pose(t); },
+      still() { t0 = null; pose(0); },
+      focus(i) { focus = i; },
+    };
+  }, {...o, span: 8, drag: false});
+}
+
+export const SCENES = {cold, sample, turntable, export: exportScene, press, clean, retail, basket, ladder};

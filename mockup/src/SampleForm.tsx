@@ -71,7 +71,7 @@ export function SampleForm() {
         <Selector label="Bread to try" htmlName="format" placeholder="Choose one" options={FORMATS} value={format} onChange={(v: string) => { setFormat(v); dispatchEvent(new CustomEvent('sample:bread', {detail: v})); }} status={err(errors.format)} statusVariant="detached" width="100%" />
         <Selector label="Main challenge (optional)" htmlName="challenge" placeholder="Choose one" options={CHALLENGES} value={challenge} onChange={setChallenge} statusVariant="detached" width="100%" />
         <VStack gap={2}>
-          <Button type="submit" variant="primary" size="lg" label="Request a sample" />
+          <Button type="submit" variant="primary" size="lg" label="Request samples and a spec sheet" />
           <p className="form__status" role="status" data-form-status>{status}</p>        </VStack>
       </VStack>
     </form>

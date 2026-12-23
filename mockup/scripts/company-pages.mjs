@@ -37,7 +37,7 @@ ${head('About Signature International Foods | Fresh2go', 'A family bakery starte
       <div class="c-hero__copy">
         <h1 id="about-h" data-split>Flatbread bakers since 1984</h1>
         <p class="lead" data-reveal><span>A family bakery that grew into bakeries in the UK and India.</span></p>
-        <div class="btns" data-reveal><a class="btn btn--go" href="/#sample" data-magnetic>Request a sample</a><a class="btn btn--line" href="/contact/" data-magnetic>Talk to the bakery</a></div>
+        <div class="btns" data-reveal><a class="btn btn--go" href="/#sample" data-magnetic>Request samples</a><a class="btn btn--line" href="/contact/" data-magnetic>Talk to the bakery</a></div>
       </div>
       <div class="st3d st3d--globe" data-globe>
         <div class="st3d__gl" role="img" aria-label="A globe marking Signature's bakeries in the UK and in Nashik, India, joined by an arc"></div>
@@ -161,7 +161,7 @@ ${head('Contact Signature International Foods | Fresh2go', 'Write, call or visit
       <div class="c-hero__copy">
         <h1 id="contact-h" data-split>Talk to the bakery</h1>
         <p class="lead" data-reveal><span>Samples, specifications, export or your own label: tell us what you need.</span></p>
-        <div class="btns" data-reveal><a class="btn btn--go" href="#sample" data-magnetic>Request a sample</a><a class="btn btn--line" href="mailto:${EMAIL}" data-magnetic>Email us</a></div>
+        <div class="btns" data-reveal><a class="btn btn--go" href="#sample" data-magnetic>Request samples</a><a class="btn btn--line" href="mailto:${EMAIL}" data-magnetic>Email us</a></div>
       </div>
       <div class="st3d st3d--box" data-box>
         <div class="st3d__gl" role="img" aria-label="A Fresh2go sample box that opens to show a stack of flatbreads"></div>
