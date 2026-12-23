@@ -51,6 +51,7 @@ export function SampleForm() {
     // conversion event for Google Tag Manager: what kind of lead it is, never who (no name, email or company)
     const w = window as unknown as {dataLayer?: Record<string, unknown>[]};
     (w.dataLayer = w.dataLayer || []).push({event: 'sample_request', business_type: business, bread: format});
+    dispatchEvent(new CustomEvent('sample:sent'));
     setStatus('Opening your email app with the request.');
   }
 
@@ -67,7 +68,7 @@ export function SampleForm() {
           <TextInput label="Business name" htmlName="company" autoComplete="organization" value={company} onChange={setCompany} status={err(errors.company)} statusVariant="detached" />
           <Selector label="Kind of business" htmlName="business_type" placeholder="Choose one" options={BUSINESS} value={business} onChange={setBusiness} status={err(errors.business)} statusVariant="detached" width="100%" />
         </Grid>
-        <Selector label="Bread to try" htmlName="format" placeholder="Choose one" options={FORMATS} value={format} onChange={setFormat} status={err(errors.format)} statusVariant="detached" width="100%" />
+        <Selector label="Bread to try" htmlName="format" placeholder="Choose one" options={FORMATS} value={format} onChange={(v: string) => { setFormat(v); dispatchEvent(new CustomEvent('sample:bread', {detail: v})); }} status={err(errors.format)} statusVariant="detached" width="100%" />
         <Selector label="Main challenge (optional)" htmlName="challenge" placeholder="Choose one" options={CHALLENGES} value={challenge} onChange={setChallenge} statusVariant="detached" width="100%" />
         <VStack gap={2}>
           <Button type="submit" variant="primary" size="lg" label="Request a sample" />

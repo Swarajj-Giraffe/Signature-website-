@@ -1,7 +1,7 @@
 // Builds every page into dist/: the home page from page/index.html and one product page per family from
 // scripts/products.json, with the shared head, header and footer from page/partials.
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
-import {aboutPage, contactPage} from './company-pages.mjs';
+import {aboutPage, contactPage, notFoundPage} from './company-pages.mjs';
 
 const part = async (n) => readFile(`page/partials/${n}.html`, 'utf8');
 const [head, header, footer] = await Promise.all(['head', 'header', 'footer'].map(part));
@@ -104,6 +104,7 @@ function productPage(p) {
       <div class="sh sh--hl"><div><h2 id="specs-h">Formats and specs</h2><p class="lead">Choose frozen or ambient to see the pack that suits your kitchen. A full specification sheet comes with every sample.</p></div><figure class="hl" data-hl="pouch"><div class="hl__stage"></div><figcaption><span>Move across the pack to open it</span><span class="hl__read" aria-live="polite"></span></figcaption></figure></div>
       <div class="spec" data-picker>
         <div class="spec__ph">
+          <div class="st3d st3d--cold" data-scene="cold"  data-mode="frozen"><div class="st3d__gl" role="img" aria-label="A sealed pack of tortillas that frosts over when frozen is chosen and warms when ambient is chosen"></div></div>
           ${img(p.photoAmbient, '(min-width: 900px) 640px, 100vw', 'data-when="ambient" hidden loading="lazy"')}
           ${img(p.photoFrozen, '(min-width: 900px) 640px, 100vw', 'data-when="frozen" loading="lazy"')}
         </div>
@@ -342,7 +343,7 @@ function exportPage() {
 
   <section class="sec" id="markets" aria-labelledby="markets-h" style="background:var(--sand)">
     <div class="wrap">
-      <div class="sh sh--hl"><div><h2 id="markets-h">Markets and terms</h2><p class="lead">These details come from Signature's export team. Until they are approved for the site, we confirm each one with your sample request.</p></div><figure class="hl" data-hl="pallet"><div class="hl__stage"></div><figcaption><span>Point at a layer of the pallet</span><span class="hl__read" aria-live="polite"></span></figcaption></figure></div>
+      <div class="sh sh--hl"><div><h2 id="markets-h">Markets and terms</h2><p class="lead">These details come from Signature's export team. Until they are approved for the site, we confirm each one with your sample request.</p></div><div class="st3d st3d--export" data-scene="export"><div class="st3d__gl" role="img" aria-label="Cartons stack up on a pallet as you scroll, then the pallet rolls into a shipping container"></div><img class="st3d__fallback" src="/img/line-conveyor-692.webp" alt="Stacks of tortillas on the conveyor" width="692" height="597" loading="lazy"></div></div>
       <ul class="x-grid">${tbc.map(([t, d]) => `<li><span>${esc(t)}</span><b class="tbc">To confirm</b><p>${esc(d)}</p></li>`).join('')}</ul>
     </div>
   </section>
@@ -407,6 +408,7 @@ export async function buildPages(formHtml, capsHtml = '') {
   await writeFile('dist/about/index.html', aboutPage(fill));
   await mkdir('dist/contact', {recursive: true});
   await writeFile('dist/contact/index.html', contactPage(fill, formHtml));
+  await writeFile('dist/404.html', notFoundPage(fill));
   const urls = ['/', ...products.map((p) => `/products/${p.slug}/`), '/export/', '/faq/', '/about/', '/contact/'];
   await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log(`pages written: ${urls.length}`);

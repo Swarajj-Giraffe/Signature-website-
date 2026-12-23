@@ -686,3 +686,28 @@ body { background: var(--paper); }
 @media (max-width: 599px) { .make { grid-template-columns: 1fr; } .make a { min-height: 0; gap: 16px; } .list li { flex-direction: column; gap: 4px; } .list span { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .make a { transition: none; } }
 .doc__body > section > p + p { margin-top: 14px; }
+
+/* the 3D pieces in the shared studio */
+.sh--3d { align-items: center; }
+.sh--3d .lead { margin-top: 18px; }
+.st3d--turn { aspect-ratio: 1 / .72; }
+.st3d--cap { aspect-ratio: 712 / 441; margin: 0; }
+.st3d--sample { aspect-ratio: 1 / .78; margin-top: 32px; }
+.st3d--export { aspect-ratio: 1 / .8; }
+.spec__ph .st3d--cold { aspect-ratio: auto; height: 100%; min-height: 420px; border-radius: inherit; box-shadow: none; }
+.spec__ph .st3d--cold ~ img { display: none; }
+.spec__ph .st3d--cold.no-gl { display: none; }
+.spec__ph .st3d--cold.no-gl ~ img:not([hidden]) { display: block; }
+.home-band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.st3d--retail { aspect-ratio: 1 / .8; background: radial-gradient(110% 90% at 50% 35%, var(--card), var(--sand)); }
+.lstage { background: radial-gradient(120% 95% at 55% 30%, var(--leaf2), var(--leaf) 75%); }
+.nf { min-height: 80svh; display: flex; align-items: center; padding-top: 120px; }
+.nf__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.nf__grid .lead { margin: 18px 0 28px; }
+.st3d--basket { aspect-ratio: 1 / .85; }
+@media (max-width: 899px) {
+  .home-band .wrap, .nf__grid { grid-template-columns: minmax(0, 1fr); }
+  .spec__ph .st3d--cold { min-height: 340px; }
+  .st3d--cap, .st3d--turn, .st3d--sample, .st3d--export, .st3d--retail, .st3d--basket { aspect-ratio: 1 / .9; }
+  :is(.st3d--cap, .st3d--turn, .st3d--sample, .st3d--export, .st3d--retail, .st3d--basket, .st3d--cold) .st3d__gl { bottom: 0; }
+}

@@ -240,3 +240,32 @@ ${head('Contact Signature International Foods | Fresh2go', 'Write, call or visit
 </html>
 `);
 }
+
+export function notFoundPage(fill) {
+  return fill(`<!doctype html>
+<html lang="en" class="light-top">
+<head>
+<!--#head-->
+<title>Page not found | Fresh2go</title>
+<meta name="description" content="This page is not on the Fresh2go site. See the 31 breads in the range or request a sample.">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<!--#header-->
+<main id="main">
+  <section class="sec nf" aria-labelledby="nf-h">
+    <div class="wrap nf__grid">
+      <div>
+        <h1 id="nf-h">This basket is empty</h1>
+        <p class="lead muted">The page you asked for is not here. The breads are.</p>
+        <div class="btns"><a class="btn btn--go" href="/#range">See the range</a><a class="btn btn--line" href="/">Back to the home page</a></div>
+      </div>
+      <div class="st3d st3d--basket" data-scene="basket"><div class="st3d__gl" role="img" aria-label="An empty bread basket with a few crumbs in it"></div></div>
+    </div>
+  </section>
+</main>
+<!--#footer-->
+</body>
+</html>
+`);
+}

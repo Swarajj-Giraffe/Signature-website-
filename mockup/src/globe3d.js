@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {gsap} from 'gsap';
 import DOTS from './land-dots.json';
+import {studio, shadowFloor} from './studio3d.js';
 
 const C = {leaf: '#294519', green: '#5C943D', orange: '#F58126', paper: '#F2E6CC', ink: '#14130F'};
 export const PLACES = {
@@ -22,18 +23,20 @@ export function mountGlobe(el, {onError} = {}) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50); cam.position.set(0, 0.35, 4.4); cam.lookAt(0, 0, 0);
-  scene.add(new THREE.HemisphereLight('#fff7ea', '#cdb990', 1.6));
-  const key = new THREE.DirectionalLight('#ffffff', 1.4); key.position.set(-3, 3, 4); scene.add(key);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50); cam.position.set(0, 0.25, 4.6); cam.lookAt(0, -0.08, 0);
+  studio(renderer, scene, {span: 2, key: [-4, 5, 3], env: 0.6});
+  shadowFloor(scene, 0.2, -1.12);
 
   const globe = new THREE.Group(); scene.add(globe);
   // the paper sphere, a touch smaller than the dots
-  globe.add(new THREE.Mesh(new THREE.SphereGeometry(0.985, 64, 48), new THREE.MeshStandardMaterial({color: C.paper, roughness: 0.95})));
+  // matte clay, lit from the side; it casts a soft shadow on the ground below
+  const clay = new THREE.Mesh(new THREE.SphereGeometry(0.985, 96, 64), new THREE.MeshStandardMaterial({color: '#EADCBF', roughness: 0.95}));
+  clay.castShadow = true; globe.add(clay);
 
   // land: one instanced dot per point
   const n = DOTS.length / 2;
-  const dot = new THREE.CircleGeometry(0.0105, 8);
-  const dots = new THREE.InstancedMesh(dot, new THREE.MeshBasicMaterial({color: C.leaf, side: THREE.DoubleSide}), n);
+  const dot = new THREE.CylinderGeometry(0.0105, 0.012, 0.022, 6); dot.rotateX(Math.PI / 2);
+  const dots = new THREE.InstancedMesh(dot, new THREE.MeshStandardMaterial({color: '#cdb68a', roughness: 0.9}), n);
   const m = new THREE.Object3D();
   for (let i = 0; i < n; i++) {
     const p = toVec(DOTS[i * 2] / 10, DOTS[i * 2 + 1] / 10, 1.001);
@@ -47,9 +50,9 @@ export function mountGlobe(el, {onError} = {}) {
     const p = toVec(pl.lat, pl.lon, 1.0);
     const g = new THREE.Group(); g.position.copy(p); g.lookAt(p.clone().multiplyScalar(2));
     const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.16, 8), new THREE.MeshStandardMaterial({color: C.ink}));
-    stem.rotation.x = Math.PI / 2; stem.position.z = 0.08; g.add(stem);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.03, 24, 16), new THREE.MeshStandardMaterial({color: C.orange, roughness: 0.4}));
-    head.position.z = 0.16; g.add(head);
+    stem.visible = false;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.022, 24, 16), new THREE.MeshStandardMaterial({color: C.orange, emissive: C.orange, emissiveIntensity: 1.2, roughness: 0.4}));
+    head.position.z = 0.02; g.add(head);
     const ring = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.04, 40), new THREE.MeshBasicMaterial({color: C.orange, transparent: true, opacity: 0.9, side: THREE.DoubleSide}));
     ring.position.z = 0.004; g.add(ring);
     globe.add(g); pins[k] = {g, ring, head};
@@ -61,8 +64,8 @@ export function mountGlobe(el, {onError} = {}) {
   const a = toVec(PLACES.uk.lat, PLACES.uk.lon), b = toVec(PLACES.nashik.lat, PLACES.nashik.lon);
   const mid = a.clone().add(b).normalize().multiplyScalar(1.42);
   const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
-  const tube = new THREE.TubeGeometry(curve, 96, 0.006, 8, false);
-  const arcMat = new THREE.MeshBasicMaterial({color: C.orange});
+  const tube = new THREE.TubeGeometry(curve, 96, 0.005, 8, false);
+  const arcMat = new THREE.MeshStandardMaterial({color: C.orange, emissive: C.orange, emissiveIntensity: 0.9});
   const arc = new THREE.Mesh(tube, arcMat); globe.add(arc);
   const total = tube.index.count; tube.setDrawRange(0, reduce ? total : 0);
   const spark = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), new THREE.MeshBasicMaterial({color: '#ffd29e'})); globe.add(spark);

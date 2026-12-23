@@ -3,16 +3,17 @@
 import * as THREE from 'three';
 import {gsap} from 'gsap';
 import {bakeTexture, KINDS} from './bread.js';
+import {studio, pouch, packTex} from './studio3d.js';
 
 const C = {leaf: '#294519', leaf2: '#34571F', cream: '#FBF1DF', orange: '#F58126', kraft: '#c9a36b'};
 
 function cartonTexture(face) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 640; const g = c.getContext('2d');
-  g.fillStyle = '#efe0bd'; g.fillRect(0, 0, 1024, 640);
-  g.fillStyle = C.leaf; g.fillRect(0, 470, 1024, 170);
-  // a fine paper grain
-  for (let i = 0; i < 4000; i++) { g.fillStyle = `rgba(120,90,40,${Math.random() * 0.06})`; g.fillRect(Math.random() * 1024, Math.random() * 640, 2, 2); }
-  g.fillStyle = C.orange; g.fillRect(0, 456, 1024, 14);
+  // kraft card: fibres, a corrugated top edge, a printed band low on the face
+  g.fillStyle = C.kraft; g.fillRect(0, 0, 1024, 640);
+  for (let i = 0; i < 6000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? '90,60,30' : '240,210,160'},${Math.random() * 0.12})`; g.fillRect(Math.random() * 1024, Math.random() * 640, 1 + Math.random() * 6, 1); }
+  for (let x = 0; x < 1024; x += 9) { g.fillStyle = 'rgba(80,55,25,.28)'; g.fillRect(x, 0, 4, 10); }
+  g.fillStyle = C.leaf; g.fillRect(0, 500, 1024, 140); g.fillStyle = C.orange; g.fillRect(0, 492, 1024, 8);
   if (face === 'front') {
     g.fillStyle = C.leaf; g.textBaseline = 'middle';
     g.font = '400 150px Ristoy, Georgia, serif'; g.fillText('Fresh2go', 70, 210);
@@ -40,9 +41,9 @@ export function mountBox(el, {kind = 'tortilla', onError} = {}) {
   if (onError) renderer.debug.onShaderError = () => onError();
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
+  studio(renderer, scene, {span: 3, env: 0.5});
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50); cam.position.set(0, 3.2, 6.2); cam.lookAt(0, 0.75, 0);
   scene.add(new THREE.HemisphereLight('#fff6e6', '#6b5a3a', 1.2));
   const key = new THREE.DirectionalLight('#fff1d6', 2.4); key.position.set(3, 6, 4); key.castShadow = true;
@@ -56,7 +57,7 @@ export function mountBox(el, {kind = 'tortilla', onError} = {}) {
   const W = 1.9, D = 1.5, H = 1.0, T = 0.03;
   const box = new THREE.Group(); scene.add(box);
   const front = cartonTexture('front'), side = cartonTexture('side'), plain = cartonTexture('plain');
-  const inside = new THREE.MeshStandardMaterial({color: C.kraft, roughness: 0.9});
+  const inside = new THREE.MeshStandardMaterial({color: '#b88f58', roughness: 0.92});
   const wall = (w, tex) => new THREE.Mesh(new THREE.BoxGeometry(w, H, T), [inside, inside, inside, inside, new THREE.MeshStandardMaterial({map: tex, roughness: 0.75}), inside]);
   const fW = wall(W, front); fW.position.set(0, H / 2, D / 2);
   const bW = wall(W, plain); bW.position.set(0, H / 2, -D / 2); bW.rotation.y = Math.PI;
@@ -64,7 +65,7 @@ export function mountBox(el, {kind = 'tortilla', onError} = {}) {
   const rW = wall(D, side); rW.position.set(W / 2, H / 2, 0); rW.rotation.y = Math.PI / 2;
   const base = new THREE.Mesh(new THREE.BoxGeometry(W, T, D), inside); base.position.y = T / 2;
   for (const w of [fW, bW, lW, rW, base]) { w.castShadow = w.receiveShadow = true; box.add(w); }
-  const flapMat = [inside, inside, new THREE.MeshStandardMaterial({color: '#efe0bd', roughness: 0.85}), inside, inside, inside];
+  const flapMat = [inside, inside, new THREE.MeshStandardMaterial({color: C.kraft, roughness: 0.88}), inside, inside, inside];
   const flap = (w, d, x, z, axis, sign) => {
     const hinge = new THREE.Group(); hinge.position.set(x, H, z);
     const f = new THREE.Mesh(new THREE.BoxGeometry(w, T, d), flapMat); f.castShadow = true;
@@ -81,6 +82,9 @@ export function mountBox(el, {kind = 'tortilla', onError} = {}) {
     if (f.userData.axis === 'x') f.rotation.x = s * lift * 1.95; else f.rotation.z = -s * lift * 1.9;
   });
 
+  // the sealed pack stands at the back of the box
+  const names = {tortilla: 'Tortillas', naan: 'Naan', paratha: 'Paratha', pita: 'Pita', multigrain: 'Multigrain'};
+  const pack = pouch(1.1, 1.0, 0.1, packTex(names[kind] || 'Tortillas')); pack.position.set(0, 0.55, -D / 2 + 0.16); pack.rotation.x = -0.12; box.add(pack);
   // the stack of breads inside
   const stack = new THREE.Group(); box.add(stack);
   let breads = [];
@@ -140,6 +144,7 @@ export function mountBox(el, {kind = 'tortilla', onError} = {}) {
       const d = reduce ? 0 : 1;
       gsap.timeline().to(st, {rise: 0, fan: 0, duration: 0.35 * d, ease: 'power2.in', onComplete: () => fill(k)})
         .to(st, {rise: open ? 1 : 0, fan: open ? 1 : 0, duration: 0.8 * d, ease: 'power3.out'});
+      pack.userData.front.material.map = packTex(names[k] || 'Tortillas');
       if (reduce) { fill(k); draw(); }
     },
   };

@@ -1,5 +1,6 @@
 // A stack of flatbreads rendered in three.js. Drag to turn; setBread() swaps the kind.
 import * as THREE from 'three';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export const KINDS = {
   tortilla: { base: '#efd8a4', base2: '#e6c98c', char: '#6e3c17', spots: 70, size: [1, 1], blister: 0.025, layers: false, herbs: false },
@@ -75,6 +76,16 @@ function breadMesh(kind, seed) {
   const m = new THREE.Mesh(geo, top);
   m.rotation.x = -Math.PI / 2; m.castShadow = m.receiveShadow = true;
   const holder = new THREE.Group(); holder.add(m);
+  // folding: the half with x > 0 bends up over a line through the centre, like a tortilla folded in the hand
+  const base = pos.array.slice(), rb = 0.11;
+  holder.userData.fold = (A) => {
+    for (let i = 0; i < pos.count; i++) {
+      const x = base[i * 3], z = base[i * 3 + 2]; let nx = x, nz = z;
+      if (x > 0 && A > 0.001) { const arc = rb * A; if (x <= arc) { const ph = x / rb; nx = rb * Math.sin(ph); nz = z + rb * (1 - Math.cos(ph)); } else { nx = rb * Math.sin(A) + (x - arc) * Math.cos(A); nz = z + rb * (1 - Math.cos(A)) + (x - arc) * Math.sin(A); } }
+      pos.setX(i, nx); pos.setZ(i, nz);
+    }
+    pos.needsUpdate = true; geo.computeVertexNormals();
+  };
   return holder;
 }
 
@@ -85,22 +96,23 @@ export function mountBread(el, { kind = 'tortilla', count = 6, still = false, zo
   if (onError) renderer.debug.onShaderError = () => onError();
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.45;
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
   cam.position.set(0, 2.6 / zoom, 4.4 / zoom); cam.lookAt(0, 0.25, 0);
-  scene.add(new THREE.HemisphereLight('#fff6e6', '#5c4a2a', 1.25));
+  scene.add(new THREE.HemisphereLight('#fff6e6', '#5c4a2a', 0.7));
   const key = new THREE.DirectionalLight('#fff1d6', 2.6); key.position.set(2.5, 5, 2.2); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.camera.left = key.shadow.camera.bottom = -2.5; key.shadow.camera.right = key.shadow.camera.top = 2.5;
   scene.add(key);
-  const rim = new THREE.DirectionalLight('#f58126', 0.7); rim.position.set(-3, 1.5, -2); scene.add(rim);
+  const rim = new THREE.DirectionalLight('#ffd9a8', 0.9); rim.position.set(-3, 1.5, -2); scene.add(rim);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.22 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
   const stack = new THREE.Group(); scene.add(stack);
   let scaleTo = 1, scaleNow = 1;
-  let breads = [], topLift = 0, hover = 0;
+  let breads = [], topLift = 0, hover = 0, fold = 0, foldShown = -1;
   function build(k) {
     breads.forEach(b => stack.remove(b)); breads = [];
     for (let i = 0; i < count; i++) {
@@ -128,6 +140,10 @@ export function mountBread(el, { kind = 'tortilla', count = 6, still = false, zo
     stack.rotation.y = yaw; stack.rotation.x = pitch * 0.4;
     topLift += ((hover ? 0.42 : 0.12 + Math.sin(t * 1.3) * 0.04) - topLift) * 0.08;
     const top = breads[breads.length - 1];
+    // the top bread folds: fully while the pointer is on it, and every few seconds by itself
+    const auto = still || reduce ? 0 : Math.max(0, Math.sin(t * 0.55) - 0.35) / 0.65;
+    fold += ((hover ? 2.3 : auto * 2.1) - fold) * 0.08;
+    if (top && Math.abs(fold - foldShown) > 0.004) { top.userData.fold(fold); foldShown = fold; }
     if (top) { top.position.y = 0.02 + (breads.length - 1) * 0.034 + topLift + drop; top.rotation.z = Math.sin(t * 0.9) * 0.05; top.rotation.x = Math.cos(t * 0.7) * 0.04; }
     renderer.render(scene, cam);
   }
@@ -144,7 +160,7 @@ export function mountBread(el, { kind = 'tortilla', count = 6, still = false, zo
       let s = performance.now();
       const out = () => { const p = Math.min(1, (performance.now() - s) / 260); stack.position.y = -p * 0.6; draw(); if (p < 1) requestAnimationFrame(out); else { build(k); s = performance.now(); inn(); } };
       const inn = () => { const p = Math.min(1, (performance.now() - s) / 420), e = 1 - (1 - p) ** 3; stack.position.y = -0.6 + e * 0.6; draw(); if (p < 1) requestAnimationFrame(inn); };
-      out();
+      foldShown = -1; out();
     },
     setScale(v) { scaleTo = v; if (still || reduce) { scaleNow = v; draw(); } },
     pause() { paused = true; }, resume() { paused = false; }, get paused() { return paused; },

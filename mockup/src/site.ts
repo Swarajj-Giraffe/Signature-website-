@@ -253,3 +253,47 @@ if (docNav.length) {
   };
   addEventListener('scroll', mark, {passive: true}); mark();
 }
+
+/* the smaller 3D pieces (scenes3d.js): each loads when it comes near, in the shared studio */
+const sceneSeen = new WeakSet<Element>();
+let islandsUp = false;   // stages inside a React island wait until it has hydrated, or hydration would trip on the canvas
+function scanScenes() {
+  for (const stage of $$('[data-scene]')) {
+    if (sceneSeen.has(stage) || (!islandsUp && stage.closest('[data-island]'))) continue;
+    sceneSeen.add(stage);
+    const gl = stage.querySelector<HTMLElement>('.st3d__gl');
+    if (!gl || !hasGL()) { stage.classList.add('no-gl'); continue; }
+    const io = new IntersectionObserver(async (es) => {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      try {
+        await Promise.all([document.fonts.load('400 40px Ristoy'), document.fonts.load('500 40px Poppins')]).catch(() => {});
+        const {SCENES} = await import('./scenes3d.js');
+        const name = stage.dataset.scene!;
+        const s: any = (SCENES as any)[name](gl, {reduce, mode: stage.dataset.mode, onError: () => stage.classList.add('no-gl')});
+        stage.classList.add('ready');
+        wireScene(name, stage, s);
+      } catch { stage.classList.add('no-gl'); }
+    }, {rootMargin: '200px'});
+    io.observe(stage);
+  }
+}
+function wireScene(name: string, stage: HTMLElement, s: any) {
+  if (name === 'cold') {
+    const pick = stage.closest('[data-picker]');
+    if (pick) $$<HTMLButtonElement>('[data-format]', pick).forEach((b) => b.addEventListener('click', () => s.setMode(b.dataset.format)));
+  }
+  if (name === 'turntable') {
+    const cards = $$<HTMLElement>('.aud > a', stage.closest('section') || document);
+    cards.forEach((c, i) => {
+      c.addEventListener('pointerenter', () => s.focus(i)); c.addEventListener('focus', () => s.focus(i));
+      c.addEventListener('pointerleave', () => s.focus(-1)); c.addEventListener('blur', () => s.focus(-1));
+    });
+  }
+  if (name === 'export') {
+    const sec = stage.closest('section') || stage;
+    const onScroll = () => { const r = sec.getBoundingClientRect(), vh = innerHeight; s.setProgress((vh * 0.85 - r.top) / (r.height * 0.6 + vh * 0.3)); };
+    onScroll(); addEventListener('scroll', onScroll, {passive: true});
+  }
+}
+scanScenes();
+addEventListener('scenes:scan', () => { islandsUp = true; requestAnimationFrame(scanScenes); });

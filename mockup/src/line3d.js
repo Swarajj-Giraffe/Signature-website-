@@ -77,15 +77,15 @@ export function mountLine(el, {kind = 'tortilla', onStation, onError} = {}) {
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.7;
   const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 80);
 
-  scene.add(new THREE.HemisphereLight('#fff7ea', '#6b5a3a', 0.9));
+  scene.add(new THREE.HemisphereLight('#fff7ea', '#1d3212', 0.7));
   const key = new THREE.DirectionalLight('#fff1d9', 2.4); key.position.set(-4, 9, 6); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.bias = -0.0004;
   Object.assign(key.shadow.camera, {left: -9, right: 9, top: 5, bottom: -5, near: 1, far: 30});
   scene.add(key);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.ShadowMaterial({opacity: 0.18}));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.ShadowMaterial({opacity: 0.4}));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
   const line = new THREE.Group(); scene.add(line);
@@ -112,7 +112,7 @@ export function mountLine(el, {kind = 'tortilla', onStation, onError} = {}) {
 
   /* the press: two columns, a crown, and a platen that comes down while the belt dwells */
   const press = new THREE.Group(); press.position.x = PRESS;
-  const green = paint(C.leaf, 0.45);
+  const green = steel('#c9ccc8', 0.28);   // brushed steel; the stage's dark green ground sets it off
   for (const z of [-0.62, 0.62]) press.add(box(0.16, 2.0, 0.16, green, 0, 1.0, z));
   press.add(box(0.5, 0.32, 1.5, green, 0, 2.05, 0));
   const ram = cyl(0.09, 0.8, sMat, 0, 1.55, 0); press.add(ram);
@@ -146,6 +146,13 @@ export function mountLine(el, {kind = 'tortilla', onStation, onError} = {}) {
   const ovenLight = new THREE.PointLight(C.glow, 3.5, 3.2, 2); ovenLight.position.set(0, Y + 0.5, 0); oven.add(ovenLight);
   const mouthLight = new THREE.PointLight(C.glow, 1.6, 2.4, 2); mouthLight.position.set(ow / 2 + 0.3, Y + 0.4, 0.4); oven.add(mouthLight);
   line.add(oven);
+
+  /* steam drifting up from the oven's mouth */
+  const puffC = document.createElement('canvas'); puffC.width = puffC.height = 128; const pg = puffC.getContext('2d');
+  const prg = pg.createRadialGradient(64, 64, 0, 64, 64, 64); prg.addColorStop(0, 'rgba(255,255,255,.55)'); prg.addColorStop(1, 'rgba(255,255,255,0)'); pg.fillStyle = prg; pg.fillRect(0, 0, 128, 128);
+  const puffTex = new THREE.CanvasTexture(puffC);
+  const steam = Array.from({length: 12}, (_, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: puffTex, transparent: true, depthWrite: false})); sp.userData = {s: i / 12, z: (Math.random() - 0.5) * 0.6}; line.add(sp); return sp; });
+  const puffs = (t) => steam.forEach((sp) => { const u = (sp.userData.s + t * 0.12) % 1; sp.position.set(OVEN[1] + 0.25 + u * 0.5, Y + 0.6 + u * 1.6, sp.userData.z); const k = 0.25 + u * 0.7; sp.scale.set(k, k, k); sp.material.opacity = Math.sin(u * Math.PI) * 0.55; });
 
   /* the cooling run: an arch of fans over the belt */
   const cool = new THREE.Group(); cool.position.x = STATIONS.cool.x;
@@ -206,7 +213,7 @@ export function mountLine(el, {kind = 'tortilla', onStation, onError} = {}) {
     ram.position.y = 1.55 - stroke * 0.25;
     beltTex.offset.x = -(n + e) * S / len * 12 % 1;
     fans.forEach((fa, i) => { fa.rotation.y = t * (9 + i); });
-    glowMat.opacity = 0.75 + Math.sin(t * 3) * 0.1;
+    glowMat.opacity = 0.75 + Math.sin(t * 3) * 0.1; puffs(t);
 
     const jMax = n + 1, jMin = n - Math.ceil((STACK - X0) / S) - PER - 2;
     for (const [id, it] of items) if (id < jMin) { line.remove(it.g); items.delete(id); }
